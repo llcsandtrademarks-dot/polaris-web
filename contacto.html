@@ -235,8 +235,6 @@
       <label for="tipo_consulta">¿En qué podemos ayudarte?</label>
       <select id="tipo_consulta" name="tipo_consulta">
         <option value="" disabled selected>Selecciona una opción</option>
-        <option value="auditoria-llc">Quiero mi auditoría de precio de LLC</option>
-        <option value="oferta-llc-marca">Quiero la oferta de LLC + registro de marca</option>
         <option value="plan-mensual">Quiero pasarme al plan mensual</option>
         <option value="abrir-llc">Quiero abrir una LLC</option>
         <option value="ayuda-llc">Ya tengo una LLC y necesito ayuda</option>
@@ -575,8 +573,6 @@
 
   // Config por tipo de consulta: placeholder del textarea y mínimo de caracteres
   var tipoConfig = {
-    'auditoria-llc':    { placeholder: 'Cuéntanos brevemente tu situación.', min: 0 },
-    'oferta-llc-marca': { placeholder: 'Cuéntanos brevemente tu situación.', min: 0 },
     'plan-mensual':     { placeholder: 'Cuéntanos brevemente tu situación.', min: 0 },
     'abrir-llc':        { placeholder: 'Cuéntanos brevemente tu situación.', min: 0 },
     'ayuda-llc':        { placeholder: 'Cuéntanos brevemente tu situación.', min: 0 },
@@ -592,25 +588,29 @@
   if (refCode) { document.getElementById('ref_code_field').value = refCode; }
 
   var selectEl  = document.getElementById('tipo_consulta');
+  var mensajeAuto = '';
   var msgEl     = document.getElementById('mensaje');
   var counterEl = document.getElementById('char-counter');
   var errMsg    = document.getElementById('err-mensaje');
 
-  // Prellenado desde landings de campaña (precio-maximo-llc.html, oferta-llc-marca.html y las páginas de precios: ?motivo=plan-mensual)
+  // Prellenado desde enlaces antiguos/landings (?motivo=...). Los motivos se redirigen a opciones que existen en el desplegable:
+  //   auditoria -> ayuda-llc, oferta-llc-marca -> abrir-llc, plan-mensual -> plan-mensual
   var urlParams = new URLSearchParams(window.location.search);
   var motivoParam = urlParams.get('motivo');
   var estadoParam = urlParams.get('estado');
-  var motivoToTipo = { 'auditoria': 'auditoria-llc', 'oferta-llc-marca': 'oferta-llc-marca', 'plan-mensual': 'plan-mensual' };
+  var motivoToTipo = { 'auditoria': 'ayuda-llc', 'oferta-llc-marca': 'abrir-llc', 'plan-mensual': 'plan-mensual' };
+  var tipoPrellenado = '';
   var mensajesPrellenado = {
-    'auditoria-llc': 'Vengo desde la comprobación de precio de renovación anual y cumplimiento de mi LLC' + (estadoParam ? ' en ' + estadoParam : '') + '. Quiero una auditoría de lo que estoy pagando de más.',
+    'auditoria': 'Vengo desde la comprobación de precio de renovación anual y cumplimiento de mi LLC' + (estadoParam ? ' en ' + estadoParam : '') + '. Quiero una auditoría de lo que estoy pagando de más.',
     'oferta-llc-marca': 'Vengo desde la oferta de formación de LLC + registro de marca por 799 USD. Quiero más información.',
     'plan-mensual': 'Vengo desde la página de precios. Quiero pasarme al plan mensual ($49 al mes) de renovación anual y cumplimiento de mi LLC.'
   };
   if (motivoParam && motivoToTipo[motivoParam]) {
-    var tipoPrellenado = motivoToTipo[motivoParam];
+    tipoPrellenado = motivoToTipo[motivoParam];
     selectEl.value = tipoPrellenado;
     selectEl.dispatchEvent(new Event('change'));
-    msgEl.value = mensajesPrellenado[tipoPrellenado];
+    msgEl.value = mensajesPrellenado[motivoParam];
+    mensajeAuto = msgEl.value;
     updateCounter();
   }
 
@@ -618,6 +618,11 @@
   selectEl.addEventListener('change', function(){
     var cfg = tipoConfig[this.value];
     if (!cfg) return;
+    // Si el mensaje es el prerrellenado sin tocar y el cliente cambia de tipo, se vacía
+    if (mensajeAuto !== '' && msgEl.value === mensajeAuto && this.value !== tipoPrellenado) {
+      msgEl.value = '';
+      mensajeAuto = '';
+    }
     msgEl.placeholder = cfg.placeholder;
     msgEl.setAttribute('data-min', cfg.min);
     msgEl.classList.remove('field-error');
