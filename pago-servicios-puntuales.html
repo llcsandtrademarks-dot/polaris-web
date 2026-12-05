@@ -254,7 +254,22 @@
       document.getElementById('cookie-banner').style.display = 'none';
     }
   </script>
-<script src="/whatsapp-widget.js?v=6" defer></script>
+<script>
+  // Codigo de prescriptor (?presc=): se guarda 30 dias y viaja en client_reference_id hasta el webhook.
+  (function(){
+    try {
+      var enUrl = new URLSearchParams(window.location.search).get('presc');
+      if (enUrl) { localStorage.setItem('polaris_presc', enUrl); localStorage.setItem('polaris_presc_ts', Date.now()); }
+      var v = (localStorage.getItem('polaris_presc') || '').trim();
+      var ts = Number(localStorage.getItem('polaris_presc_ts'));
+      if (!ts || (Date.now() - ts) / 86400000 > 30 || !/^[A-Za-z0-9_-]{2,30}$/.test(v)) return;
+      document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){
+        a.setAttribute('href', a.getAttribute('href').replace(/(client_reference_id=[A-Za-z0-9_]+)/, '$1--p-' + v));
+      });
+    } catch (e) {}
+  })();
+</script>
+<script src="/whatsapp-widget.js?v=7" defer></script>
 <script src="/nav-dropdown.js" defer></script>
 </body>
 </html>

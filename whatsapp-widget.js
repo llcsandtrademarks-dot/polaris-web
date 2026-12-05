@@ -400,7 +400,7 @@
         fetch(API_LEAD_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nombre: nombre, email: email, mensaje: mensajeCliente, pagina_origen: location.href, origen_captura: origenCaptura() }),
+          body: JSON.stringify({ nombre: nombre, email: email, mensaje: mensajeCliente, pagina_origen: location.href, origen_captura: origenCaptura(), presc_source: prescVigente() || undefined, ref_source: refSiHayPresc() || undefined }),
           keepalive: true
         }).catch(function () {});
       } catch (e) {}
@@ -443,7 +443,8 @@
           empresa: '',
           pais: '',
           mensaje: mensajeCliente,
-          ref_source: '',
+          ref_source: refSiHayPresc(),
+          presc_source: prescVigente() || undefined,
           origen_captura: origenCaptura()
         })
       })
@@ -581,7 +582,42 @@
     }
   }
 
+  // ---- Codigo de prescriptor (?presc=) ----
+  // Misma clave y caducidad (30 dias) que usan las paginas. Todo en try/catch, como el origen.
+  var CODIGO_RE = /^[A-Za-z0-9_-]{2,30}$/;
+
+  function capturarPresc() {
+    try {
+      var p = new URLSearchParams(location.search).get('presc');
+      if (p) {
+        window.localStorage.setItem('polaris_presc', p);
+        window.localStorage.setItem('polaris_presc_ts', Date.now());
+      }
+    } catch (e) {}
+  }
+
+  function codigoVigente(clave) {
+    try {
+      var v = (window.localStorage.getItem(clave) || '').trim();
+      var ts = Number(window.localStorage.getItem(clave + '_ts'));
+      if (!ts || (Date.now() - ts) / 86400000 > 30) return '';
+      return CODIGO_RE.test(v) ? v : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function prescVigente() {
+    return codigoVigente('polaris_presc');
+  }
+
+  // El widget solo envia el ?ref= cuando tambien hay presc, para que en la ficha mande ref.
+  function refSiHayPresc() {
+    return prescVigente() ? codigoVigente('polaris_ref') : '';
+  }
+
   function iniciar() {
+    capturarPresc();
     capturarOrigen();
     inyectarEstilos();
     crearPanel(crearBoton());

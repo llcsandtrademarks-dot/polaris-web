@@ -323,6 +323,11 @@ function mostrarFalloRedCarga() {
   document.getElementById('form-card').style.display = 'none';
 }
 
+function prescVigente() {
+  var p = (polarisValorVigente('polaris_presc') || '').trim();
+  return /^[A-Za-z0-9_-]{2,30}$/.test(p) ? p : '';
+}
+
 function polarisValorVigente(clave) {
   var valor = localStorage.getItem(clave);
   var ts = localStorage.getItem(clave + '_ts');
@@ -560,6 +565,7 @@ function enviarFormulario(ev) {
     llc_nombre: document.getElementById('f-llc-nombre').value.trim(),
     telefono: document.getElementById('f-telefono').value.trim(),
     ref_code: polarisValorVigente('polaris_ref') || '',
+    presc_code: prescVigente(),
     como_conocio: document.getElementById('f-como-conocio').value.trim(),
     facturacion_nombre: document.getElementById('f-fact-nombre').value.trim(),
     facturacion_taxid: document.getElementById('f-fact-taxid').value.trim(),

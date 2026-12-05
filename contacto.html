@@ -704,7 +704,8 @@
         empresa: document.getElementById('empresa').value.trim(),
         pais: document.getElementById('pais').value.trim(),
         mensaje: msgEl.value.trim(),
-        ref_source: refCode,   // código del prescriptor que trajo al lead — columna separada en Notion
+        ref_source: refCode,   // código de referido (?ref=) — columna separada en Notion
+        presc_source: (function(){ var p = (polarisValorVigente('polaris_presc') || '').trim(); return /^[A-Za-z0-9_-]{2,30}$/.test(p) ? p : undefined; })(),   // código de prescriptor (?presc=)
         origen_captura: (window.PolarisOrigen && window.PolarisOrigen.get()) || undefined   // gclid/UTM/referrer/landing (whatsapp-widget.js)
       })
     })
@@ -732,7 +733,7 @@
 })();
 </script>
 
-<script src="/whatsapp-widget.js?v=6" defer></script>
+<script src="/whatsapp-widget.js?v=7" defer></script>
 <script src="/nav-dropdown.js" defer></script>
 </body>
 </html>

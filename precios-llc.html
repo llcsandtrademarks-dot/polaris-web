@@ -500,10 +500,15 @@ function polarisValorVigente(clave) {
   return valor;
 }
 
+function prescVigente() {
+  var p = (polarisValorVigente('polaris_presc') || '').trim();
+  return /^[A-Za-z0-9_-]{2,30}$/.test(p) ? p : '';
+}
+
 function linkStripe(servicio, estado, importe) {
   var url = LINKS_STRIPE[importe] + '?client_reference_id=' + servicio + '_' + estado;
-  var presc = polarisValorVigente('polaris_presc');
-  if (presc) { url += '&prefilled_promo_code=' + encodeURIComponent(presc); }
+  var presc = prescVigente();
+  if (presc) { url += '--p-' + presc + '&prefilled_promo_code=' + encodeURIComponent(presc); }
   return url;
 }
 function linkTransferencia(servicio, estado) {
@@ -594,7 +599,7 @@ function verTodosLosEstados() {
   irAEstado('');
 }
 </script>
-<script src="/whatsapp-widget.js?v=6" defer></script>
+<script src="/whatsapp-widget.js?v=7" defer></script>
 <script src="/nav-dropdown.js" defer></script>
 </body>
 </html>
