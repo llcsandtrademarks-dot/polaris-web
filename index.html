@@ -264,6 +264,758 @@
 </div>
 </div>
 </section>
+<!-- Cuestionario "Abre tu LLC" (portada). Todo en este bloque: estilos, contenido y script.
+     Enlaces, servicios adicionales y listas: busca "CONFIGURACIÓN" en el <script>.
+     Los precios de creación salen en vivo de /estados (polaris-pagos); los de PRECIOS son solo respaldo. -->
+<section class="pq" id="cotiza-tu-llc" aria-label="Abre tu LLC">
+<style>
+.pq{--pq-navy:#0d2137;--pq-navy-mid:#163352;--pq-navy-light:#1e4a72;--pq-pale:#e8f0f8;--pq-text:#0d1b2a;--pq-muted:#4a5a6b;--pq-border:#d0dce8;--pq-ok:#1a8a4a;--pq-bad:#b42318;--pq-wa:#25D366;
+  font-family:'DM Sans',Arial,sans-serif;color:var(--pq-text);max-width:640px;margin:0 auto;padding:0 16px;box-sizing:border-box}
+.pq *,.pq *::before,.pq *::after{box-sizing:border-box}
+.pq-card{background:#fff;border:1px solid var(--pq-border);border-radius:18px;box-shadow:0 14px 40px rgba(13,33,55,.12);padding:28px}
+.pq-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.pq-step{font-size:12px;font-weight:600;color:#9aa8b6;--f:0}
+.pq-step::before{content:"";display:block;height:4px;border-radius:4px;margin-bottom:8px;background:linear-gradient(90deg,var(--pq-navy-light) calc(var(--f)*100%),var(--pq-pale) 0);transition:background .3s}
+.pq-step.on{color:var(--pq-navy)}
+.pq-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;min-height:20px}
+.pq-count{font-size:13px;font-weight:600;color:#7a8896;margin-left:auto;white-space:nowrap}
+.pq h3{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:24px;line-height:1.25;margin:0 0 8px;color:var(--pq-navy);font-weight:800}
+.pq-sub{color:var(--pq-muted);font-size:15px;line-height:1.5;margin:0 0 20px}
+.pq-panel{display:none}
+.pq-panel.on{display:block;animation:pqIn .25s ease}
+@keyframes pqIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pq-field{position:relative;margin-bottom:14px}
+.pq label,.pq .pq-lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--pq-text)}
+.pq label small,.pq .pq-lbl small{font-weight:400;color:#7a8896}
+.pq input[type=text],.pq input[type=email],.pq input[type=tel],.pq input[type=url],.pq input[type=number],.pq select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--pq-border);border-radius:10px;background:#fff;color:var(--pq-text);outline:none;transition:border-color .2s,box-shadow .2s}
+.pq input:focus,.pq select:focus{border-color:var(--pq-navy-light);box-shadow:0 0 0 3px rgba(30,74,114,.15)}
+.pq-name input{font-size:18px;padding:16px 70px 16px 16px}
+.pq-tag{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--pq-pale);color:var(--pq-navy-light);font-weight:800;font-size:13px;letter-spacing:.05em;padding:7px 10px;border-radius:8px}
+.pq-hint{background:#f3f7fc;border:1px solid var(--pq-border);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--pq-navy-light);margin-top:8px}
+.pq-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pq-opt{position:relative;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--pq-border);border-radius:14px;padding:16px 44px 16px 16px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s;color:var(--pq-text)}
+.pq-opts > .pq-opt:first-child{grid-column:1/-1}
+.pq-opt::after{content:"";position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;border:2px solid var(--pq-border);background:#fff;transition:all .2s}
+.pq-opt:hover{border-color:var(--pq-navy-light)}
+.pq-opt.sel{border-color:var(--pq-navy-light);box-shadow:0 0 0 3px rgba(30,74,114,.15);background:#f7fafd}
+.pq-opt.sel::after{border-color:var(--pq-navy-light);background:var(--pq-navy-light);box-shadow:inset 0 0 0 4px #fff}
+.pq-fee{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--pq-navy-light);text-transform:uppercase}
+.pq-opt b{display:block;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:18px;color:var(--pq-navy);margin:4px 0}
+.pq-opt small{display:block;color:var(--pq-muted);font-size:13px;line-height:1.45}
+.pq-badge{display:inline-block;background:#fff4d6;color:#8a5a00;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:8px}
+.pq-chip{display:inline-flex;align-items:center;gap:8px;background:var(--pq-pale);border:1px solid var(--pq-border);border-radius:30px;padding:6px 14px;font-size:14px;max-width:70%}
+.pq-chip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pq-navy)}
+.pq-link{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--pq-navy-light);text-decoration:underline;cursor:pointer}
+.pq-chip .pq-link{font-weight:700;text-decoration:none;flex:none}
+.pq-more{font-size:13px;font-weight:600;color:var(--pq-muted);border-top:1px dashed var(--pq-border);padding-top:14px}
+.pq-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pq-phone{display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:10px}
+.pq-safe{background:#f3f7fc;border:1px solid var(--pq-border);border-radius:10px;padding:11px 14px;font-size:14px;color:var(--pq-navy-light);margin:2px 0 12px}
+.pq-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--pq-muted);margin:4px 0 16px;font-weight:400!important}
+.pq-check input{margin-top:2px;width:16px;height:16px;flex:none}
+.pq-stepper{display:inline-grid;grid-template-columns:44px 52px 44px;border:1.5px solid var(--pq-border);border-radius:10px;overflow:hidden;background:#f3f7fc}
+.pq-stepper button{font:inherit;font-size:20px;font-weight:700;border:0;background:transparent;cursor:pointer;color:var(--pq-navy);height:46px}
+.pq-stepper button:hover{background:var(--pq-pale)}
+.pq-stepper span{display:flex;align-items:center;justify-content:center;background:#fff;font-weight:700;font-size:17px}
+.pq-member{border:1px solid var(--pq-border);background:#fafcfe;border-radius:14px;padding:16px;margin-bottom:10px}
+.pq-member-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px}
+.pq-member-h em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--pq-navy-light);background:var(--pq-pale);padding:3px 9px;border-radius:20px}
+.pq-member-g{display:grid;grid-template-columns:1fr 1fr 110px;gap:10px}
+.pq-member .pq-field{margin-bottom:10px}
+.pq-total{font-size:13px;font-weight:600;color:var(--pq-muted);margin:2px 0 16px}
+.pq-total b.ok{color:var(--pq-ok)} .pq-total b.bad{color:var(--pq-bad)}
+.pq-plans{display:grid;gap:12px;margin-bottom:16px}
+.pq-plan{padding:20px 48px 20px 20px}
+.pq-plan .pq-amt{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:32px;font-weight:800;color:var(--pq-navy);line-height:1.1;margin:6px 0}
+.pq-plan .pq-amt small{font-size:14px;font-weight:600;color:var(--pq-muted)}
+.pq-plan p{margin:0 0 6px;font-size:14px;color:var(--pq-text);line-height:1.5}
+.pq-plan i{display:block;font-size:13px;color:var(--pq-muted)}
+.pq-incl{border:1px solid var(--pq-border);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.pq-incl h4,.pq-promise h4{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:15px;margin:0 0 8px;color:var(--pq-navy)}
+.pq-incl ul,.pq-promise ul,.pq-price ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.65}
+.pq-incl ul{columns:2;column-gap:20px}
+.pq-incl li,.pq-price li{break-inside:avoid;padding-left:20px;position:relative}
+.pq-incl li::before{content:"✓";position:absolute;left:0;color:var(--pq-ok);font-weight:700}
+.pq-promise{background:#fffaf0;border:1px solid #f1dfb8;border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.pq-promise li{padding-left:20px;position:relative;margin-bottom:4px;color:#3d3420}
+.pq-promise li::before{content:"•";position:absolute;left:6px;color:#b07d10;font-weight:700}
+.pq-promise a{color:var(--pq-navy-light);font-weight:700}
+.pq-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:inherit;font-size:17px;font-weight:700;padding:16px;border:0;border-radius:12px;background:var(--pq-navy);color:#fff;cursor:pointer;text-decoration:none;transition:background .2s,transform .1s}
+.pq-btn:hover{background:var(--pq-navy-light)}
+.pq-btn:active{transform:scale(.99)}
+.pq-btn.alt{background:#fff;color:var(--pq-navy);border:1.5px solid var(--pq-border)}
+.pq-btn.alt:hover{background:var(--pq-pale)}
+.pq-btn.wa{background:var(--pq-wa);color:#fff}
+.pq-btn.wa:hover{background:#1ebe5a}
+.pq-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.pq-nav .pq-btn{width:auto;padding:15px 28px}
+.pq-back{background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--pq-muted);cursor:pointer;padding:10px 0;display:block}
+.pq-back:hover{color:var(--pq-navy)}
+.pq-center{margin:6px auto 0}
+.pq-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--pq-muted)}
+.pq-trust span::before{content:"✓ ";color:var(--pq-ok);font-weight:700}
+.pq-err{color:var(--pq-bad);font-size:13px;margin:-4px 0 10px}
+.pq-err:empty{display:none}
+.pq-price{background:var(--pq-navy);color:#fff;border-radius:14px;padding:20px;margin-bottom:14px}
+.pq-price .pq-what{font-size:14px;opacity:.8;margin-bottom:4px}
+.pq-price .pq-amt{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:44px;font-weight:800;line-height:1.1}
+.pq-price .pq-amt small{font-size:15px;font-weight:600;opacity:.8}
+.pq-price li::before{content:"✓";position:absolute;left:0;color:#7fe0a5;font-weight:700}
+.pq-sum{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin-bottom:14px}
+.pq-sum dt{color:var(--pq-muted)} .pq-sum dd{margin:0;font-weight:600;text-align:right}
+.pq-renew{border:1px dashed var(--pq-border);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--pq-muted);margin-bottom:16px}
+.pq-renew b{color:var(--pq-text)}
+.pq-actions{display:grid;gap:10px}
+.pq-note{font-size:12px;color:var(--pq-muted);text-align:center;margin-top:8px}
+.pq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pq [hidden]{display:none!important}
+@media (max-width:560px){
+  .pq-card{padding:20px}.pq h3{font-size:21px}
+  .pq-row,.pq-opts,.pq-phone{grid-template-columns:1fr}
+  .pq-member-g{grid-template-columns:1fr 1fr}.pq-member-g .pq-pct{grid-column:1/-1}
+  .pq-incl ul{columns:1}
+  .pq-price .pq-amt{font-size:38px}
+  .pq-nav .pq-btn{padding:14px 20px}
+  .pq-chip{max-width:62%}
+}
+</style>
+
+<div class="pq-card">
+  <div class="pq-steps" aria-hidden="true">
+    <div class="pq-step">Empresa</div>
+    <div class="pq-step">Tus datos</div>
+    <div class="pq-step">Servicios</div>
+    <div class="pq-step">Pago</div>
+  </div>
+  <div class="pq-top">
+    <div class="pq-chip" data-chipbox hidden>🏢 <b data-out="chip"></b> <button type="button" class="pq-link" data-edit>Editar</button></div>
+    <span class="pq-count" data-out="count">Paso 1 de 6</span>
+  </div>
+
+  <!-- PASO 1: nombre -->
+  <form class="pq-panel on" data-step="1" novalidate>
+    <h3>¿Cómo se llamará tu empresa?</h3>
+    <p class="pq-sub">Escríbelo como quieres verlo en tus documentos. Antes de registrarla verificamos que esté disponible (después te pediremos 2 opciones más, por si acaso).</p>
+    <div class="pq-field pq-name">
+      <label class="pq-sr" for="pq-nombre-llc">Nombre de tu LLC</label>
+      <input type="text" id="pq-nombre-llc" placeholder="Ej. Andes Digital" maxlength="80" autocomplete="organization">
+      <span class="pq-tag">LLC</span>
+    </div>
+    <p class="pq-err" data-err></p>
+    <button type="submit" class="pq-btn">Empezar mi LLC →</button>
+    <div class="pq-trust"><span>100% remoto</span><span>Sin visa ni viajes</span><span>Precio cerrado, sin sorpresas</span></div>
+  </form>
+
+  <!-- PASO 2: estado -->
+  <form class="pq-panel" data-step="2" novalidate>
+    <h3>¿En qué estado la registramos?</h3>
+    <p class="pq-sub">Cada estado tiene su propio costo. Nuestro precio ya incluye la tasa del estado y todo el trámite.</p>
+    <div class="pq-opts">
+      <button type="button" class="pq-opt" data-state="Wyoming"><span class="pq-fee">Desde $399</span><b>Wyoming</b><small>Sin impuesto estatal, privacidad y buena protección para tu negocio.</small><span class="pq-badge">★ Recomendado</span></button>
+      <button type="button" class="pq-opt" data-state="New Mexico"><span class="pq-fee">Desde $399</span><b>New Mexico</b><small>Sin reporte anual estatal. Muy económico de mantener.</small></button>
+      <button type="button" class="pq-opt" data-state="Florida"><span class="pq-fee">Desde $499</span><b>Florida</b><small>Ideal si vas a vender u operar en Florida.</small></button>
+    </div>
+    <div class="pq-field">
+      <label class="pq-more" for="pq-otro-estado">¿Prefieres otro estado? También lo registramos:</label>
+      <select id="pq-otro-estado"><option value="">— Elegir otro estado —</option></select>
+      <p class="pq-sub" style="font-size:13px;margin:8px 0 0">¿Necesitas New York? <a data-out="wa-ny" href="#" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Escríbenos por WhatsApp</a> y te damos el precio.</p>
+    </div>
+    <p class="pq-err" data-err></p>
+    <div class="pq-nav"><button type="button" class="pq-back" data-back>← Atrás</button><button type="submit" class="pq-btn">Continuar →</button></div>
+  </form>
+
+  <!-- PASO 3: datos de contacto -->
+  <form class="pq-panel" data-step="3" novalidate>
+    <h3>Información de contacto</h3>
+    <p class="pq-sub">Guardamos tu avance automáticamente: si algo te interrumpe, puedes continuar después justo donde te quedaste.</p>
+    <div class="pq-row">
+      <div class="pq-field"><label for="pq-nombre">Nombre</label><input type="text" id="pq-nombre" autocomplete="given-name" maxlength="60"></div>
+      <div class="pq-field"><label for="pq-apellido">Apellidos</label><input type="text" id="pq-apellido" autocomplete="family-name" maxlength="60"></div>
+    </div>
+    <div class="pq-field"><label for="pq-email">Email</label><input type="email" id="pq-email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"></div>
+    <div class="pq-field">
+      <label for="pq-tel">WhatsApp / celular</label>
+      <div class="pq-phone">
+        <select id="pq-pais" aria-label="País y código"></select>
+        <input type="tel" id="pq-tel" autocomplete="tel-national" maxlength="20" placeholder="Tu número">
+      </div>
+    </div>
+    <div class="pq-field">
+      <label for="pq-fuente">¿Cómo nos conociste? <small>(opcional)</small></label>
+      <select id="pq-fuente"><option value="">— Seleccionar —</option><option>Google</option><option>YouTube</option><option>Trustpilot</option><option>Recomendación de un amigo o cliente</option><option>Otro</option></select>
+    </div>
+    <label class="pq-check"><input type="checkbox" id="pq-ok"> <span>Acepto recibir comunicaciones a esta dirección. Puedes cancelar con un clic. Consulta nuestra <a href="privacidad.html" target="_blank" rel="noopener" style="color:inherit;font-weight:700">política de privacidad</a>.</span></label>
+    <p class="pq-err" data-err></p>
+    <div class="pq-nav"><button type="button" class="pq-back" data-back>← Atrás</button><button type="submit" class="pq-btn">Continuar →</button></div>
+  </form>
+
+  <!-- PASO 4: negocio y socios -->
+  <form class="pq-panel" data-step="4" novalidate>
+    <h3>Cuéntanos de tu negocio</h3>
+    <p class="pq-sub">Con esto preparamos tu EIN y tus documentos correctamente desde el primer día.</p>
+    <div class="pq-field">
+      <label for="pq-act">¿A qué se dedica tu empresa?</label>
+      <select id="pq-act"></select>
+      <input type="text" id="pq-act-otro" maxlength="120" placeholder="Describe tu actividad" style="margin-top:8px" hidden>
+      <div class="pq-hint">Es la actividad que va en tus formas del IRS; se guarda con su código oficial (NAICS).</div>
+    </div>
+    <div class="pq-field">
+      <label for="pq-prod">Tu producto o servicio</label>
+      <select id="pq-prod"></select>
+      <input type="text" id="pq-prod-otro" maxlength="120" placeholder="Describe it in English (e.g. Handmade candles sales)" style="margin-top:8px" hidden>
+      <div class="pq-hint">Se guarda en inglés porque es el texto que va en las formas del IRS.</div>
+    </div>
+    <div class="pq-row">
+      <div class="pq-field">
+        <span class="pq-lbl">¿Cuántos socios (miembros) tendrá?</span>
+        <div class="pq-stepper"><button type="button" data-socios="-1" aria-label="Menos socios">−</button><span data-out="socios">1</span><button type="button" data-socios="1" aria-label="Más socios">+</button></div>
+      </div>
+      <div class="pq-field"><label for="pq-admin">¿Quién será el responsable de la LLC?</label><input type="text" id="pq-admin" maxlength="120"></div>
+    </div>
+    <span class="pq-lbl">Datos de cada socio <small>— la propiedad debe sumar exactamente 100%</small></span>
+    <div data-out="members"></div>
+    <p class="pq-total">Propiedad total: <b data-out="total" class="ok">100%</b></p>
+    <p class="pq-err" data-err></p>
+    <div class="pq-nav"><button type="button" class="pq-back" data-back>← Atrás</button><button type="submit" class="pq-btn">Continuar →</button></div>
+  </form>
+
+  <!-- PASO 5: plan -->
+  <form class="pq-panel" data-step="5" novalidate>
+    <h3>Tu LLC y servicios adicionales</h3>
+    <p class="pq-sub">Este es el precio de crear tu LLC. Si lo necesitas, puedes añadir servicios adicionales; son opcionales.</p>
+    <div class="pq-price">
+      <div class="pq-what">Creación de tu LLC en <span data-out="e-estado"></span> · pago único</div>
+      <div class="pq-amt"><span data-out="e-precio">$399</span> <small>USD</small></div>
+    </div>
+    <div class="pq-incl">
+      <h4>La creación de tu LLC incluye</h4>
+      <ul>
+        <li>Revisión de la disponibilidad del nombre de tu LLC</li>
+        <li>Preparación y presentación de los Artículos de Organización</li>
+        <li>Trámite del EIN (para extranjeros, actualmente de 4 a 6 semanas)</li>
+        <li>Agente residente durante 1 año</li>
+        <li>Dirección principal de la LLC por 1 año</li>
+        <li>Dirección postal por 1 año</li>
+        <li>Alertas para que no se te pase ninguna fecha</li>
+        <li>Acuerdo operativo, ajustado especialmente a tu LLC</li>
+        <li>Soporte por email y WhatsApp en todo momento</li>
+      </ul>
+    </div>
+    <span class="pq-lbl">Servicios adicionales <small>— opcionales, puedes elegir varios</small></span>
+    <div class="pq-plans">
+      <button type="button" class="pq-opt pq-plan" data-extra="irs" aria-pressed="false">
+        <span class="pq-fee">Declaración al IRS</span><b>Declaración anual de tu LLC ante el IRS</b>
+        <div class="pq-amt"><span data-out="x-irs">$199</span> <small>USD</small></div>
+        <p data-out="x-irs-d"></p>
+        <i>$199 con 1 socio · $299 con 2 socios · +$50 por cada socio a partir del tercero.</i>
+      </button>
+      <button type="button" class="pq-opt pq-plan" data-extra="banco" aria-pressed="false">
+        <span class="pq-fee">Cuenta bancaria</span><b>Asistencia para abrir tu cuenta bancaria online</b>
+        <div class="pq-amt"><span data-out="x-banco">$159</span> <small>USD</small></div>
+        <p>Te ayudamos con tu solicitud en bancos online como Mercury, Wise, Payoneer y Relay.</p>
+        <i>La aprobación final depende del banco.</i>
+      </button>
+      <button type="button" class="pq-opt pq-plan" data-extra="web" aria-pressed="false">
+        <span class="pq-fee">Verificación bancaria</span><b>Página web sencilla para verificación bancaria</b>
+        <div class="pq-amt"><span data-out="x-web">$159</span> <small>USD</small></div>
+        <p>Si tu banco o plataforma te pide una web para verificar tu negocio, te creamos una sencilla.</p>
+        <i>Hosting y dominio no incluidos.</i>
+      </button>
+      <button type="button" class="pq-opt pq-plan" data-extra="seller" aria-pressed="false">
+        <span class="pq-fee">Amazon</span><b>Asistencia para el alta en Seller Central</b>
+        <div class="pq-amt"><span data-out="x-seller">$199</span> <small>USD</small></div>
+        <p>Te ayudamos a dar de alta tu cuenta de vendedor en Amazon con los datos de tu LLC en orden.</p>
+        <i>Para cuando tu LLC ya esté creada.</i>
+      </button>
+    </div>
+    <div class="pq-promise">
+      <h4>Nuestro compromiso: claridad y legalidad</h4>
+      <ul>
+        <li><b>No prometemos cuentas bancarias "garantizadas" ni "afiliaciones" con bancos.</b> La aprobación la decide cada banco y depende de tu situación: tu nacionalidad, tus documentos disponibles y tu tipo de negocio.</li>
+        <li>¿Necesitas algo más? Revisa nuestro <a href="servicios-llc.html" target="_blank" rel="noopener">catálogo de servicios</a>: ahí está el precio y lo que se necesita para cada uno, y mucho más.</li>
+        <li>Trabajamos siempre dentro de la ley. Así te ayudamos a tener éxito, y por eso nos diferenciamos.</li>
+      </ul>
+    </div>
+    <p class="pq-err" data-err></p>
+    <div class="pq-nav"><button type="button" class="pq-back" data-back>← Atrás</button><button type="submit" class="pq-btn">Continuar →</button></div>
+  </form>
+
+  <!-- PASO 6: resumen y pago -->
+  <div class="pq-panel" data-step="6">
+    <h3>Revisa y paga tu LLC</h3>
+    <p class="pq-sub" data-out="residente" hidden>Estos precios son para no residentes. Como vives en EE. UU., escríbenos por WhatsApp y te preparamos un presupuesto a tu medida.</p>
+    <div class="pq-price">
+      <div class="pq-what" data-out="r-what">Creación de tu LLC · pago único</div>
+      <div class="pq-amt"><span data-out="r-total">$399</span> <small>USD</small></div>
+    </div>
+    <dl class="pq-sum">
+      <dt>Empresa</dt><dd data-out="r-llc"></dd>
+      <dt>Estado</dt><dd data-out="r-estado"></dd>
+      <dt>Servicios adicionales</dt><dd data-out="r-extras"></dd>
+      <dt>Socios</dt><dd data-out="r-socios"></dd>
+    </dl>
+    <p class="pq-sub" data-out="r-aviso-extras" hidden></p>
+    <div class="pq-actions">
+      <a class="pq-btn" data-out="tarjeta" href="#" target="_blank" rel="noopener">Pagar con tarjeta</a>
+      <a class="pq-btn alt" data-out="transferencia" href="#">Pagar por transferencia</a>
+      <a class="pq-btn wa" data-out="whatsapp" href="#" target="_blank" rel="noopener">Tengo dudas · Hablar por WhatsApp</a>
+    </div>
+    <p class="pq-note">*El pago con tarjeta tiene un recargo de la plataforma de pagos. Después del pago te pediremos tus documentos por un canal seguro.</p>
+    <button type="button" class="pq-back pq-center" data-back>← Cambiar servicios</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  // ====================== CONFIGURACIÓN ======================
+  var WHATSAPP = '14782260715';
+  var API_LEAD = 'https://polaris-api.llcsandtrademarks.workers.dev/whatsapp-lead';
+  var ESTADOS_URL = 'https://polaris-pagos.llcsandtrademarks.workers.dev/estados';
+  // Servicios adicionales (opcionales):
+  var IRS_1 = 199;      // Declaración al IRS, LLC de 1 socio (Form 1120 + 5472)
+  var IRS_2 = 299;      // Declaración al IRS, LLC de 2 socios (Form 1065 + K-1)
+  var IRS_MAS = 50;     // +$50 por cada socio a partir del tercero
+  var EXTRA_BANCO = 159;  // Asistencia para abrir cuenta bancaria online
+  var EXTRA_WEB = 159;    // Página web sencilla para verificación bancaria (hosting y dominio no incluidos)
+  var EXTRA_SELLER = 199; // Asistencia para el alta en Seller Central
+  // Enlaces de Stripe según el total a pagar.
+  // Standard (ya existen):
+  var STRIPE = {
+    399: 'https://buy.stripe.com/4gM6oJ9XQ9JTgooap9fMA05',
+    499: 'https://buy.stripe.com/cNibJ36LEaNXdcc7cXfMA0i',
+    599: 'https://buy.stripe.com/3cIaEZ9XQ8FPegg54PfMA0h',
+    799: 'https://buy.stripe.com/9B628t9XQ9JT8VWcxhfMA0f',
+    // Los servicios adicionales no se cobran en este cuestionario.
+    0: ''
+  };
+  // Estado: [creación, renovación anual, ¿plan mensual de $49?]
+  // Importes de RESPALDO: al cargar, creación y renovación se sustituyen por los de /estados (ESTADOS_URL).
+  var PRECIOS = {
+    'Wyoming':[399,399,1],'New Mexico':[399,399,1],'Alabama':[499,399,1],'Alaska':[599,399,1],'Arizona':[399,399,1],'Arkansas':[499,499,1],
+    'California':[399,1119,0],'Colorado':[399,399,1],'Connecticut':[499,399,1],'Delaware':[499,699,0],'District of Columbia':[399,599,0],
+    'Florida':[499,499,1],'Georgia':[499,399,1],'Hawaii':[399,399,1],'Idaho':[399,399,1],'Illinois':[499,399,1],'Indiana':[399,399,1],
+    'Iowa':[399,399,1],'Kansas':[499,399,1],'Kentucky':[399,399,1],'Louisiana':[399,399,1],'Maine':[499,399,1],'Maryland':[399,599,0],
+    'Massachusetts':[799,799,0],'Michigan':[399,399,1],'Minnesota':[499,399,1],'Mississippi':[399,399,1],'Missouri':[399,399,1],
+    'Montana':[399,399,1],'Nebraska':[399,399,1],'Nevada':[799,699,0],'New Hampshire':[399,399,1],'New Jersey':[499,399,1],
+    'North Carolina':[499,499,1],'North Dakota':[499,399,1],'Ohio':[399,399,1],'Oklahoma':[399,399,1],
+    'Oregon':[399,399,1],'Pennsylvania':[499,399,1],'Rhode Island':[499,399,1],'South Carolina':[499,399,1],'South Dakota':[499,399,1],
+    'Tennessee':[599,599,0],'Texas':[599,399,1],'Utah':[399,399,1],'Vermont':[499,399,1],'Virginia':[399,399,1],'Washington':[499,399,1],
+    'West Virginia':[399,399,1],'Wisconsin':[499,399,1]
+  };
+  var PAISES = [['México','+52','🇲🇽'],['Colombia','+57','🇨🇴'],['Argentina','+54','🇦🇷'],['Chile','+56','🇨🇱'],['Perú','+51','🇵🇪'],
+    ['Venezuela','+58','🇻🇪'],['Ecuador','+593','🇪🇨'],['Uruguay','+598','🇺🇾'],['Paraguay','+595','🇵🇾'],['Bolivia','+591','🇧🇴'],
+    ['Guatemala','+502','🇬🇹'],['Honduras','+504','🇭🇳'],['El Salvador','+503','🇸🇻'],['Nicaragua','+505','🇳🇮'],['Costa Rica','+506','🇨🇷'],
+    ['Panamá','+507','🇵🇦'],['República Dominicana','+1','🇩🇴'],['Cuba','+53','🇨🇺'],['Puerto Rico','+1','🇵🇷'],['España','+34','🇪🇸'],
+    ['Portugal','+351','🇵🇹'],['Estados Unidos','+1','🇺🇸'],['Otro','','🌎']];
+  // Actividades: [id, texto, código NAICS 2022, productos relacionados (inglés)]
+  var ACTIVIDADES = [
+    ['Servicios profesionales', [
+      ['consult','Consultoría administrativa y de negocios','541611',['Business consulting services','Business management consulting']],
+      ['mkcons','Consultoría de marketing','541613',['Marketing consulting services']],
+      ['tecnica','Otra consultoría técnica o científica','541690',['Technical consulting services']],
+      ['contab','Contabilidad y bookkeeping','541219',['Bookkeeping and accounting services']],
+      ['trad','Traducción e interpretación','541930',['Translation services','Interpretation services']],
+      ['va','Asistente virtual / apoyo a negocios','561110',['Virtual assistant services','Administrative support services']],
+      ['prof','Otros servicios profesionales','541990',['Professional services']]]],
+    ['Tecnología', [
+      ['soft','Desarrollo de software a la medida','541511',['Custom software development','Web design and development services','Mobile app development']],
+      ['ti','Diseño de sistemas / consultoría TI','541512',['IT support and consulting services']],
+      ['saas','Software como producto (SaaS / apps)','513210',['Software as a service (SaaS)','Mobile app development']],
+      ['hosting','Hosting y procesamiento de datos','518210',['Web hosting services','Data processing services']],
+      ['comp','Otros servicios de cómputo','541519',['Computer services']]]],
+    ['Marketing y creativos', [
+      ['publi','Agencia de publicidad / marketing digital','541810',['Digital marketing and advertising services','Social media management services']],
+      ['rp','Relaciones públicas','541820',['Public relations services']],
+      ['diseno','Diseño gráfico','541430',['Graphic design services','Web design and development services']],
+      ['foto','Fotografía','541922',['Photography services']],
+      ['video','Producción de video','512110',['Video production services']],
+      ['musica','Producción musical / audio','512240',['Music production services']],
+      ['creador','Creador de contenido / artista independiente','711510',['Content creation services']]]],
+    ['Ventas', [
+      ['ecom','Ventas por internet (e-commerce, Amazon FBA, dropshipping)','455219',['Online sales of consumer products','Online retail sales (Amazon FBA)','Dropshipping of consumer goods']],
+      ['ropa','Venta de ropa','458110',['Clothing and apparel sales']],
+      ['joyas','Venta de joyería','458310',['Jewelry sales']],
+      ['cosm','Venta de cosméticos y belleza','456120',['Beauty and cosmetic products sales']],
+      ['suple','Venta de alimentos y suplementos','456191',['Dietary supplements sales','Food products sales']],
+      ['menudeo','Otras ventas al menudeo','459999',['Retail sales of consumer products']],
+      ['mayoreo','Mayoreo / intermediario de importación y exportación','425120',['Import and export of goods','Wholesale trade brokerage']]]],
+    ['Transporte y logística', [
+      ['truckl','Transporte de carga local (trucking)','484110',['Trucking services','Freight transportation services']],
+      ['truckld','Transporte de carga larga distancia','484121',['Trucking services','Freight transportation services']],
+      ['broker','Logística / freight broker','488510',['Freight brokerage and logistics services']],
+      ['courier','Paquetería y mensajería','492110',['Courier and delivery services']]]],
+    ['Bienes raíces e inversiones', [
+      ['renta','Renta de propiedades residenciales','531110',['Residential property rentals']],
+      ['agente','Agencia de bienes raíces','531210',['Real estate brokerage services']],
+      ['inmob','Otras actividades inmobiliarias','531390',['Real estate investment','Real estate services']],
+      ['invers','Inversiones financieras','523999',['Financial investments']]]],
+    ['Educación', [
+      ['cursos','Cursos y capacitación','611430',['Online courses and coaching services','Digital products sales (courses, ebooks)']]]]
+  ];
+  // Países en orden alfabético (en español); "Otro" siempre al final.
+  PAISES.sort(function (a, b) {
+    if (a[0] === 'Otro') return 1; if (b[0] === 'Otro') return -1;
+    return a[0].localeCompare(b[0], 'es');
+  });
+  var RESIDENCIA = ['No, soy extranjero y no tengo ITIN ni SSN','Tengo ITIN','Tengo SSN','Soy residente de EE. UU.'];
+  var MAX_SOCIOS = 10;
+  // ===========================================================
+
+  var root = document.getElementById('cotiza-tu-llc');
+  if (!root) return;
+  var $ = function (s) { return root.querySelector(s); };
+  var $$ = function (s) { return root.querySelectorAll(s); };
+  var panels = $$('.pq-panel'), steps = $$('.pq-step');
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var KEY = 'polaris_cotizador_v2';
+  // New York no se ofrece aquí (requiere publicación en periódico): se cotiza por WhatsApp.
+  var DESTACADOS = ['Wyoming', 'New Mexico', 'Florida'];
+  var ACT = {}, PRODUCTOS = [];
+  ACTIVIDADES.forEach(function (g) { g[1].forEach(function (a) {
+    ACT[a[0]] = { txt: a[1], naics: a[2], prods: a[3] };
+    a[3].forEach(function (p) { if (PRODUCTOS.indexOf(p) < 0) PRODUCTOS.push(p); });
+  }); });
+  PRODUCTOS.sort();
+
+  var d = { paso: 1, empresa: '', estado: '', nombre: '', apellido: '', email: '', tel: '', pais: 'México',
+            act: '', actOtro: '', prod: '', prodOtro: '', admin: '', fuente: '', extras: [], socios: [] };
+  var enviado = {}, fin = false, CADUCA_MS = 24 * 60 * 60 * 1000;
+  // Los datos guardados en el navegador caducan a las 24 h y se borran al terminar el pedido.
+  try {
+    var g = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (!g.ts || Date.now() - g.ts > CADUCA_MS) { g = {}; localStorage.removeItem(KEY); }
+    for (var k in d) if (g[k] !== undefined) d[k] = g[k];
+  } catch (e) {}
+  function guardar() { if (fin) return; d.ts = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+
+  function el(tag, attrs, txt) { var x = document.createElement(tag); for (var a in attrs) x.setAttribute(a, attrs[a]); if (txt != null) x.textContent = txt; return x; }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z]/g, ''); }
+  function money(n) { return '$' + n.toLocaleString('en-US'); }
+  function nombreLLC() { return d.empresa.replace(/[,.\s]*(llc|l\.l\.c\.?)$/i, '').trim() + ' LLC'; }
+  function error(n, msg) { var e = panels[n - 1].querySelector('[data-err]'); if (e) e.textContent = msg || ''; return false; }
+  function out(name) { return $('[data-out="' + name + '"]'); }
+
+  // ----- Listas -----
+  var selEstado = $('#pq-otro-estado');
+  function pintarEstados() {
+    var elegido = selEstado.value;
+    while (selEstado.options.length > 1) selEstado.remove(1);
+    Object.keys(PRECIOS).filter(function (s) { return DESTACADOS.indexOf(s) < 0; }).forEach(function (s) {
+      selEstado.appendChild(el('option', { value: s }, s + ' — desde ' + money(PRECIOS[s][0])));
+    });
+    selEstado.value = elegido;
+    DESTACADOS.forEach(function (s) { var f = $('[data-state="' + s + '"] .pq-fee'); if (f) f.textContent = 'Desde ' + money(PRECIOS[s][0]); });
+  }
+  pintarEstados();
+  // Precios en vivo: si falla o tarda, el cuestionario sigue con los importes de respaldo, sin errores visibles.
+  var vivos = false;
+  function cargarPreciosVivos() {
+    if (vivos || typeof fetch !== 'function') return;
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    fetch(ESTADOS_URL, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.ok ? r.json() : null; }).then(function (live) {
+      clearTimeout(t);
+      if (!live || typeof live !== 'object') return;
+      var hay = false;
+      Object.keys(PRECIOS).forEach(function (s) {
+        var l = live[slug(s)];
+        if (!l || typeof l.formacion !== 'number' || !isFinite(l.formacion)) return;
+        PRECIOS[s][0] = l.formacion; hay = true;
+        if (typeof l.mantenimiento === 'number' && isFinite(l.mantenimiento)) PRECIOS[s][1] = l.mantenimiento;
+      });
+      if (!hay) return;
+      vivos = true;
+      pintarEstados();
+      if (d.estado && !enviado.pedido) { if (d.paso === 5) prepararServicios(); else if (d.paso === 6) prepararPago(); }
+    }).catch(function () { clearTimeout(t); });
+  }
+  cargarPreciosVivos();
+  out('wa-ny').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hola, quiero información y precio para abrir una LLC en New York.');
+  var selPais = $('#pq-pais');
+  PAISES.forEach(function (p) { selPais.appendChild(el('option', { value: p[0], 'data-cc': p[1] }, p[2] + ' ' + (p[0] === 'Otro' ? 'Otro país' : p[0] + ' ' + p[1]))); });
+  var selAct = $('#pq-act');
+  selAct.appendChild(el('option', { value: '' }, '— Seleccionar —'));
+  ACTIVIDADES.forEach(function (g) {
+    var og = el('optgroup', { label: g[0] });
+    g[1].forEach(function (a) { og.appendChild(el('option', { value: a[0] }, a[1])); });
+    selAct.appendChild(og);
+  });
+  selAct.appendChild(el('option', { value: 'otro' }, 'Otra actividad (escribir)'));
+  var selProd = $('#pq-prod');
+  function llenarProductos() {
+    var rel = ACT[d.act] ? ACT[d.act].prods : [];
+    selProd.innerHTML = '';
+    selProd.appendChild(el('option', { value: '' }, '— Seleccionar —'));
+    if (rel.length) { var og = el('optgroup', { label: 'Sugeridos para tu actividad' }); rel.forEach(function (p) { og.appendChild(el('option', { value: p }, p)); }); selProd.appendChild(og); }
+    var og2 = el('optgroup', { label: rel.length ? 'Otras opciones' : 'Opciones' });
+    PRODUCTOS.filter(function (p) { return rel.indexOf(p) < 0; }).forEach(function (p) { og2.appendChild(el('option', { value: p }, p)); });
+    selProd.appendChild(og2);
+    selProd.appendChild(el('option', { value: 'other' }, 'Other (escribir)'));
+    selProd.value = d.prod && (d.prod === 'other' || PRODUCTOS.indexOf(d.prod) >= 0) ? d.prod : '';
+  }
+
+  // ----- Navegación -----
+  var GRUPOS = [[1, 2], [3, 4], [5, 5], [6, 6]];
+  function ir(n) {
+    d.paso = n; guardar();
+    panels.forEach(function (p) { p.classList.toggle('on', +p.dataset.step === n); });
+    steps.forEach(function (s, i) {
+      var a = GRUPOS[i][0], b = GRUPOS[i][1], f = n > b ? 1 : n < a ? 0 : (n - a + 1) / (b - a + 1);
+      s.style.setProperty('--f', f); s.classList.toggle('on', n >= a);
+    });
+    out('count').textContent = 'Paso ' + n + ' de 6';
+    out('chip').textContent = nombreLLC();
+    $('[data-chipbox]').hidden = n === 1;
+    if (n === 4) prepararNegocio();
+    if (n === 5) { cargarPreciosVivos(); prepararServicios(); }
+    if (n === 6) prepararPago();
+    var top = root.getBoundingClientRect().top;
+    if (top < 0) window.scrollBy({ top: top - 20, behavior: 'smooth' });
+  }
+  $$('[data-back]').forEach(function (b) { b.addEventListener('click', function () { ir(d.paso - 1); }); });
+  $('[data-edit]').addEventListener('click', function () { ir(1); });
+
+  // ----- Paso 1 -----
+  $('#pq-nombre-llc').value = d.empresa;
+  panels[0].addEventListener('submit', function (e) {
+    e.preventDefault();
+    d.empresa = $('#pq-nombre-llc').value.trim();
+    if (d.empresa.length < 2) return error(1, 'Escribe el nombre que te gustaría para tu empresa.');
+    error(1); ir(2);
+    if (typeof gtag === 'function') gtag('event', 'cotizador_inicio');
+  });
+
+  // ----- Paso 2 -----
+  function marcarEstado(s) {
+    d.estado = PRECIOS[s] ? s : '';
+    $$('[data-state]').forEach(function (b) { b.classList.toggle('sel', b.dataset.state === d.estado); });
+    selEstado.value = d.estado && DESTACADOS.indexOf(d.estado) < 0 ? d.estado : '';
+    error(2); guardar();
+  }
+  marcarEstado(d.estado);
+  $$('[data-state]').forEach(function (b) { b.addEventListener('click', function () { marcarEstado(b.dataset.state); }); });
+  selEstado.addEventListener('change', function () { marcarEstado(selEstado.value); });
+  panels[1].addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!d.estado) return error(2, 'Elige un estado. Si no estás seguro, Wyoming es nuestra recomendación.');
+    ir(3);
+  });
+
+  // ----- Paso 3 -----
+  $('#pq-nombre').value = d.nombre; $('#pq-apellido').value = d.apellido; $('#pq-email').value = d.email;
+  $('#pq-tel').value = d.tel; selPais.value = d.pais || 'México'; $('#pq-fuente').value = d.fuente;
+  function telefono() { var o = selPais.selectedOptions[0], cc = o ? o.getAttribute('data-cc') : ''; return (cc ? cc + ' ' : '') + d.tel; }
+  panels[2].addEventListener('submit', function (e) {
+    e.preventDefault();
+    d.nombre = $('#pq-nombre').value.trim(); d.apellido = $('#pq-apellido').value.trim();
+    d.email = $('#pq-email').value.trim(); d.tel = $('#pq-tel').value.trim(); d.pais = selPais.value; d.fuente = $('#pq-fuente').value;
+    if (d.nombre.length < 2) return error(3, 'Escribe tu nombre.');
+    if (d.apellido.length < 2) return error(3, 'Escribe tus apellidos.');
+    if (!EMAIL_RE.test(d.email)) return error(3, 'Revisa tu correo electrónico.');
+    if (d.tel.replace(/\D/g, '').length < 7) return error(3, 'Escribe tu número de WhatsApp o celular.');
+    if (!$('#pq-ok').checked) return error(3, 'Marca la casilla para continuar.');
+    error(3); enviarLead('datos'); ir(4);
+  });
+
+  // ----- Paso 4 -----
+  var membersBox = out('members');
+  function socioVacio() { return { nombre: '', apellido: '', pct: '', res: '', email: '', avisos: false }; }
+  function prepararNegocio() {
+    if (!d.socios.length) d.socios = [socioVacio()];
+    var s1 = d.socios[0];
+    if (!s1.nombre) s1.nombre = d.nombre; if (!s1.apellido) s1.apellido = d.apellido;
+    if (!s1.email) { s1.email = d.email; s1.avisos = true; }
+    if (d.socios.length === 1 && !s1.pct) s1.pct = '100';
+    if (!d.admin) d.admin = d.nombre + ' ' + d.apellido;
+    selAct.value = d.act; $('#pq-act-otro').value = d.actOtro; $('#pq-act-otro').hidden = d.act !== 'otro';
+    llenarProductos(); $('#pq-prod-otro').value = d.prodOtro; $('#pq-prod-otro').hidden = d.prod !== 'other';
+    $('#pq-admin').value = d.admin;
+    pintarSocios();
+  }
+  function pintarSocios() {
+    out('socios').textContent = d.socios.length;
+    membersBox.innerHTML = '';
+    d.socios.forEach(function (s, i) {
+      var c = el('div', { class: 'pq-member' });
+      var h = el('div', { class: 'pq-member-h' }, 'Socio ' + (i + 1));
+      if (i === 0) h.appendChild(el('em', {}, 'TÚ / SOCIO PRINCIPAL'));
+      c.appendChild(h);
+      var g = el('div', { class: 'pq-member-g' });
+      g.appendChild(campo(i, 'nombre', 'Nombre(s)', 'text', 60));
+      g.appendChild(campo(i, 'apellido', 'Apellidos', 'text', 60));
+      var p = campo(i, 'pct', '% de propiedad', 'number', 3); p.classList.add('pq-pct'); g.appendChild(p);
+      c.appendChild(g);
+      var fr = el('div', { class: 'pq-field' });
+      var idr = 'pq-s' + i + '-res';
+      fr.appendChild(el('label', { for: idr }, '¿Es residente de EE. UU. o tiene ITIN o SSN?'));
+      var sr = el('select', { id: idr }); sr.appendChild(el('option', { value: '' }, '— Seleccionar —'));
+      RESIDENCIA.forEach(function (r) { sr.appendChild(el('option', { value: r }, r)); });
+      sr.value = s.res; sr.addEventListener('change', function () { s.res = sr.value; guardar(); });
+      fr.appendChild(sr); c.appendChild(fr);
+      var fe = campo(i, 'email', 'Email del socio', 'email', 120);
+      fe.querySelector('label').appendChild(el('small', {}, ' (opcional, para seguimiento)'));
+      c.appendChild(fe);
+      var ck = el('label', { class: 'pq-check', style: 'margin:0' }); var cb = el('input', { type: 'checkbox' }); cb.checked = !!s.avisos;
+      cb.addEventListener('change', function () { s.avisos = cb.checked; guardar(); });
+      ck.appendChild(cb); ck.appendChild(document.createTextNode(' Enviarle los correos de seguimiento del pedido y del trámite'));
+      c.appendChild(ck);
+      membersBox.appendChild(c);
+    });
+    total();
+  }
+  function campo(i, key, label, type, max) {
+    var f = el('div', { class: 'pq-field' }), id = 'pq-s' + i + '-' + key;
+    f.appendChild(el('label', { for: id }, label));
+    var inp = el('input', { type: type, id: id, maxlength: max });
+    if (type === 'number') { inp.min = 1; inp.max = 100; inp.step = 'any'; inp.inputMode = 'decimal'; }
+    inp.value = d.socios[i][key] || '';
+    inp.addEventListener('input', function () { d.socios[i][key] = inp.value.trim(); if (key === 'pct') total(); guardar(); });
+    f.appendChild(inp); return f;
+  }
+  function suma() { return d.socios.reduce(function (t, s) { return t + (parseFloat(s.pct) || 0); }, 0); }
+  function total() { var t = Math.round(suma() * 100) / 100, b = out('total'); b.textContent = t + '%'; b.className = t === 100 ? 'ok' : 'bad'; }
+  $$('[data-socios]').forEach(function (b) { b.addEventListener('click', function () {
+    var n = Math.min(MAX_SOCIOS, Math.max(1, d.socios.length + +b.dataset.socios));
+    if (n === d.socios.length) return;
+    while (d.socios.length < n) d.socios.push(socioVacio());
+    d.socios.length = n;
+    var base = Math.floor(100 / n), resto = 100 - base * n;
+    d.socios.forEach(function (s, i) { s.pct = String(base + (i === 0 ? resto : 0)); });
+    guardar(); pintarSocios();
+  }); });
+  selAct.addEventListener('change', function () {
+    d.act = selAct.value; $('#pq-act-otro').hidden = d.act !== 'otro';
+    var rel = ACT[d.act] ? ACT[d.act].prods : [];
+    if (rel.length && (!d.prod || d.prod === 'other' || rel.indexOf(d.prod) < 0)) d.prod = rel[0];
+    llenarProductos(); $('#pq-prod-otro').hidden = d.prod !== 'other'; guardar();
+  });
+  selProd.addEventListener('change', function () { d.prod = selProd.value; $('#pq-prod-otro').hidden = d.prod !== 'other'; guardar(); });
+  panels[3].addEventListener('submit', function (e) {
+    e.preventDefault();
+    d.actOtro = $('#pq-act-otro').value.trim(); d.prodOtro = $('#pq-prod-otro').value.trim();
+    d.admin = $('#pq-admin').value.trim();
+    if (!d.act) return error(4, 'Elige a qué se dedica tu empresa.');
+    if (d.act === 'otro' && d.actOtro.length < 3) return error(4, 'Describe la actividad de tu empresa.');
+    if (!d.prod) return error(4, 'Elige tu producto o servicio.');
+    if (d.prod === 'other' && d.prodOtro.length < 3) return error(4, 'Describe tu producto o servicio en inglés.');
+    if (d.admin.length < 3) return error(4, 'Escribe quién será el responsable de la LLC.');
+    for (var i = 0; i < d.socios.length; i++) {
+      var s = d.socios[i], n = 'Socio ' + (i + 1) + ': ';
+      if (s.nombre.length < 2 || s.apellido.length < 2) return error(4, n + 'escribe nombre y apellidos.');
+      if (!(parseFloat(s.pct) > 0)) return error(4, n + 'escribe su % de propiedad.');
+      if (!s.res) return error(4, n + 'indica si es residente de EE. UU. o tiene ITIN o SSN.');
+      if (s.email && !EMAIL_RE.test(s.email)) return error(4, n + 'revisa su email.');
+    }
+    if (Math.abs(suma() - 100) > 0.01) return error(4, 'La propiedad de los socios debe sumar exactamente 100%.');
+    error(4); guardar(); ir(5);
+  });
+
+  // ----- Paso 5 -----
+  var ORDEN_EXTRAS = ['irs', 'banco', 'web', 'seller'];
+  var NOMBRES_EXTRAS = {
+    irs: 'Declaración anual al IRS',
+    banco: 'Asistencia para abrir cuenta bancaria online',
+    web: 'Página web sencilla para verificación bancaria',
+    seller: 'Asistencia para el alta en Seller Central'
+  };
+  function precioIRS() { var n = d.socios.length; return n <= 1 ? IRS_1 : IRS_2 + IRS_MAS * (n - 2); }
+  function formaIRS() { return d.socios.length > 1 ? '1065 + K-1' : '1120 + 5472'; }
+  function precioExtra(k) { return k === 'irs' ? precioIRS() : k === 'banco' ? EXTRA_BANCO : k === 'web' ? EXTRA_WEB : EXTRA_SELLER; }
+  function nombreExtra(k) { return NOMBRES_EXTRAS[k]; }
+  // Si cualquiera de los socios declara que es residente de EE. UU. o que tiene SSN, no se ofrece la declaración al IRS.
+  function sinIRS() { return d.socios.some(function (s) { return RESIDENCIA.indexOf(s.res) >= 2; }); }
+  function extrasElegidos() { return ORDEN_EXTRAS.filter(function (k) { return d.extras.indexOf(k) >= 0 && !(k === 'irs' && sinIRS()); }); }
+  function totalExtras() { return extrasElegidos().reduce(function (t, k) { return t + precioExtra(k); }, 0); }
+  function prepararServicios() {
+    $('[data-extra="irs"]').hidden = sinIRS();
+    out('e-estado').textContent = d.estado;
+    out('e-precio').textContent = money(PRECIOS[d.estado][0]);
+    out('x-irs').textContent = money(precioIRS());
+    out('x-irs-d').textContent = 'Preparamos y presentamos la declaración anual de tu LLC ante el IRS (formularios ' + formaIRS() + ').';
+    out('x-banco').textContent = money(EXTRA_BANCO);
+    out('x-web').textContent = money(EXTRA_WEB);
+    out('x-seller').textContent = money(EXTRA_SELLER);
+    $$('[data-extra]').forEach(function (b) {
+      var on = d.extras.indexOf(b.dataset.extra) >= 0;
+      b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  $$('[data-extra]').forEach(function (b) { b.addEventListener('click', function () {
+    var k = b.dataset.extra, i = d.extras.indexOf(k);
+    if (i >= 0) d.extras.splice(i, 1); else d.extras.push(k);
+    guardar(); prepararServicios();
+  }); });
+  panels[4].addEventListener('submit', function (e) {
+    e.preventDefault();
+    ir(6);
+  });
+
+  // ----- Paso 6 -----
+  // Solo la creación se cobra aquí (tarjeta/transferencia); los servicios adicionales se cobran aparte.
+  function totalPedido() { return PRECIOS[d.estado][0]; }
+  function prepararPago() {
+    var t = totalPedido(), s = slug(d.estado), ex = extrasElegidos();
+    out('r-what').textContent = 'Creación de tu LLC · pago único';
+    out('r-total').textContent = money(t);
+    out('r-llc').textContent = nombreLLC();
+    out('r-estado').textContent = d.estado;
+    out('r-extras').textContent = ex.length ? ex.map(function (k) { return nombreExtra(k) + ' (' + money(precioExtra(k)) + ')'; }).join('; ') : 'Ninguno';
+    var aviso = out('r-aviso-extras'); aviso.hidden = !ex.length;
+    if (ex.length) aviso.textContent = 'Los servicios adicionales que has elegido (' + money(totalExtras()) + ') no se pagan ahora: te enviamos su enlace de pago por WhatsApp o email. Ahora pagas solo la creación de tu LLC.';
+    out('r-socios').textContent = d.socios.length;
+    out('residente').hidden = d.pais !== 'Estados Unidos';
+    var ref = 'formacion_' + s;
+    var msgWa = 'Hola, soy ' + d.nombre + ' ' + d.apellido + '. Quiero abrir "' + nombreLLC() + '" en ' + d.estado +
+      ' (' + money(t) + ')' + (ex.length ? ', y añadir: ' + ex.map(nombreExtra).join(', ') : '') + '.';
+    var tj = out('tarjeta');
+    if (STRIPE[t]) {
+      tj.href = STRIPE[t] + '?client_reference_id=' + ref + '&prefilled_email=' + encodeURIComponent(d.email);
+      tj.textContent = 'Pagar con tarjeta';
+    } else {
+      tj.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msgWa + ' Quiero pagar con tarjeta, ¿me envían el enlace?');
+      tj.textContent = 'Pagar con tarjeta (te enviamos el enlace)';
+    }
+    out('transferencia').href = 'pago-transferencia.html?estado=' + s + '&servicio=formacion';
+    out('whatsapp').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msgWa + ' Tengo algunas dudas.');
+    enviarLead('pedido');
+  }
+
+  // ----- Envío de datos al sistema de Polaris -----
+  function enviarLead(tipo) {
+    if (enviado[tipo]) return; enviado[tipo] = true;
+    var partes = ['Empresa: ' + nombreLLC(), 'Estado: ' + d.estado, 'País: ' + d.pais, 'WhatsApp: ' + telefono()];
+    if (d.fuente) partes.push('Nos conoció por: ' + d.fuente);
+    if (tipo === 'pedido') {
+      var a = ACT[d.act];
+      partes.push('Creación: ' + money(totalPedido()) + ' (pago único)');
+      var exs = extrasElegidos();
+      partes.push('Servicios adicionales: ' + (exs.length ? exs.map(function (k) { return nombreExtra(k) + ' ' + money(precioExtra(k)); }).join('; ') + ' (total ' + money(totalExtras()) + ', se cobran aparte)' : 'ninguno'));
+      partes.push('Actividad: ' + (a ? a.txt + ' [NAICS ' + a.naics + ']' : 'Otra: ' + d.actOtro));
+      partes.push('Producto/servicio: ' + (d.prod === 'other' ? d.prodOtro : d.prod));
+      partes.push('Responsable: ' + d.admin);
+      partes.push('Socios: ' + d.socios.map(function (s) { return s.nombre + ' ' + s.apellido + ' ' + s.pct + '% (' + s.res + (s.email ? ', ' + s.email + (s.avisos ? ', recibe avisos' : '') : '') + ')'; }).join('; '));
+    }
+    var mensaje = '[Cotizador LLC – ' + (tipo === 'pedido' ? 'pedido completo' : 'datos de contacto') + '] ' + partes.join(' | ');
+    var origen; try { origen = window.PolarisOrigen && window.PolarisOrigen.get() || undefined; } catch (e) {}
+    try {
+      fetch(API_LEAD, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+        body: JSON.stringify({ nombre: d.nombre + ' ' + d.apellido, email: d.email, mensaje: mensaje.slice(0, 1024), pagina_origen: location.href, origen_captura: origen })
+      }).catch(function () {});
+    } catch (e) {}
+    if (typeof gtag === 'function') gtag('event', tipo === 'pedido' ? 'begin_checkout' : 'generate_lead', { estado: d.estado, value: totalPedido(), currency: 'USD' });
+    if (tipo === 'pedido') { fin = true; try { localStorage.removeItem(KEY); } catch (e) {} }
+  }
+
+  // Retomar donde se quedó (sin saltar validaciones)
+  var reanudar = 1;
+  if (d.empresa) reanudar = 2;
+  if (reanudar === 2 && d.estado) reanudar = 3;
+  ir(Math.min(d.paso || 1, reanudar));
+})();
+</script>
+</section>
+<!-- ===================== FIN DEL CUESTIONARIO ===================== -->
 <!-- SECCIÓN 2 — VÍDEO DE BIENVENIDA (Yadira) -->
 <section class="video-section">
 <div class="video-frame">
