@@ -104,6 +104,21 @@
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn-soft { background: var(--white); color: var(--navy); border: 1.5px solid var(--navy); }
     .btn-soft:hover { background: var(--navy-pale); }
+    /* Hero con el cuestionario "Abre tu LLC" (dos columnas en escritorio, apilado en móvil) */
+    .hero-inner { width: 100%; }
+    .hero .pq--hero { max-width: none; width: 100%; margin: 0; padding: 0; }
+    @media (min-width: 1001px) {
+      .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 3rem; align-items: center; }
+    }
+    @media (max-width: 1000px) {
+      .hero-inner { display: flex; flex-direction: column; }
+      .hero-content { display: contents; }
+      .hero h1 { order: 1; }
+      .hero-sub { order: 2; }
+      .hero .pq--hero { order: 3; margin-bottom: 1.75rem; }
+      .hero-seal { order: 4; align-self: flex-start; }
+      .hero-ctas { order: 5; }
+    }
 
     /* ── SECCIONES CLARAS ── */
     .home-section { padding: 4.5rem 2rem; }
@@ -258,16 +273,13 @@
 <p class="hero-sub">Ya hemos ayudado a cientos de hispanos a abrir su empresa en Estados Unidos y aprovechar todo su potencial.</p>
 <p class="hero-seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>Profesionales registrados ante el IRS (PTIN P03407206)</p>
 <div class="hero-ctas">
-<a class="btn btn-navy" href="precios-llc.html">Quiero abrir mi LLC ahora</a>
 <a class="btn btn-soft" href="#ya-tienes-llc">¿Ya tienes LLC? Pásate GRATIS a Polaris</a>
 </div>
 </div>
-</div>
-</section>
 <!-- Cuestionario "Abre tu LLC" (portada). Todo en este bloque: estilos, contenido y script.
      Enlaces, servicios adicionales y listas: busca "CONFIGURACIÓN" en el <script>.
      Los precios de creación salen en vivo de /estados (polaris-pagos); los de PRECIOS son solo respaldo. -->
-<section class="pq" id="cotiza-tu-llc" aria-label="Abre tu LLC">
+<section class="pq pq--hero" id="cotiza-tu-llc" aria-label="Abre tu LLC">
 <style>
 .pq{--pq-navy:#0d2137;--pq-navy-mid:#163352;--pq-navy-light:#1e4a72;--pq-pale:#e8f0f8;--pq-text:#0d1b2a;--pq-muted:#4a5a6b;--pq-border:#d0dce8;--pq-ok:#1a8a4a;--pq-bad:#b42318;--pq-wa:#25D366;
   font-family:'DM Sans',Arial,sans-serif;color:var(--pq-text);max-width:640px;margin:0 auto;padding:0 16px;box-sizing:border-box}
@@ -1016,6 +1028,8 @@
 </script>
 </section>
 <!-- ===================== FIN DEL CUESTIONARIO ===================== -->
+</div>
+</section>
 <!-- SECCIÓN 2 — VÍDEO DE BIENVENIDA (Yadira) -->
 <section class="video-section">
 <div class="video-frame">
