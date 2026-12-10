@@ -173,6 +173,18 @@
         <div class="inv-warning">Requiere token firmado del aviso — no funciona como enlace suelto.</div>
         <a href="seguimiento-lead.html" class="inv-card-cta">Abrir →</a>
       </div>
+      <div class="fm-card" style="display:flex;flex-direction:column;">
+        <div class="inv-card-title">Datos para la declaración al IRS</div>
+        <div class="inv-card-desc">Página privada (noindex, fuera del sitemap y del menú, sin analítica) con el formulario del Form 1120 + Form 5472 para LLC de un solo dueño extranjero; POST /irs-formulario de polaris-api envía a avisos@ un correo con el botón «Generar PDF»</div>
+        <div class="inv-warning">Se comparte solo por enlace directo con el cliente. Cada envío genera un correo real a avisos@ con un enlace que lleva datos fiscales codificados.</div>
+        <a href="declaracion-irs.html" class="inv-card-cta">Abrir →</a>
+      </div>
+      <div class="fm-card" style="display:flex;flex-direction:column;">
+        <div class="inv-card-title">Generar paquete IRS (1120 + 5472)</div>
+        <div class="inv-card-desc">Página privada (noindex, sin analítica, CSP estricta) que genera en el navegador el PDF del Form 1120 + Form 5472 con los datos del enlace del correo de avisos@; no envía ni guarda nada</div>
+        <div class="inv-warning">Requiere el enlace del correo (datos tras el #) — sin él solo muestra un aviso; no funciona como enlace suelto.</div>
+        <a href="generar-irs.html" class="inv-card-cta">Abrir →</a>
+      </div>
     </div>
 
     <div class="inv-block-title">Páginas públicas del sitio</div>

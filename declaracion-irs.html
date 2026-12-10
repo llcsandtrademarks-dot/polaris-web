@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta content="#0d2137" name="theme-color"/><link href="favicon-32.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Datos para tu declaración anual al IRS — Proyecto Polaris</title>
+<meta content="Formulario privado para preparar la declaración anual de tu LLC al IRS (Form 1120 y Form 5472)." name="description"/>
+<meta content="noindex, nofollow" name="robots"/>
+<link href="https://proyecto-polaris.com/declaracion-irs.html" rel="canonical"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Consulta Gratis — Proyecto Polaris" name="twitter:title"/>
+<meta content="Contáctanos para una consulta gratuita sobre tu LLC o registro de marca en EE.UU." name="twitter:description"/>
+<meta content="https://proyecto-polaris.com/og-image.jpg" name="twitter:image"/>
+<meta content="website" property="og:type"/>
+<meta content="https://proyecto-polaris.com/declaracion-irs.html" property="og:url"/>
+<meta content="https://proyecto-polaris.com/og-image.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Consulta Gratis — Proyecto Polaris" property="og:title"/>
+<meta content="Cuéntanos tu situación y te asesoramos sin compromiso. Especialistas en LLC y marcas para extranjeros en Estados Unidos." property="og:description"/>
+<meta content="Proyecto Polaris" property="og:site_name"/>
+<meta content="es_ES" property="og:locale"/>
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<!-- FONTS:START -->
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- FONTS:END -->
+<link href="shared.css" rel="stylesheet"/>
+<style>
+    .contact-wrap { max-width: 680px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+    .contact-title { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+    .contact-sub { font-size: 1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 2.5rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 2.5rem; }
+    .info-block { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; }
+
+    /* Formulario propio */
+    .polaris-form { display: flex; flex-direction: column; gap: 14px; }
+    .polaris-form label { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; color: #000; display: block; margin-bottom: 4px; }
+    .polaris-form input,
+    .polaris-form select,
+    .polaris-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #fff;
+      color: #333;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 10px;
+      line-height: 21px;
+    }
+    .polaris-form select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+    .polaris-form textarea { resize: vertical; min-height: 110px; }
+    .polaris-form input:focus,
+    .polaris-form select:focus,
+    .polaris-form textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(13,33,55,0.1);
+    }
+    .polaris-form .field-error { border-color: #d32f2f !important; }
+    .polaris-form .error-msg { color: #d32f2f; font-size: 12px; margin-top: 4px; display: none; }
+    .polaris-form .error-msg.visible { display: block; }
+    .char-counter { font-size: 11px; color: #999; text-align: right; margin-top: 3px; }
+    .char-counter.warn { color: #d32f2f; }
+    .polaris-submit-btn {
+      width: 100%;
+      background-color: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background-color 0.2s;
+    }
+    .polaris-submit-btn:hover { background-color: #163352; }
+    .polaris-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    /* Checkbox */
+    .polaris-checkbox-row { margin-top: 4px; }
+    /* Con el prefijo .polaris-form para ganar en especificidad a ".polaris-form label" (display:block, 14px/600, margin-bottom), que antes anulaba el flex y dejaba la casilla en una línea sola por encima del texto. */
+    .polaris-form .polaris-checkbox-label { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; color: #000; line-height: 18px; margin-bottom: 0; }
+    .polaris-checkbox-label input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .polaris-checkbox-box { flex-shrink: 0; width: 18px; height: 18px; border: 1px solid #ccc; border-radius: 3px; background: #fff; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: border-color 0.15s, background 0.15s; }
+    .polaris-checkbox-label input[type="checkbox"]:checked + .polaris-checkbox-box { background: var(--navy); border-color: var(--navy); }
+    .polaris-checkbox-label input[type="checkbox"]:checked + .polaris-checkbox-box::after { content: ''; display: block; width: 5px; height: 9px; border: 2px solid #fff; border-top: none; border-left: none; transform: rotate(45deg) translate(-1px, -1px); }
+    .polaris-checkbox-label input[type="checkbox"]:focus + .polaris-checkbox-box { box-shadow: 0 0 0 2px rgba(13,33,55,0.2); }
+    .polaris-checkbox-box.field-error-box { border-color: #d32f2f !important; }
+
+    .polaris-privacy { font-family: 'DM Sans', sans-serif; font-size: 12px; color: #666; line-height: 18px; margin-top: 4px; }
+    .polaris-success { display: none; padding: 1.5rem 0; }
+    .polaris-success h4 { font-family: 'DM Sans', sans-serif; font-size: 1.2rem; font-weight: 700; color: #0d2137; margin-bottom: 0.5rem; }
+    .polaris-success p { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: #4a5a6b; line-height: 1.6; }
+
+    .irs-wrap { max-width: 760px; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+    .irs-box { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .irs-box h2 { font-family: var(--font-heading); font-size: 1.15rem; color: var(--navy); margin: 0 0 .75rem; }
+    .irs-box ul { margin: .25rem 0 .75rem 1.2rem; padding: 0; line-height: 1.7; font-size: .95rem; color: var(--text-muted); }
+    .irs-prompt { background: #f5f7fa; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; font-size: .85rem; line-height: 1.6; white-space: pre-wrap; color: #333; }
+    .irs-copy { margin-top: .6rem; background: var(--navy); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+    .polaris-form fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1rem 1.25rem; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+    .polaris-form legend { font-family: var(--font-heading); font-weight: 700; color: var(--navy); padding: 0 .4rem; }
+    .polaris-form .hint { font-size: 12px; color: #666; margin-top: 3px; line-height: 1.5; }
+    .polaris-form .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .polaris-form .fila { grid-template-columns: 1fr; } }
+    .polaris-form .radios { display: flex; gap: 18px; }
+    .polaris-form .radios label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+    .polaris-form .radios input { width: auto; }
+    .hp { position: absolute; left: -5000px; width: 1px; height: 1px; overflow: hidden; }
+    .aviso-no { display: none; background: #fff4e5; border: 1px solid #f0b36b; border-radius: 8px; padding: 12px; font-size: 14px; line-height: 1.6; color: #5b3a00; }
+  </style>
+</head>
+<body>
+<!-- TRUSTPILOT-BAR:START -->
+<div class="tp-badge-bar">
+<a href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
+<img alt="Trustpilot" height="24" src="https://images-static.trustpilot.com/api/stars/5/128x24.png" width="128"/>
+<span>Lee lo que dicen de nosotros en <span class="tp-brand">Trustpilot</span></span>
+</a>
+</div>
+<!-- TRUSTPILOT-BAR:END -->
+<!-- HEADER:START -->
+<nav>
+<a class="nav-logo" href="index.html">
+<img alt="Proyecto Polaris" class="nav-logo-img" height="50" src="logo.png" width="160"/>
+    Proyecto <span>Polaris</span>
+</a>
+<ul class="nav-links">
+<li><a href="index.html">Inicio</a></li>
+<li><a href="servicios-llc.html">Servicios</a></li>
+<li class="nav-dropdown">
+<button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Herramientas<svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+<ul class="nav-dropdown-menu">
+<li><a href="calendario-llc.html">Calendario fiscal</a></li>
+<li><a href="referidos.html">Programa de referidos</a></li>
+<li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+<li><a href="blog/index.html">Noticias</a></li>
+</ul>
+</li>
+<li><a href="nosotros.html">Nosotros</a></li>
+<li><a class="nav-cta" href="contacto.html">Contactar</a></li>
+</ul>
+<button aria-label="Menú" class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+<svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="24"><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+<a href="index.html">Inicio</a>
+<a href="servicios-llc.html">Servicios</a>
+<div class="mobile-submenu">
+<button type="button" class="mobile-submenu-toggle" aria-expanded="false">Herramientas<svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+<div class="mobile-submenu-panel">
+<a href="calendario-llc.html">Calendario fiscal</a>
+<a href="referidos.html">Programa de referidos</a>
+<a href="preguntas-frecuentes.html">Preguntas frecuentes</a>
+<a href="blog/index.html">Noticias</a>
+</div>
+</div>
+<a href="nosotros.html">Nosotros</a>
+<a class="nav-cta" href="contacto.html">Contactar</a>
+</div>
+<!-- HEADER:END -->
+
+<div class="irs-wrap">
+<p class="section-eyebrow">Declaración anual al IRS</p>
+<h1 class="contact-title">Datos para la declaración de tu LLC</h1>
+<p class="contact-sub">Con esta información preparamos el Form 1120 y el Form 5472 de tu LLC. Léelo todo antes de empezar: tardarás unos 15 minutos si tienes los documentos a mano.</p>
+
+<div class="irs-box">
+<h2>Antes de empezar, ten a mano</h2>
+<ul>
+<li>Los estados de cuenta del banco de la LLC del año que vas a declarar.</li>
+<li>Los estados de cuenta de tu cuenta o tarjeta personal, si pagaste gastos de la LLC con tu dinero.</li>
+<li>La carta del IRS con el EIN de tu LLC.</li>
+<li>Tu pasaporte o identificación oficial vigente.</li>
+<li>Tu última declaración presentada al IRS, si ya presentaste alguna.</li>
+</ul>
+<p style="font-size:.9rem;color:var(--text-muted);margin:0;">Los estados de cuenta son solo para que consultes los montos; no necesitas enviarlos aquí.</p>
+</div>
+
+<div class="irs-box">
+<h2>Recomendación para sacar los montos más fácilmente</h2>
+<p style="font-size:.95rem;color:var(--text-muted);line-height:1.7;margin:0 0 .75rem;">Puedes subir tus estados de cuenta a Claude (claude.ai) y pegarle el texto de abajo. Claude te dará los totales que pide el formulario. Revísalos antes de ponerlos.</p>
+<div class="irs-prompt" id="irs-prompt">Te voy a subir los estados de cuenta de mi cuenta de banco personal y de la cuenta de banco de mi LLC del año ____. Soy el único dueño de la LLC. Revisa todos los movimientos del 1 de enero al 31 de diciembre y dame estos totales en dólares, con la lista de movimientos que usaste para cada uno:
+
+1. Aporte de capital: dinero que pasó de mi cuenta personal a la cuenta de la LLC. No incluyas préstamos ni lo que me pagaron clientes o plataformas por ventas o servicios.
+2. Distribución: dinero que pasó de la cuenta de la LLC a mi cuenta personal, retiros en cajero y pagos personales hechos desde la cuenta de la LLC. No incluyas devoluciones de préstamos ni transferencias entre cuentas de la misma LLC.
+3. Gastos de la LLC pagados con mi dinero personal: cargos en mi cuenta o tarjeta personal para abrir o mantener la LLC, como creación de la LLC, trámite del EIN, cuota anual del estado, agente registrado (Registered Agent) o dirección postal.
+4. Préstamos: dinero que le presté a la LLC para que me lo devolviera, y lo que la LLC me devolvió. Si no ves ninguno, dime que no hay.
+5. Saldo final de la cuenta de la LLC al 31 de diciembre.
+
+Suma cada concepto por separado; no restes uno de otro. Si algún movimiento no está claro, pregúntame antes de clasificarlo.</div>
+<button class="irs-copy" id="irs-copy" type="button">Copiar texto</button>
+</div>
+
+<div class="info-block">
+<div id="polaris-form-wrap">
+<form class="polaris-form" id="irsForm" novalidate>
+
+<fieldset><legend>1. Tu LLC</legend>
+<div><label for="anio">¿Qué año quieres declarar?</label>
+<select id="anio" name="anio"><option value="" disabled selected>Selecciona el año</option><option>2023</option><option>2024</option><option>2025</option></select>
+<div class="error-msg" id="err-anio">Selecciona el año.</div></div>
+<div><label for="nombre">Nombre legal de la LLC</label><input type="text" id="nombre" name="nombre" maxlength="120" placeholder="Por ejemplo: EJEMPLO STORE LLC" autocomplete="off"/>
+<div class="error-msg" id="err-nombre">Escribe el nombre legal de la LLC (solo letras, números, espacios y . , &amp; ' ( ) / # -).</div></div>
+<div class="fila"><div><label for="estado_creacion">Estado en el que se creó</label><select id="estado_creacion" name="estado_creacion"><option value="" disabled selected>Selecciona</option><option value="AL">AL</option>
+<option value="AK">AK</option>
+<option value="AZ">AZ</option>
+<option value="AR">AR</option>
+<option value="CA">CA</option>
+<option value="CO">CO</option>
+<option value="CT">CT</option>
+<option value="DE">DE</option>
+<option value="DC">DC</option>
+<option value="FL">FL</option>
+<option value="GA">GA</option>
+<option value="HI">HI</option>
+<option value="ID">ID</option>
+<option value="IL">IL</option>
+<option value="IN">IN</option>
+<option value="IA">IA</option>
+<option value="KS">KS</option>
+<option value="KY">KY</option>
+<option value="LA">LA</option>
+<option value="ME">ME</option>
+<option value="MD">MD</option>
+<option value="MA">MA</option>
+<option value="MI">MI</option>
+<option value="MN">MN</option>
+<option value="MS">MS</option>
+<option value="MO">MO</option>
+<option value="MT">MT</option>
+<option value="NE">NE</option>
+<option value="NV">NV</option>
+<option value="NH">NH</option>
+<option value="NJ">NJ</option>
+<option value="NM">NM</option>
+<option value="NY">NY</option>
+<option value="NC">NC</option>
+<option value="ND">ND</option>
+<option value="OH">OH</option>
+<option value="OK">OK</option>
+<option value="OR">OR</option>
+<option value="PA">PA</option>
+<option value="RI">RI</option>
+<option value="SC">SC</option>
+<option value="SD">SD</option>
+<option value="TN">TN</option>
+<option value="TX">TX</option>
+<option value="UT">UT</option>
+<option value="VT">VT</option>
+<option value="VA">VA</option>
+<option value="WA">WA</option>
+<option value="WV">WV</option>
+<option value="WI">WI</option>
+<option value="WY">WY</option></select>
+<div class="error-msg" id="err-estado_creacion">Selecciona el estado.</div></div>
+<div><label for="fecha_creacion">Fecha en que se creó la LLC</label><input type="date" id="fecha_creacion" name="fecha_creacion" min="2015-01-01"/>
+<div class="error-msg" id="err-fecha_creacion">Indica la fecha de creación (no puede ser posterior al año que declaras).</div></div></div>
+<div><label for="calle">Dirección legal de la LLC: calle y número</label><input type="text" id="calle" name="calle" maxlength="100" autocomplete="off"/>
+<div class="error-msg" id="err-calle">Escribe la calle y el número.</div></div>
+<div class="fila"><div><label for="ciudad">Ciudad</label><input type="text" id="ciudad" name="ciudad" maxlength="60" autocomplete="off"/><div class="error-msg" id="err-ciudad">Escribe la ciudad.</div></div>
+<div><label for="estado_dir">Estado</label><select id="estado_dir" name="estado_dir"><option value="" disabled selected>Selecciona</option><option value="AL">AL</option>
+<option value="AK">AK</option>
+<option value="AZ">AZ</option>
+<option value="AR">AR</option>
+<option value="CA">CA</option>
+<option value="CO">CO</option>
+<option value="CT">CT</option>
+<option value="DE">DE</option>
+<option value="DC">DC</option>
+<option value="FL">FL</option>
+<option value="GA">GA</option>
+<option value="HI">HI</option>
+<option value="ID">ID</option>
+<option value="IL">IL</option>
+<option value="IN">IN</option>
+<option value="IA">IA</option>
+<option value="KS">KS</option>
+<option value="KY">KY</option>
+<option value="LA">LA</option>
+<option value="ME">ME</option>
+<option value="MD">MD</option>
+<option value="MA">MA</option>
+<option value="MI">MI</option>
+<option value="MN">MN</option>
+<option value="MS">MS</option>
+<option value="MO">MO</option>
+<option value="MT">MT</option>
+<option value="NE">NE</option>
+<option value="NV">NV</option>
+<option value="NH">NH</option>
+<option value="NJ">NJ</option>
+<option value="NM">NM</option>
+<option value="NY">NY</option>
+<option value="NC">NC</option>
+<option value="ND">ND</option>
+<option value="OH">OH</option>
+<option value="OK">OK</option>
+<option value="OR">OR</option>
+<option value="PA">PA</option>
+<option value="RI">RI</option>
+<option value="SC">SC</option>
+<option value="SD">SD</option>
+<option value="TN">TN</option>
+<option value="TX">TX</option>
+<option value="UT">UT</option>
+<option value="VT">VT</option>
+<option value="VA">VA</option>
+<option value="WA">WA</option>
+<option value="WV">WV</option>
+<option value="WI">WI</option>
+<option value="WY">WY</option></select><div class="error-msg" id="err-estado_dir">Selecciona el estado.</div></div></div>
+<div><label for="zip">Código postal (ZIP)</label><input type="text" id="zip" name="zip" maxlength="5" inputmode="numeric" autocomplete="off"/><div class="error-msg" id="err-zip">Escribe un código postal de 5 dígitos.</div></div>
+<div><label for="ein">Número EIN de la LLC</label><input type="text" id="ein" name="ein" maxlength="10" placeholder="12-3456789" autocomplete="off"/><div class="error-msg" id="err-ein">Escribe el EIN con 9 dígitos (12-3456789).</div></div>
+<div><label for="actividad">Actividad comercial de la LLC</label>
+<select id="actividad" name="actividad"><option value="" disabled selected>Selecciona</option>
+<option value="ecommerce">Comercio electrónico (e-commerce)</option><option value="marketing">Marketing digital</option><option value="software">Desarrollo de software o páginas web</option><option value="contenido">Creación de contenido</option><option value="asistencia">Asistencia virtual</option><option value="otra">Otra</option></select>
+<div class="error-msg" id="err-actividad">Selecciona la actividad.</div></div>
+<div id="actividad_otra_wrap" style="display:none;"><label for="actividad_otra">Describe la actividad</label><input type="text" id="actividad_otra" name="actividad_otra" maxlength="80"/><div class="error-msg" id="err-actividad_otra">Describe la actividad.</div></div>
+<div><label for="cerro">¿Cerró o va a cerrar la LLC en el año que declaras?</label>
+<select id="cerro" name="cerro"><option value="no">No</option><option value="si">Sí</option></select></div>
+<div id="fecha_cierre_wrap" style="display:none;"><label for="fecha_cierre">Fecha de cierre</label><input type="date" id="fecha_cierre" name="fecha_cierre"/><div class="error-msg" id="err-fecha_cierre">Indica una fecha de cierre dentro del año que declaras y posterior a la creación.</div></div>
+<div><label for="email">Correo electrónico de contacto</label><input type="email" id="email" name="email" maxlength="120" autocomplete="email"/><div class="error-msg" id="err-email">Introduce un correo válido.</div></div>
+</fieldset>
+
+<fieldset><legend>2. ¿Tu LLC cumple las tres condiciones?</legend>
+<div class="hint" style="font-size:13px;color:#333;line-height:1.6;">1. La LLC tiene un solo dueño (miembro único).<br/>2. Ese dueño no es ciudadano ni residente de EE. UU. (no vive en EE. UU. ni tiene tarjeta de residencia, green card).<br/>3. La LLC no tiene oficina, bodega ni empleados en EE. UU.</div>
+<div class="radios"><label><input type="radio" name="cumple" value="si"/> Sí</label><label><input type="radio" name="cumple" value="no"/> No</label></div>
+<div class="error-msg" id="err-cumple">Responde Sí o No.</div>
+<div class="aviso-no" id="aviso-no">Si tu situación no cumple alguna de estas condiciones, este formulario no sirve para tu caso. Escríbenos desde la página de <a href="contacto.html">contacto</a> y te lo explicamos.</div>
+</fieldset>
+
+<fieldset id="resto"><legend>3. El dueño de la LLC</legend>
+<div><label for="dueno_nombre">Nombre completo del dueño</label><input type="text" id="dueno_nombre" name="dueno_nombre" maxlength="100" autocomplete="name"/><div class="error-msg" id="err-dueno_nombre">Escribe el nombre completo.</div></div>
+<div><label for="dueno_direccion">Dirección donde vive el dueño</label><input type="text" id="dueno_direccion" name="dueno_direccion" maxlength="160" placeholder="Calle, número, ciudad, código postal" autocomplete="street-address"/><div class="error-msg" id="err-dueno_direccion">Escribe tu dirección.</div></div>
+<div class="fila"><div><label for="pais_residencia">País donde vive</label><select id="pais_residencia" name="pais_residencia"><option value="" disabled selected>Selecciona</option><option value="SP">España (SP)</option>
+<option value="DR">República Dominicana (DR)</option>
+<option value="MX">México (MX)</option>
+<option value="CO">Colombia (CO)</option>
+<option value="AR">Argentina (AR)</option>
+<option value="CI">Chile (CI)</option>
+<option value="PE">Perú (PE)</option>
+<option value="EC">Ecuador (EC)</option>
+<option value="VE">Venezuela (VE)</option>
+<option value="BL">Bolivia (BL)</option>
+<option value="PA">Paraguay (PA)</option>
+<option value="UY">Uruguay (UY)</option>
+<option value="CS">Costa Rica (CS)</option>
+<option value="PM">Panamá (PM)</option>
+<option value="GT">Guatemala (GT)</option>
+<option value="HO">Honduras (HO)</option>
+<option value="ES">El Salvador (ES)</option>
+<option value="NU">Nicaragua (NU)</option>
+<option value="CU">Cuba (CU)</option>
+<option value="BR">Brasil (BR)</option>
+<option value="IT">Italia (IT)</option>
+<option value="PO">Portugal (PO)</option>
+<option value="FR">Francia (FR)</option>
+<option value="GM">Alemania (GM)</option>
+<option value="UK">Reino Unido (UK)</option>
+<option value="EI">Irlanda (EI)</option>
+<option value="NL">Países Bajos (NL)</option>
+<option value="BE">Bélgica (BE)</option>
+<option value="SZ">Suiza (SZ)</option>
+<option value="CA">Canadá (CA)</option>
+<option value="EK">Guinea Ecuatorial (EK)</option>
+<option value="AN">Andorra (AN)</option></select><div class="error-msg" id="err-pais_residencia">Selecciona el país.</div></div>
+<div><label for="nacionalidad">Nacionalidad</label><select id="nacionalidad" name="nacionalidad"><option value="" disabled selected>Selecciona</option><option value="SP">España (SP)</option>
+<option value="DR">República Dominicana (DR)</option>
+<option value="MX">México (MX)</option>
+<option value="CO">Colombia (CO)</option>
+<option value="AR">Argentina (AR)</option>
+<option value="CI">Chile (CI)</option>
+<option value="PE">Perú (PE)</option>
+<option value="EC">Ecuador (EC)</option>
+<option value="VE">Venezuela (VE)</option>
+<option value="BL">Bolivia (BL)</option>
+<option value="PA">Paraguay (PA)</option>
+<option value="UY">Uruguay (UY)</option>
+<option value="CS">Costa Rica (CS)</option>
+<option value="PM">Panamá (PM)</option>
+<option value="GT">Guatemala (GT)</option>
+<option value="HO">Honduras (HO)</option>
+<option value="ES">El Salvador (ES)</option>
+<option value="NU">Nicaragua (NU)</option>
+<option value="CU">Cuba (CU)</option>
+<option value="BR">Brasil (BR)</option>
+<option value="IT">Italia (IT)</option>
+<option value="PO">Portugal (PO)</option>
+<option value="FR">Francia (FR)</option>
+<option value="GM">Alemania (GM)</option>
+<option value="UK">Reino Unido (UK)</option>
+<option value="EI">Irlanda (EI)</option>
+<option value="NL">Países Bajos (NL)</option>
+<option value="BE">Bélgica (BE)</option>
+<option value="SZ">Suiza (SZ)</option>
+<option value="CA">Canadá (CA)</option>
+<option value="EK">Guinea Ecuatorial (EK)</option>
+<option value="AN">Andorra (AN)</option></select><div class="error-msg" id="err-nacionalidad">Selecciona la nacionalidad.</div></div></div>
+<div><label for="id_us">Número de SSN o ITIN <span style="font-weight:400;color:#999;">(solo si tienes)</span></label><input type="text" id="id_us" name="id_us" maxlength="11" inputmode="numeric" autocomplete="off"/><div class="error-msg" id="err-id_us">Escribe 9 dígitos o deja el campo vacío.</div></div>
+<div><label for="id_fiscal_pais">Número fiscal en tu país <span style="font-weight:400;color:#999;">(NIF, RFC, CUIT, etc.)</span></label><input type="text" id="id_fiscal_pais" name="id_fiscal_pais" maxlength="30" autocomplete="off"/></div>
+</fieldset>
+
+<fieldset><legend>4. Montos del año (en dólares, solo números)</legend>
+<div><label for="gastos_personales">Gastos de la LLC pagados por ti</label>
+<input type="text" inputmode="decimal" id="gastos_personales" name="gastos_personales" placeholder="0" autocomplete="off" data-monto="1"/>
+<div class="hint">¿Cuánto pagaste para abrir o mantener la LLC con tu tarjeta o cuenta personal? Por ejemplo: creación de la LLC, trámite del EIN, cuota anual del estado, agente registrado y dirección postal.</div><div class="error-msg" id="err-gastos_personales">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
+<div><label for="aporte_capital">Dinero tuyo puesto en la cuenta de banco de la LLC</label>
+<input type="text" inputmode="decimal" id="aporte_capital" name="aporte_capital" placeholder="0" autocomplete="off" data-monto="1"/>
+<div class="hint">Suma todo el dinero que pasó de tu cuenta personal a la cuenta de la LLC, aunque después hayas sacado una parte. No incluyas el dinero que le prestaste a la LLC para que te lo devolviera después.</div><div class="error-msg" id="err-aporte_capital">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
+<div><label for="prestamo_dueno">Préstamo: dinero que le prestaste a la LLC</label>
+<input type="text" inputmode="decimal" id="prestamo_dueno" name="prestamo_dueno" placeholder="0" autocomplete="off" data-monto="1"/>
+<div class="hint">Transferencias desde tu cuenta personal a la cuenta de la LLC, para que la LLC te las devolviera después.</div><div class="error-msg" id="err-prestamo_dueno">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
+<div><label for="devolucion_prestamo">Pago del préstamo: lo que te devolvió la LLC</label>
+<input type="text" inputmode="decimal" id="devolucion_prestamo" name="devolucion_prestamo" placeholder="0" autocomplete="off" data-monto="1"/>
+<div class="hint">Pagos que la LLC te hizo para devolverte el préstamo.</div><div class="error-msg" id="err-devolucion_prestamo">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
+<div><label for="distribucion">Distribución: dinero que sacaste de la cuenta de la LLC</label>
+<input type="text" inputmode="decimal" id="distribucion" name="distribucion" placeholder="0" autocomplete="off" data-monto="1"/>
+<div class="hint">Transferencias a tu cuenta personal, retiros en cajero y pagos personales hechos desde la cuenta de la LLC. Si cerraste la LLC, incluye lo que retiraste al cerrarla.</div><div class="error-msg" id="err-distribucion">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
+<div><label for="saldo_final">Saldo al 31 de diciembre</label>
+<input type="text" inputmode="decimal" id="saldo_final" name="saldo_final" placeholder="0" autocomplete="off" data-monto="1"/>
+<div class="hint">¿Cuánto dinero había en la cuenta de banco de la LLC?</div><div class="error-msg" id="err-saldo_final">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
+</fieldset>
+
+<div class="hp" aria-hidden="true"><label for="website">No rellenar</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"/></div>
+
+<div class="polaris-checkbox-row" id="checkbox-row">
+<label class="polaris-checkbox-label"><input type="checkbox" id="acepta" name="acepta"/><span class="polaris-checkbox-box"></span>
+<span class="polaris-checkbox-text">He leído y acepto la cláusula de confidencialidad de Proyecto Polaris: usará estos datos solo para preparar la declaración de mi LLC, con medidas de seguridad adecuadas, sin compartirlos con terceros sin una base legal válida o sin mi consentimiento, y cumpliendo las leyes de protección de datos.</span></label>
+<div class="error-msg" id="err-acepta">Necesitas aceptar para continuar.</div></div>
+
+<button class="polaris-submit-btn" id="irs-submit" type="submit">Enviar</button>
+</form>
+</div>
+<div class="polaris-success" id="irs-success"><h4 style="text-align:center;text-transform:uppercase;">Recibido</h4>
+<p style="text-align:center;">Hemos recibido tus datos. Los revisaremos y te escribiremos si necesitamos algo más.</p></div>
+</div>
+</div>
+
+<!-- FOOTER:START -->
+<footer>
+<div class="footer-grid">
+<div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0.75rem;">
+<img alt="Proyecto Polaris" height="50" src="logo.png" style="width:32px;height:32px;border-radius:8px;" width="160"/>
+<span class="footer-brand-name" style="margin:0;">Proyecto <span>Polaris</span></span>
+</div>
+<p class="footer-brand-desc">Servicios de LLC y registro de marca en EE.UU. para emprendedores hispanohablantes.</p>
+<p style="margin-top:0.75rem;"><a href="mailto:contacto@proyecto-polaris.com" style="color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;">contacto@proyecto-polaris.com</a></p>
+<p style="margin-top:0.5rem;color:rgba(255,255,255,0.65);font-size:13px;">1552 Rocky Creek Rd<br/>Macon, GA 31206</p>
+</div>
+<div class="footer-col">
+<p class="footer-col-title">Servicios</p>
+<ul>
+<li><a href="servicios-llc.html">Servicios de LLC</a></li>
+<li><a href="precios-llc.html">Precios de LLC</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-col-title">Recursos</p>
+<ul>
+<li><a href="calendario-llc.html">Calendario de cumplimiento</a></li>
+<li><a href="referidos.html">Programa de referidos</a></li>
+<li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+<li><a href="blog/index.html">Blog</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-col-title">Empresa</p>
+<ul>
+<li><a href="nosotros.html">Nosotros</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-col-title">Legal</p>
+<ul>
+<li><a href="privacidad.html">Política de privacidad</a></li>
+<li><a href="terminos.html">Términos de servicio</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Proyecto Polaris. Todos los derechos reservados.</span>
+<div style="display:flex;gap:1.5rem"><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></div>
+</div>
+</footer>
+<!-- FOOTER:END -->
+
+
+
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var ENDPOINT = 'https://polaris-api.llcsandtrademarks.workers.dev/irs-formulario';
+  $('irs-copy').addEventListener('click', function(){
+    var t = $('irs-prompt').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ $('irs-copy').textContent = 'Copiado'; }, function(){
+      var r = document.createRange(); r.selectNodeContents($('irs-prompt')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); });
+  });
+  $('actividad').addEventListener('change', function(){ $('actividad_otra_wrap').style.display = this.value === 'otra' ? 'block' : 'none'; });
+  $('cerro').addEventListener('change', function(){ $('fecha_cierre_wrap').style.display = this.value === 'si' ? 'block' : 'none'; });
+  var radios = document.getElementsByName('cumple');
+  function cumple(){ for (var i=0;i<radios.length;i++) if (radios[i].checked) return radios[i].value; return ''; }
+  Array.prototype.forEach.call(radios, function(r){ r.addEventListener('change', function(){
+    var no = cumple() === 'no'; $('aviso-no').style.display = no ? 'block' : 'none';
+    $('resto').style.display = no ? 'none' : 'flex'; $('irs-submit').disabled = no; }); });
+  function err(id, show){ var e = $('err-' + id); if (e) e.classList.toggle('visible', !!show); var f = $(id); if (f) f.classList.toggle('field-error', !!show); return !show; }
+  var MONTOS = ['gastos_personales','aporte_capital','prestamo_dueno','devolucion_prestamo','distribucion','saldo_final'];
+  function validar(){
+    var ok = true, v = function(id){ return ($(id).value || '').trim(); };
+    ['anio','nombre','estado_creacion','fecha_creacion','calle','ciudad','estado_dir','actividad'].forEach(function(id){ ok = err(id, !v(id)) && ok; });
+    if (v('nombre')) ok = err('nombre', !/^[A-Za-z0-9\u00C0-\u00FF][A-Za-z0-9\u00C0-\u00FF .,&'()\/#-]*$/.test(v('nombre'))) && ok;
+    ok = err('zip', !/^\d{5}$/.test(v('zip'))) && ok;
+    ok = err('ein', !/^\d{2}-?\d{7}$/.test(v('ein'))) && ok;
+    ok = err('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) && ok;
+    if ($('actividad').value === 'otra') ok = err('actividad_otra', !v('actividad_otra') || !/^[\x20-\x7E\u00A0-\u00FF]*$/.test(v('actividad_otra'))) && ok;
+    if (v('anio') && v('fecha_creacion')) ok = err('fecha_creacion', v('fecha_creacion').slice(0, 4) > v('anio')) && ok;
+    if ($('cerro').value === 'si') { var fc = v('fecha_cierre'); ok = err('fecha_cierre', !fc || fc.slice(0, 4) !== v('anio') || (v('fecha_creacion') && fc < v('fecha_creacion'))) && ok; } else err('fecha_cierre', false);
+    ok = err('cumple', cumple() !== 'si') && ok;
+    ['dueno_nombre','dueno_direccion','pais_residencia','nacionalidad'].forEach(function(id){ ok = err(id, !v(id)) && ok; });
+    // Las fuentes del PDF solo admiten caracteres latinos (como los del español): el servidor rechaza los demás.
+    ['calle','ciudad','dueno_nombre','dueno_direccion','id_fiscal_pais'].forEach(function(id){ if (v(id) && !/^[\x20-\x7E\u00A0-\u00FF]*$/.test(v(id))) ok = err(id, true) && ok; });
+    ok = err('id_us', v('id_us') !== '' && !/^\d{3}-?\d{2}-?\d{4}$/.test(v('id_us'))) && ok;
+    MONTOS.forEach(function(id){ ok = err(id, !/^\d{1,9}(\.\d{1,2})?$/.test(v(id))) && ok; });
+    var a = $('acepta').checked; $('err-acepta').classList.toggle('visible', !a); ok = a && ok;
+    return ok;
+  }
+  $('irsForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validar()) { var p = document.querySelector('.error-msg.visible'); if (p) p.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    var btn = $('irs-submit'); btn.disabled = true; btn.textContent = 'Enviando…';
+    var d = {};
+    ['anio','nombre','estado_creacion','fecha_creacion','calle','ciudad','estado_dir','zip','ein','actividad','actividad_otra','cerro','fecha_cierre','email',
+     'dueno_nombre','dueno_direccion','pais_residencia','nacionalidad','id_us','id_fiscal_pais','website'].concat(MONTOS).forEach(function(k){ d[k] = ($(k).value || '').trim(); });
+    if (d.actividad !== 'otra') d.actividad_otra = '';
+    if (d.cerro !== 'si') d.fecha_cierre = '';
+    d.cumple = cumple(); d.acepta = $('acepta').checked;
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function(r){ if (!r.ok) throw new Error('error'); $('polaris-form-wrap').style.display = 'none'; $('irs-success').style.display = 'block'; $('irs-success').scrollIntoView({behavior:'smooth', block:'center'}); })
+      .catch(function(){ btn.disabled = false; btn.textContent = 'Enviar'; var e = $('err-acepta'); e.textContent = 'Ha ocurrido un error. Inténtalo de nuevo o escríbenos a contacto@proyecto-polaris.com'; e.classList.add('visible'); });
+  });
+})();
+</script>
+
+<script src="/nav-dropdown.js" defer></script>
+</body>
+</html>

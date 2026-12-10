@@ -1,1 +1,4 @@
 * text=auto eol=lf
+# PDFs oficiales del IRS y pdf-lib vendorizado (generar-irs.html): nunca convertir finales de linea
+*.pdf binary
+irs-lib/pdf-lib.esm.min.js -text
