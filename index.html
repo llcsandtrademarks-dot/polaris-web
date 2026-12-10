@@ -379,6 +379,7 @@
 .pq-renew b{color:var(--pq-text)}
 .pq-actions{display:grid;gap:10px}
 .pq-note{font-size:12px;color:var(--pq-muted);text-align:center;margin-top:8px}
+.pq-aviso-pago{background:var(--pq-pale);border-left:4px solid var(--pq-navy);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:1.08rem;font-weight:700;line-height:1.5;color:var(--pq-navy)}
 .pq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pq [hidden]{display:none!important}
 @media (max-width:560px){
@@ -567,12 +568,13 @@
       <dt>Socios</dt><dd data-out="r-socios"></dd>
     </dl>
     <p class="pq-sub" data-out="r-aviso-extras" hidden></p>
+    <p class="pq-aviso-pago">Después del pago te pediremos tus documentos por un canal seguro, y comenzaremos a trabajar en tu LLC en cuanto recibamos el pago.</p>
     <div class="pq-actions">
       <a class="pq-btn" data-out="tarjeta" href="#" target="_blank" rel="noopener">Pagar con tarjeta</a>
       <a class="pq-btn alt" data-out="transferencia" href="#">Pagar por transferencia</a>
       <a class="pq-btn wa" data-out="whatsapp" href="#" target="_blank" rel="noopener">Tengo dudas · Hablar por WhatsApp</a>
     </div>
-    <p class="pq-note">*El pago con tarjeta tiene un recargo de la plataforma de pagos. Después del pago te pediremos tus documentos por un canal seguro.</p>
+    <p class="pq-note">*El pago con tarjeta tiene un recargo de la plataforma de pagos.</p>
     <button type="button" class="pq-back pq-center" data-back>← Cambiar servicios</button>
   </div>
 </div>
