@@ -122,6 +122,7 @@
     .polaris-form .radios label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
     .polaris-form .radios input { width: auto; }
     .hp { position: absolute; left: -5000px; width: 1px; height: 1px; overflow: hidden; }
+    .polaris-borrar { background: #fff; color: #0d2137; border: 1px solid #0d2137; border-radius: 6px; padding: 6px 14px; font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; }
     .aviso-no { display: none; background: #fff4e5; border: 1px solid #f0b36b; border-radius: 8px; padding: 12px; font-size: 14px; line-height: 1.6; color: #5b3a00; }
   </style>
 </head>
@@ -190,7 +191,8 @@
 <li>Tu pasaporte o identificación oficial vigente.</li>
 <li>Tu última declaración presentada al IRS, si ya presentaste alguna.</li>
 </ul>
-<p style="font-size:.9rem;color:var(--text-muted);margin:0;">Los estados de cuenta son solo para que consultes los montos; no necesitas enviarlos aquí.</p>
+<p style="font-size:.9rem;color:var(--text-muted);margin:0 0 .75rem;">Los estados de cuenta son solo para que consultes los montos; no necesitas enviarlos aquí.</p>
+<p style="font-size:.9rem;color:#333;margin:0;line-height:1.6;"><b>Envía por correo a contacto@proyecto-polaris.com la carta del IRS con el EIN, tu última declaración presentada al IRS (si la hay) y una copia de tu pasaporte. Por seguridad y privacidad no te pedimos estos documentos en esta página.</b></p>
 </div>
 
 <div class="irs-box">
@@ -330,12 +332,30 @@ Suma cada concepto por separado; no restes uno de otro. Si algún movimiento no 
 <div><label for="ein">Número EIN de la LLC</label><input type="text" id="ein" name="ein" maxlength="10" placeholder="12-3456789" autocomplete="off"/><div class="error-msg" id="err-ein">Escribe el EIN con 9 dígitos (12-3456789).</div></div>
 <div><label for="actividad">Actividad comercial de la LLC</label>
 <select id="actividad" name="actividad"><option value="" disabled selected>Selecciona</option>
-<option value="ecommerce">Comercio electrónico (e-commerce)</option><option value="marketing">Marketing digital</option><option value="software">Desarrollo de software o páginas web</option><option value="contenido">Creación de contenido</option><option value="asistencia">Asistencia virtual</option><option value="otra">Otra</option></select>
+<option value="ecommerce">Comercio electrónico (Amazon, Shopify, etc.)</option>
+<option value="marketing">Marketing digital y publicidad</option>
+<option value="software_medida">Desarrollo de software o páginas web a medida</option>
+<option value="saas">Venta de software o suscripciones (SaaS)</option>
+<option value="diseno">Diseño gráfico</option>
+<option value="consultoria">Consultoría de negocios</option>
+<option value="contenido">Creación de contenido (YouTube, influencer)</option>
+<option value="artista">Artista, escritor o creador independiente</option>
+<option value="asistencia">Asistencia virtual y servicios administrativos</option>
+<option value="cursos">Cursos y educación en línea</option>
+<option value="mayoreo">Mayoreo, importación o exportación</option>
+<option value="agente_comision">Agente de ventas por comisión</option>
+<option value="dispatch">Despacho de carga (dispatch)</option>
+<option value="trucking">Transporte de carga (trucking)</option>
+<option value="renta">Renta de propiedades</option>
+<option value="otros_profesionales">Otros servicios profesionales u otra actividad</option></select>
 <div class="error-msg" id="err-actividad">Selecciona la actividad.</div></div>
-<div id="actividad_otra_wrap" style="display:none;"><label for="actividad_otra">Describe la actividad</label><input type="text" id="actividad_otra" name="actividad_otra" maxlength="80"/><div class="error-msg" id="err-actividad_otra">Describe la actividad.</div></div>
+<div id="actividad_otra_wrap" style="display:none;"><label for="actividad_otra">Describe la actividad (obligatorio)</label><input type="text" id="actividad_otra" name="actividad_otra" maxlength="80"/><div class="error-msg" id="err-actividad_otra">Describe la actividad.</div></div>
 <div><label for="cerro">¿Cerró o va a cerrar la LLC en el año que declaras?</label>
 <select id="cerro" name="cerro"><option value="no">No</option><option value="si">Sí</option></select></div>
 <div id="fecha_cierre_wrap" style="display:none;"><label for="fecha_cierre">Fecha de cierre</label><input type="date" id="fecha_cierre" name="fecha_cierre"/><div class="error-msg" id="err-fecha_cierre">Indica una fecha de cierre dentro del año que declaras y posterior a la creación.</div></div>
+<div><label for="primera_vez">¿Es la primera vez que tu LLC presenta el Form 5472 al IRS?</label>
+<select id="primera_vez" name="primera_vez"><option value="" disabled selected>Selecciona</option><option value="si">Sí</option><option value="no">No</option></select>
+<div class="hint">Si presentas varios años a la vez, marca Sí solo en el primer año.</div><div class="error-msg" id="err-primera_vez">Responde Sí o No.</div></div>
 <div><label for="email">Correo electrónico de contacto</label><input type="email" id="email" name="email" maxlength="120" autocomplete="email"/><div class="error-msg" id="err-email">Introduce un correo válido.</div></div>
 </fieldset>
 
@@ -343,10 +363,11 @@ Suma cada concepto por separado; no restes uno de otro. Si algún movimiento no 
 <div class="hint" style="font-size:13px;color:#333;line-height:1.6;">1. La LLC tiene un solo dueño (miembro único).<br/>2. Ese dueño no es ciudadano ni residente de EE. UU. (no vive en EE. UU. ni tiene tarjeta de residencia, green card).<br/>3. La LLC no tiene oficina, bodega ni empleados en EE. UU.</div>
 <div class="radios"><label><input type="radio" name="cumple" value="si"/> Sí</label><label><input type="radio" name="cumple" value="no"/> No</label></div>
 <div class="error-msg" id="err-cumple">Responde Sí o No.</div>
-<div class="aviso-no" id="aviso-no">Si tu situación no cumple alguna de estas condiciones, este formulario no sirve para tu caso. Escríbenos desde la página de <a href="contacto.html">contacto</a> y te lo explicamos.</div>
+<div class="aviso-no" id="aviso-no">Tu caso necesita una revisión personalizada. Por favor, <a href="contacto.html">contáctanos</a> para revisar tu situación.</div>
 </fieldset>
 
-<fieldset id="resto"><legend>3. El dueño de la LLC</legend>
+<div id="resto" style="display:flex;flex-direction:column;gap:14px;">
+<fieldset><legend>3. El dueño de la LLC</legend>
 <div><label for="dueno_nombre">Nombre completo del dueño</label><input type="text" id="dueno_nombre" name="dueno_nombre" maxlength="100" autocomplete="name"/><div class="error-msg" id="err-dueno_nombre">Escribe el nombre completo.</div></div>
 <div><label for="dueno_direccion">Dirección donde vive el dueño</label><input type="text" id="dueno_direccion" name="dueno_direccion" maxlength="160" placeholder="Calle, número, ciudad, código postal" autocomplete="street-address"/><div class="error-msg" id="err-dueno_direccion">Escribe tu dirección.</div></div>
 <div class="fila"><div><label for="pais_residencia">País donde vive</label><select id="pais_residencia" name="pais_residencia"><option value="" disabled selected>Selecciona</option><option value="SP">España (SP)</option>
@@ -413,6 +434,38 @@ Suma cada concepto por separado; no restes uno de otro. Si algún movimiento no 
 <option value="CA">Canadá (CA)</option>
 <option value="EK">Guinea Ecuatorial (EK)</option>
 <option value="AN">Andorra (AN)</option></select><div class="error-msg" id="err-nacionalidad">Selecciona la nacionalidad.</div></div></div>
+<div><label for="pais_fiscal">¿En qué país presentas tus impuestos como residente?</label><select id="pais_fiscal" name="pais_fiscal"><option value="" disabled selected>Selecciona</option><option value="SP">España (SP)</option>
+<option value="DR">República Dominicana (DR)</option>
+<option value="MX">México (MX)</option>
+<option value="CO">Colombia (CO)</option>
+<option value="AR">Argentina (AR)</option>
+<option value="CI">Chile (CI)</option>
+<option value="PE">Perú (PE)</option>
+<option value="EC">Ecuador (EC)</option>
+<option value="VE">Venezuela (VE)</option>
+<option value="BL">Bolivia (BL)</option>
+<option value="PA">Paraguay (PA)</option>
+<option value="UY">Uruguay (UY)</option>
+<option value="CS">Costa Rica (CS)</option>
+<option value="PM">Panamá (PM)</option>
+<option value="GT">Guatemala (GT)</option>
+<option value="HO">Honduras (HO)</option>
+<option value="ES">El Salvador (ES)</option>
+<option value="NU">Nicaragua (NU)</option>
+<option value="CU">Cuba (CU)</option>
+<option value="BR">Brasil (BR)</option>
+<option value="IT">Italia (IT)</option>
+<option value="PO">Portugal (PO)</option>
+<option value="FR">Francia (FR)</option>
+<option value="GM">Alemania (GM)</option>
+<option value="UK">Reino Unido (UK)</option>
+<option value="EI">Irlanda (EI)</option>
+<option value="NL">Países Bajos (NL)</option>
+<option value="BE">Bélgica (BE)</option>
+<option value="SZ">Suiza (SZ)</option>
+<option value="CA">Canadá (CA)</option>
+<option value="EK">Guinea Ecuatorial (EK)</option>
+<option value="AN">Andorra (AN)</option></select><div class="error-msg" id="err-pais_fiscal">Selecciona el país.</div></div>
 <div><label for="id_us">Número de SSN o ITIN <span style="font-weight:400;color:#999;">(solo si tienes)</span></label><input type="text" id="id_us" name="id_us" maxlength="11" inputmode="numeric" autocomplete="off"/><div class="error-msg" id="err-id_us">Escribe 9 dígitos o deja el campo vacío.</div></div>
 <div><label for="id_fiscal_pais">Número fiscal en tu país <span style="font-weight:400;color:#999;">(NIF, RFC, CUIT, etc.)</span></label><input type="text" id="id_fiscal_pais" name="id_fiscal_pais" maxlength="30" autocomplete="off"/></div>
 </fieldset>
@@ -430,12 +483,25 @@ Suma cada concepto por separado; no restes uno de otro. Si algún movimiento no 
 <div><label for="devolucion_prestamo">Pago del préstamo: lo que te devolvió la LLC</label>
 <input type="text" inputmode="decimal" id="devolucion_prestamo" name="devolucion_prestamo" placeholder="0" autocomplete="off" data-monto="1"/>
 <div class="hint">Pagos que la LLC te hizo para devolverte el préstamo.</div><div class="error-msg" id="err-devolucion_prestamo">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
+<div><label for="saldo_prestamo">Saldo pendiente del préstamo al 31 de diciembre (lo que la LLC todavía te debe)</label>
+<input type="text" inputmode="decimal" id="saldo_prestamo" name="saldo_prestamo" placeholder="0" autocomplete="off" data-monto="1"/>
+<div class="hint">Escribe 0 si no hay préstamo o si la LLC ya te lo devolvió por completo.</div><div class="error-msg" id="err-saldo_prestamo">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
 <div><label for="distribucion">Distribución: dinero que sacaste de la cuenta de la LLC</label>
 <input type="text" inputmode="decimal" id="distribucion" name="distribucion" placeholder="0" autocomplete="off" data-monto="1"/>
 <div class="hint">Transferencias a tu cuenta personal, retiros en cajero y pagos personales hechos desde la cuenta de la LLC. Si cerraste la LLC, incluye lo que retiraste al cerrarla.</div><div class="error-msg" id="err-distribucion">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
 <div><label for="saldo_final">Saldo al 31 de diciembre</label>
 <input type="text" inputmode="decimal" id="saldo_final" name="saldo_final" placeholder="0" autocomplete="off" data-monto="1"/>
 <div class="hint">¿Cuánto dinero había en la cuenta de banco de la LLC?</div><div class="error-msg" id="err-saldo_final">Escribe solo un número (por ejemplo 1250). Si no hubo nada, escribe 0.</div></div>
+</fieldset>
+
+<fieldset><legend>5. Tu firma</legend>
+<div class="hint" style="font-size:13px;color:#333;line-height:1.6;">Firma del dueño de la LLC. Dibújala con el dedo o el ratón dentro del recuadro.</div>
+<canvas id="firma-canvas" aria-label="Recuadro para dibujar tu firma" style="width:100%;aspect-ratio:16/5;display:block;border:1px solid #ccc;border-radius:4px;background:#fff;touch-action:none;cursor:crosshair;"></canvas>
+<div><button type="button" id="firma-borrar" class="polaris-borrar">Borrar</button></div>
+<div class="error-msg" id="err-firma">Dibuja tu firma dentro del recuadro.</div>
+<div class="polaris-checkbox-row"><label class="polaris-checkbox-label"><input type="checkbox" id="autoriza_firma" name="autoriza_firma"/><span class="polaris-checkbox-box"></span>
+<span class="polaris-checkbox-text">Autorizo a Proyecto Polaris a imprimir esta firma, dibujada por mí, como firma del dueño en el Form 1120 de mi LLC.</span></label>
+<div class="error-msg" id="err-autoriza_firma">Necesitas autorizarlo para continuar.</div></div>
 </fieldset>
 
 <div class="hp" aria-hidden="true"><label for="website">No rellenar</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"/></div>
@@ -446,10 +512,12 @@ Suma cada concepto por separado; no restes uno de otro. Si algún movimiento no 
 <div class="error-msg" id="err-acepta">Necesitas aceptar para continuar.</div></div>
 
 <button class="polaris-submit-btn" id="irs-submit" type="submit">Enviar</button>
+</div>
 </form>
 </div>
 <div class="polaris-success" id="irs-success"><h4 style="text-align:center;text-transform:uppercase;">Recibido</h4>
-<p style="text-align:center;">Hemos recibido tus datos. Los revisaremos y te escribiremos si necesitamos algo más.</p></div>
+<p style="text-align:center;">Hemos recibido tus datos. Los revisaremos y te escribiremos si necesitamos algo más.</p>
+<p style="text-align:center;font-weight:600;">Envía por correo a contacto@proyecto-polaris.com la carta del IRS con el EIN, tu última declaración presentada al IRS (si la hay) y una copia de tu pasaporte. Por seguridad y privacidad no te pedimos estos documentos en esta página.</p></div>
 </div>
 </div>
 
@@ -515,31 +583,64 @@ Suma cada concepto por separado; no restes uno de otro. Si algún movimiento no 
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ $('irs-copy').textContent = 'Copiado'; }, function(){
       var r = document.createRange(); r.selectNodeContents($('irs-prompt')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); });
   });
-  $('actividad').addEventListener('change', function(){ $('actividad_otra_wrap').style.display = this.value === 'otra' ? 'block' : 'none'; });
+  $('actividad').addEventListener('change', function(){ $('actividad_otra_wrap').style.display = this.value === 'otros_profesionales' ? 'block' : 'none'; });
   $('cerro').addEventListener('change', function(){ $('fecha_cierre_wrap').style.display = this.value === 'si' ? 'block' : 'none'; });
   var radios = document.getElementsByName('cumple');
   function cumple(){ for (var i=0;i<radios.length;i++) if (radios[i].checked) return radios[i].value; return ''; }
   Array.prototype.forEach.call(radios, function(r){ r.addEventListener('change', function(){
     var no = cumple() === 'no'; $('aviso-no').style.display = no ? 'block' : 'none';
-    $('resto').style.display = no ? 'none' : 'flex'; $('irs-submit').disabled = no; }); });
+    $('resto').style.display = no ? 'none' : 'flex'; $('irs-submit').disabled = no; if (!no) ajustarCanvas(); }); });
+  // ---- Firma dibujada: puntos normalizados a enteros 0-999 relativos al recuadro (x e y), sin puntos muy cercanos ----
+  var cv = $('firma-canvas'), cx = cv.getContext('2d'), trazos = [], total = 0, dibujando = false;
+  var MAX_TRAZOS = 20, MAX_PUNTOS = 600, DIST_MIN = 4;
+  function estilo(){ cx.lineWidth = Math.max(1.5, cv.width / 250); cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = '#111'; cx.fillStyle = '#111'; }
+  function px(p){ return [p[0] / 999 * cv.width, p[1] / 999 * cv.height]; }
+  function punto(p){ var q = px(p); cx.beginPath(); cx.arc(q[0], q[1], cx.lineWidth / 2, 0, 6.2832); cx.fill(); }
+  function segmento(a, b){ var p = px(a), q = px(b); cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke(); }
+  function redibujar(){ cx.clearRect(0, 0, cv.width, cv.height); estilo();
+    trazos.forEach(function(t){ if (t.length === 1) punto(t[0]); else for (var i = 1; i < t.length; i++) segmento(t[i - 1], t[i]); }); }
+  function ajustarCanvas(){ var r = cv.getBoundingClientRect(), k = window.devicePixelRatio || 1;
+    if (r.width < 10) return; cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k); redibujar(); }
+  function punto_de(ev){ var r = cv.getBoundingClientRect();
+    return [Math.min(999, Math.max(0, Math.round((ev.clientX - r.left) / r.width * 999))), Math.min(999, Math.max(0, Math.round((ev.clientY - r.top) / r.height * 999)))]; }
+  function lejos(a, b){ var r = cv.getBoundingClientRect(), dx = a[0] - b[0], dy = (a[1] - b[1]) * r.height / r.width; return dx * dx + dy * dy >= DIST_MIN * DIST_MIN; }
+  function empezar(ev){ ev.preventDefault(); if (trazos.length >= MAX_TRAZOS || total >= MAX_PUNTOS) return;
+    var p = punto_de(ev); trazos.push([p]); total++; dibujando = true; estilo(); punto(p); err('firma', false); }
+  function mover(ev){ if (!dibujando) return; ev.preventDefault();
+    var t = trazos[trazos.length - 1], p = punto_de(ev); if (total >= MAX_PUNTOS || !lejos(t[t.length - 1], p)) return;
+    segmento(t[t.length - 1], p); t.push(p); total++; }
+  function terminar(ev){ if (!dibujando) return; ev.preventDefault(); dibujando = false;
+    var t = trazos[trazos.length - 1], p = punto_de(ev); if (total < MAX_PUNTOS && t.length > 1 && (p[0] !== t[t.length - 1][0] || p[1] !== t[t.length - 1][1])) { segmento(t[t.length - 1], p); t.push(p); total++; } }
+  if (window.PointerEvent) {
+    cv.addEventListener('pointerdown', function(ev){ try { cv.setPointerCapture(ev.pointerId); } catch (e) {} empezar(ev); });
+    cv.addEventListener('pointermove', mover); cv.addEventListener('pointerup', terminar); cv.addEventListener('pointercancel', terminar);
+  } else {
+    cv.addEventListener('mousedown', empezar); cv.addEventListener('mousemove', mover); window.addEventListener('mouseup', terminar);
+    var tc = function(f){ return function(ev){ f(ev.changedTouches[0] ? Object.assign(ev.changedTouches[0], { preventDefault: function(){ ev.preventDefault(); } }) : ev); }; };
+    cv.addEventListener('touchstart', tc(empezar), { passive: false }); cv.addEventListener('touchmove', tc(mover), { passive: false }); cv.addEventListener('touchend', tc(terminar), { passive: false });
+  }
+  $('firma-borrar').addEventListener('click', function(){ trazos = []; total = 0; redibujar(); });
+  window.addEventListener('resize', ajustarCanvas); ajustarCanvas();
   function err(id, show){ var e = $('err-' + id); if (e) e.classList.toggle('visible', !!show); var f = $(id); if (f) f.classList.toggle('field-error', !!show); return !show; }
-  var MONTOS = ['gastos_personales','aporte_capital','prestamo_dueno','devolucion_prestamo','distribucion','saldo_final'];
+  var MONTOS = ['gastos_personales','aporte_capital','prestamo_dueno','devolucion_prestamo','saldo_prestamo','distribucion','saldo_final'];
   function validar(){
     var ok = true, v = function(id){ return ($(id).value || '').trim(); };
-    ['anio','nombre','estado_creacion','fecha_creacion','calle','ciudad','estado_dir','actividad'].forEach(function(id){ ok = err(id, !v(id)) && ok; });
+    ['anio','nombre','estado_creacion','fecha_creacion','calle','ciudad','estado_dir','actividad','primera_vez'].forEach(function(id){ ok = err(id, !v(id)) && ok; });
     if (v('nombre')) ok = err('nombre', !/^[A-Za-z0-9\u00C0-\u00FF][A-Za-z0-9\u00C0-\u00FF .,&'()\/#-]*$/.test(v('nombre'))) && ok;
     ok = err('zip', !/^\d{5}$/.test(v('zip'))) && ok;
     ok = err('ein', !/^\d{2}-?\d{7}$/.test(v('ein'))) && ok;
     ok = err('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) && ok;
-    if ($('actividad').value === 'otra') ok = err('actividad_otra', !v('actividad_otra') || !/^[\x20-\x7E\u00A0-\u00FF]*$/.test(v('actividad_otra'))) && ok;
+    if ($('actividad').value === 'otros_profesionales') ok = err('actividad_otra', !v('actividad_otra') || !/^[\x20-\x7E\u00A0-\u00FF]*$/.test(v('actividad_otra'))) && ok;
     if (v('anio') && v('fecha_creacion')) ok = err('fecha_creacion', v('fecha_creacion').slice(0, 4) > v('anio')) && ok;
     if ($('cerro').value === 'si') { var fc = v('fecha_cierre'); ok = err('fecha_cierre', !fc || fc.slice(0, 4) !== v('anio') || (v('fecha_creacion') && fc < v('fecha_creacion'))) && ok; } else err('fecha_cierre', false);
     ok = err('cumple', cumple() !== 'si') && ok;
-    ['dueno_nombre','dueno_direccion','pais_residencia','nacionalidad'].forEach(function(id){ ok = err(id, !v(id)) && ok; });
+    ['dueno_nombre','dueno_direccion','pais_residencia','pais_fiscal','nacionalidad'].forEach(function(id){ ok = err(id, !v(id)) && ok; });
     // Las fuentes del PDF solo admiten caracteres latinos (como los del español): el servidor rechaza los demás.
     ['calle','ciudad','dueno_nombre','dueno_direccion','id_fiscal_pais'].forEach(function(id){ if (v(id) && !/^[\x20-\x7E\u00A0-\u00FF]*$/.test(v(id))) ok = err(id, true) && ok; });
     ok = err('id_us', v('id_us') !== '' && !/^\d{3}-?\d{2}-?\d{4}$/.test(v('id_us'))) && ok;
     MONTOS.forEach(function(id){ ok = err(id, !/^\d{1,9}(\.\d{1,2})?$/.test(v(id))) && ok; });
+    ok = err('firma', trazos.length < 1) && ok;
+    var au = $('autoriza_firma').checked; $('err-autoriza_firma').classList.toggle('visible', !au); ok = au && ok;
     var a = $('acepta').checked; $('err-acepta').classList.toggle('visible', !a); ok = a && ok;
     return ok;
   }
@@ -549,9 +650,12 @@ Suma cada concepto por separado; no restes uno de otro. Si algún movimiento no 
     var btn = $('irs-submit'); btn.disabled = true; btn.textContent = 'Enviando…';
     var d = {};
     ['anio','nombre','estado_creacion','fecha_creacion','calle','ciudad','estado_dir','zip','ein','actividad','actividad_otra','cerro','fecha_cierre','email',
-     'dueno_nombre','dueno_direccion','pais_residencia','nacionalidad','id_us','id_fiscal_pais','website'].concat(MONTOS).forEach(function(k){ d[k] = ($(k).value || '').trim(); });
-    if (d.actividad !== 'otra') d.actividad_otra = '';
+     'dueno_nombre','dueno_direccion','pais_residencia','pais_fiscal','primera_vez','nacionalidad','id_us','id_fiscal_pais','website'].concat(MONTOS).forEach(function(k){ d[k] = ($(k).value || '').trim(); });
+    if (d.actividad !== 'otros_profesionales') d.actividad_otra = '';
     if (d.cerro !== 'si') d.fecha_cierre = '';
+    var rc = cv.getBoundingClientRect();
+    d.firma_dueno = { r: Math.min(1000, Math.max(1, Math.round(rc.height / rc.width * 1000))), s: trazos };
+    d.autoriza_firma = $('autoriza_firma').checked;
     d.cumple = cumple(); d.acepta = $('acepta').checked;
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function(r){ if (!r.ok) throw new Error('error'); $('polaris-form-wrap').style.display = 'none'; $('irs-success').style.display = 'block'; $('irs-success').scrollIntoView({behavior:'smooth', block:'center'}); })

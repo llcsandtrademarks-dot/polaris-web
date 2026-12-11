@@ -22,6 +22,8 @@
   dt { font-weight: bold; color: #5b6b7c; }
   dd { margin: 0; }
   .boton { display: inline-block; background: #0d2137; color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 18px; font-weight: bold; }
+  button.boton { border: 0; cursor: pointer; font-size: 1rem; margin-right: .5rem; }
+  button.boton.secundario { background: #fff; color: #0d2137; border: 1px solid #0d2137; }
   .aviso { font-size: .85rem; color: #5b6b7c; margin-top: .75rem; line-height: 1.5; }
   iframe { width: 100%; height: 80vh; border: 1px solid #dde3ea; border-radius: 10px; background: #fff; }
   [hidden] { display: none !important; }
@@ -30,13 +32,23 @@
 <body>
 <main>
   <h1>Paquete IRS: Form 1120 (página 1) + Form 5472</h1>
-  <p class="sub">Uso interno. El PDF se genera en este navegador; los datos no se envían ni se guardan en ningún sitio.</p>
+  <p class="sub">Uso interno. El PDF se genera en este navegador; los datos del cliente no se envían ni se guardan en ningún sitio. Solo tu firma, si la cargas, queda en este navegador.</p>
   <div class="caja estado" id="estado" role="status">Preparando…</div>
+  <div class="caja" id="firma-caja" hidden>
+    <strong>Firma de la preparadora (opcional)</strong>
+    <p class="aviso" id="firma-estado"></p>
+    <img id="firma-vista" alt="Tu firma cargada" hidden style="max-width:300px;max-height:100px;border:1px dashed #cbd3dc;background:#fff;display:block;margin:.5rem 0"/>
+    <button type="button" class="boton" id="firma-cargar">Cargar mi firma</button>
+    <button type="button" class="boton secundario" id="firma-quitar" hidden>Quitar mi firma</button>
+    <input type="file" id="firma-archivo" accept="image/png,image/jpeg,image/webp" hidden/>
+    <p class="aviso">La imagen se reduce y se guarda <b>solo en este navegador</b> (almacenamiento local); nunca se sube a ningún sitio ni se envía por red. Usa una foto o captura de tu firma sobre fondo claro.</p>
+  </div>
   <div class="caja" id="resultado" hidden>
     <dl>
       <dt>Año</dt><dd id="r-anio"></dd>
       <dt>LLC</dt><dd id="r-nombre"></dd>
       <dt>Páginas</dt><dd id="r-paginas"></dd>
+      <dt>Firma del dueño</dt><dd id="r-firma-dueno"></dd>
     </dl>
     <a class="boton" id="descargar" href="#">Descargar PDF</a>
     <p class="aviso">Revisa, corrige y firma a mano antes de enviarlo por fax. El enlace del correo contiene los datos del cliente codificados (no cifrados): no lo reenvíes. Al cerrar esta pestaña el PDF desaparece; si lo necesitas otra vez, vuelve a abrir el enlace del correo.</p>
