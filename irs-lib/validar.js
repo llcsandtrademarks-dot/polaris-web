@@ -5,7 +5,7 @@
 // del PDF (WinAnsi) pueden escribir.
 // Dos formatos: v = 1 (enlaces anteriores al 12-dic-2026, sin firma ni campos nuevos) y v = 2 (actual). Ambos se normalizan
 // a la misma forma de datos para irs.js (ver normalizarV1 / validarV2).
-import { PAISES_IRS, ATRASADOS, NAICS_VALIDOS, NAICS_ENLACES_ANTIGUOS, NAICS_OTRA_ACTIVIDAD } from "./config.js";
+import { PAISES_IRS, ATRASADOS, NAICS_VALIDOS, NAICS_ENLACES_ANTIGUOS, NAICS_OTRA_ACTIVIDAD } from "./config.js?v=3";
 
 export const VERSION_DATOS = 2;
 export const FRAGMENTO_MAX = 12000; // caracteres base64url (el JSON real ocupa ~2 KB)
@@ -29,8 +29,12 @@ const CLAVES_V2 = ["v", "anio", "nombre", "calle", "suite", "ciudad", "estado", 
   "saldo_prestamo", "firma_dueno"];
 export const FIRMA_MAX_TRAZOS = 20, FIRMA_MAX_PUNTOS = 600;
 
-class DatosInvalidos extends Error {}
-const mal = (k) => { throw new DatosInvalidos(k); };
+// Los errores llevan .codigo (código de diagnóstico que se muestra en la página) y .campo (SOLO el nombre del campo, nunca su valor).
+class DatosInvalidos extends Error {
+  constructor(codigo, campo) { super(campo ? codigo + ":" + campo : codigo); this.codigo = codigo; this.campo = campo; }
+}
+const mal = (k) => { throw new DatosInvalidos(k === "firma" ? "VAL_FIRMA" : "VAL_CAMPO", k === "firma" ? undefined : k); };
+const falla = (codigo) => { throw new DatosInvalidos(codigo); };
 
 function texto(v, k, max, { vacio = false } = {}) {
   if (typeof v !== "string" || v.length > max || !TEXTO_RE.test(v) || v !== v.trim()) mal(k);
@@ -49,22 +53,26 @@ const exacto = (v, k, esperado) => (v === esperado ? v : mal(k));
 
 /** base64url (sin relleno) -> objeto JSON. Lanza DatosInvalidos si no es exactamente eso. */
 export function decodificar(fragmento) {
-  if (typeof fragmento !== "string" || !fragmento || fragmento.length > FRAGMENTO_MAX || !/^[A-Za-z0-9_-]+$/.test(fragmento)) mal("fragmento");
+  if (typeof fragmento !== "string" || !fragmento) falla("DEC_VACIO");
+  if (!/^[A-Za-z0-9_-]+$/.test(fragmento)) falla("DEC_ALFABETO");
+  if (fragmento.length > FRAGMENTO_MAX) falla("DEC_LARGO");
   let bytes;
   try {
     const b64 = fragmento.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((fragmento.length + 3) % 4);
     bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-  } catch { mal("base64"); }
+  } catch { falla("DEC_BASE64"); }
+  let json;
+  try { json = new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { falla("DEC_UTF8"); }
   let obj;
-  try { obj = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); } catch { mal("json"); }
-  if (!obj || typeof obj !== "object" || Array.isArray(obj)) mal("json");
+  try { obj = JSON.parse(json); } catch { falla("DEC_JSON"); }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) falla("DEC_JSON");
   return obj;
 }
 
 /** Formato v1 (antiguo). Devuelve { anio, datos } en la forma normalizada de irs.js. */
 function validarV1(o) {
-  for (const k of Object.keys(o)) if (!CLAVES.includes(k)) mal("clave " + k);
-  for (const k of CLAVES) if (!OPCIONALES.has(k) && !(k in o)) mal("falta " + k);
+  for (const k of Object.keys(o)) if (!CLAVES.includes(k)) mal("clave_no_permitida");
+  for (const k of CLAVES) if (!OPCIONALES.has(k) && !(k in o)) mal(k);
   exacto(o.v, "v", 1);
   if (!Number.isInteger(o.anio) || !ANIOS.includes(o.anio)) mal("anio");
   const anio = o.anio;
@@ -130,8 +138,8 @@ export function validarFirma(f) {
 }
 /** Formato v2 (actual). Devuelve { anio, datos } normalizado. */
 function validarV2(o) {
-  for (const k of Object.keys(o)) if (!CLAVES_V2.includes(k)) mal("clave " + k);
-  for (const k of CLAVES_V2) if (k !== "fecha_cierre" && !(k in o)) mal("falta " + k);
+  for (const k of Object.keys(o)) if (!CLAVES_V2.includes(k)) mal("clave_no_permitida");
+  for (const k of CLAVES_V2) if (k !== "fecha_cierre" && !(k in o)) mal(k);
   if (!Number.isInteger(o.anio) || !ANIOS.includes(o.anio)) mal("anio");
   const anio = o.anio;
   if (typeof o.nombre !== "string" || o.nombre.length > 120 || !NOMBRE_LLC_RE.test(o.nombre)) mal("nombre");
@@ -166,9 +174,9 @@ function validarV2(o) {
 
 /** Valida el objeto (v1 o v2) y devuelve { anio, datos } listos para paquete(datos, anio). */
 export function validar(o) {
-  if (!o || typeof o !== "object" || Array.isArray(o)) mal("json");
+  if (!o || typeof o !== "object" || Array.isArray(o)) falla("DEC_JSON");
   if (o.v === 1) return validarV1(o);
   if (o.v === 2) return validarV2(o);
-  return mal("v");
+  return falla("VAL_V");
 }
 export { DatosInvalidos };

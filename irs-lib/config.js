@@ -39,11 +39,13 @@ export const NAICS_ENLACES_ANTIGUOS = {
 };
 export const NAICS_OTRA_ACTIVIDAD = "541990";
 
-// Línea 1n del 5472 («Country(ies) under whose laws the reporting corporation files an income tax return as a resident»).
-// Yadira indicó «1n = país de residencia», pero la etiqueta impresa habla de la CORPORACIÓN declarante (la LLC), que presenta
-// el pro forma 1120 como residente de EE. UU. Samir pidió seguir la etiqueta del PDF cuando contradiga la tabla:
-//   "etiqueta" -> US (por defecto) | "yadira" -> país donde vive el dueño. Cambiar solo esta constante.
-export const LINEA_1N = "etiqueta";
+// Líneas 1n y 1o del 5472. Tabla del último mensaje de Yadira (12-dic-2026): 1n = país donde el dueño declara sus impuestos como
+// residente; 1o = país donde el dueño vive y trabaja. Valores admitidos en las dos: "pais_fiscal" | "pais_residencia" | "US".
+// - 1n: la etiqueta impresa habla de la corporación declarante (la LLC); hasta la versión anterior salía US.
+// - 1o: en un mensaje anterior Yadira dijo «dejen US en la línea 1o»; el último pone el país donde vive. Para volver a US,
+//   poner LINEA_1O = "US".
+export const LINEA_1N = "pais_fiscal";
+export const LINEA_1O = "pais_residencia";
 
 // Posiciones (pt, origen abajo-izquierda) en la página 1 del 1120, verificadas por render sobre los PDFs oficiales:
 // cli = caja de la firma del dueño [x, y, ancho, alto], fcli = fecha junto a ella, pre/fpre = firma y fecha de la preparadora.
@@ -56,7 +58,7 @@ export const POS_FIRMAS = {
 
 // Códigos de país del IRS (https://www.irs.gov/e-file-providers/country-codes, revisada 16-sep-2026) -> nombre en inglés.
 // Son los 32 del desplegable de declaracion-irs.html. Deben coincidir con PAISES_IRS de polaris-api/irs/irs-formulario.mjs.
-// Los campos de código del 5472 llevan el código; el texto libre (carta de causa razonable, direcciones) lleva el nombre.
+// Los campos de código del 5472 llevan el código; el texto libre (direcciones) lleva el nombre.
 export const PAISES_IRS = {
   SP: "Spain", DR: "Dominican Republic", MX: "Mexico", CO: "Colombia", AR: "Argentina", CI: "Chile", PE: "Peru",
   EC: "Ecuador", VE: "Venezuela", BL: "Bolivia", PA: "Paraguay", UY: "Uruguay", CS: "Costa Rica", PM: "Panama",

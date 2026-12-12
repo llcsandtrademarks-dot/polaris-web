@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { centimos, fmt, fmtImporte, total1f, paquete, pdf5472, pdf1120, periodo } from "../irs-lib/irs.js";
 import { decodificar, validar, validarFirma } from "../irs-lib/validar.js";
-import { PREPARADOR, ACTIVIDADES, NAICS_VALIDOS, PAISES_IRS, LINEA_1N } from "../irs-lib/config.js";
+import { fmtHoja, componer, ENCABEZADO_1120 } from "../irs-lib/irs.js";
+import { PREPARADOR, ACTIVIDADES, NAICS_VALIDOS, PAISES_IRS, LINEA_1N, LINEA_1O } from "../irs-lib/config.js";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pdf = (n) => fs.readFileSync(path.join(RAIZ, "irs-pdf", n));
@@ -57,7 +58,8 @@ test("países del 5472 (regla 3) y casilla 1j según primera_vez", async () => {
   const { datos } = validar(v2());
   const d5 = await pdf5472(datos, 2025, pdf("f5472-2023.pdf"));
   assert.equal(texto(d5, "f1_16"), "US");                      // 1l
-  assert.equal(texto(d5, "f1_18"), LINEA_1N === "yadira" ? "SP" : "US"); // 1n (ver config.js)
+  assert.equal(LINEA_1N, "pais_fiscal"); assert.equal(LINEA_1O, "pais_residencia");
+  assert.equal(texto(d5, "f1_18"), "MX");                      // 1n = país fiscal
   assert.equal(texto(d5, "f1_19"), "SP");                      // 1o = país donde vive y trabaja
   assert.equal(texto(d5, "f1_24"), "SP");                      // 4c
   assert.equal(texto(d5, "f1_25"), "CO");                      // 4d = nacionalidad
@@ -113,15 +115,57 @@ test("periodo: inicio en la fecha de creación solo si el año de creación coin
   assert.deepEqual(periodo({ fecha_creacion: "2023-07-07", fecha_cierre: "2025-05-26" }, 2025).fin, ["05", "26"]);
 });
 
-test("paquete completo de 7 páginas (3 años) con y sin firmas", async () => {
+test("paquete completo de 6 páginas (3 años) con y sin firmas", async () => {
   const png = Uint8Array.from(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64"));
   for (const anio of [2023, 2024, 2025]) {
     const { datos } = validar(v2({ anio }));
     const doc = await paquete(datos, anio, pdf(`f1120-${anio}.pdf`), pdf("f5472-2023.pdf"), PREPARADOR, { firmaPreparadora: anio === 2025 ? png : undefined, fechaGeneracion: "12/12/2026" });
-    assert.equal(doc.getPageCount(), 7, "año " + anio);
+    assert.equal(doc.getPageCount(), 6, "año " + anio);
   }
   const sinFirma = validar(v1()).datos; // enlace antiguo: sin firma del dueño
-  assert.equal((await paquete(sinFirma, 2023, pdf("f1120-2023.pdf"), pdf("f5472-2023.pdf"))).getPageCount(), 7);
+  assert.equal((await paquete(sinFirma, 2023, pdf("f1120-2023.pdf"), pdf("f5472-2023.pdf"))).getPageCount(), 6);
   const d1120 = await pdf1120(validar(v2({ primera_vez: true })).datos, 2025, pdf("f1120-2025.pdf"), PREPARADOR, {});
   assert.ok(d1120.getPageCount() >= 1);
+});
+
+test("1c en blanco, líneas 22 y 36 en 0, NAICS en 1e y 8d, 1j y título", async () => {
+  const { datos } = validar(v2({ primera_vez: true }));
+  const d5 = await pdf5472(datos, 2025, pdf("f5472-2023.pdf"));
+  assert.ok(!texto(d5, "f1_9")); assert.equal(texto(d5, "f2_24"), "0"); assert.equal(texto(d5, "f2_40"), "0");
+  assert.equal(texto(d5, "f1_11"), "459990"); assert.equal(texto(d5, "f2_6"), "459990");
+  assert.equal(texto(d5, "f1_2"), "2025"); assert.equal(texto(d5, "f1_4"), "2025");
+  const d1 = await pdf1120(datos, 2025, pdf("f1120-2025.pdf"), PREPARADOR, {});
+  assert.ok(!texto(d1, "f1_13"), "casilla D"); assert.equal(texto(d1, "f1_58"), "Sole Member");
+  assert.equal(ENCABEZADO_1120, "FOREIGN-OWNED U.S. DE");
+});
+
+test("caso obligatorio con enlace v1: 1f = 1h = 5,825.25", async () => {
+  const { datos } = validar(v1({ aporte_capital: "4375.00", distribucion: "1250.50", prestamo_dueno: "300.00", devolucion_prestamo: "100.25" }));
+  const d5 = await pdf5472(datos, 2023, pdf("f5472-2023.pdf"));
+  assert.equal(texto(d5, "f1_12"), "5,825.25"); assert.equal(texto(d5, "f1_14"), "5,825.25");
+  assert.equal(fmtHoja(437500), "4375.00"); assert.equal(fmtHoja(0), "0.00");
+});
+
+test("componer: 14 si cabe; reduce solo cuando no cabe y nunca corta", async () => {
+  const font = { widthOfTextAtSize: (s, z) => s.length * 0.6 * z };
+  assert.equal(componer("US", font, 100, 12, false).size, 14);
+  assert.equal(componer("2025", font, 18.3, 12, false).size, 7.5);
+  const largo = Array.from({ length: 30 }, () => "PALABRA").join(" ");
+  const r = componer(largo, font, 538, 12, true);
+  assert.equal(r.lineas.join(" "), largo); assert.ok(r.size >= 6 && r.lineas.every((l) => font.widthOfTextAtSize(l, r.size) <= 538));
+});
+
+test("códigos de diagnóstico: solo código y nombre de campo, nunca valores", () => {
+  const de = (fn) => { try { fn(); } catch (e) { return [e.codigo, e.campo]; } return ["sin error"]; };
+  assert.deepEqual(de(() => decodificar("")), ["DEC_VACIO", undefined]);
+  assert.deepEqual(de(() => decodificar("ab!")), ["DEC_ALFABETO", undefined]);
+  assert.deepEqual(de(() => decodificar("a".repeat(12001))), ["DEC_LARGO", undefined]);
+  assert.deepEqual(de(() => decodificar("abcde")), ["DEC_BASE64", undefined]);
+  assert.deepEqual(de(() => decodificar(Buffer.from([0xff, 0xfe]).toString("base64url"))), ["DEC_UTF8", undefined]);
+  assert.deepEqual(de(() => decodificar(Buffer.from('{"v":').toString("base64url"))), ["DEC_JSON", undefined]);
+  assert.deepEqual(de(() => validar(v2({ v: 9 }))), ["VAL_V", undefined]);
+  assert.deepEqual(de(() => validar(v2({ ein: "SECRETO" }))), ["VAL_CAMPO", "ein"]);
+  assert.deepEqual(de(() => validar(v2({ zip: undefined }))), ["VAL_CAMPO", "zip"]);
+  assert.deepEqual(de(() => validar(v2({ "99-1234567": 1 }))), ["VAL_CAMPO", "clave_no_permitida"]);
+  assert.deepEqual(de(() => validar(v2({ firma_dueno: { r: 0, s: [] } }))), ["VAL_FIRMA", undefined]);
 });

@@ -1,9 +1,13 @@
 // Generador 1120 + 5472 (pro forma, LLC extranjera de un solo miembro) con pdf-lib, para el NAVEGADOR (generar-irs.html).
 // Derivado de irs-autorrelleno/src/irs.mjs: misma lógica de relleno. Cambios: imports locales (sin CDN ni Node),
-// carga de los PDFs del IRS por fetch del mismo origen (/irs-pdf/) y nombre del país en inglés en el texto libre.
+// carga de los PDFs del IRS por fetch del mismo origen (/irs-pdf/).
 // 12-dic-2026: reglas de Yadira (1f/1h, hoja de la Parte V, países, primera vez, portada de fax, firmas). Ver irs-lib/config.js.
-import { PDFDocument, PDFName, StandardFonts, rgb, LineCapStyle } from "./pdf-lib.esm.min.js";
-import { PREPARADOR, ATRASADOS, FAX_IRS, IRS_DESTINO, LINEA_1N, POS_FIRMAS, nombrePais } from "./config.js";
+// 12-dic-2026 (2): campos en Courier-Bold 14 con reducción por campo, 1c en blanco, líneas 22 y 36 en 0, hoja de la Parte V con el
+// diseño de Yadira y sin carta de causa razonable.
+// CACHÉ: el hosting guarda .js y .pdf 7 días. Todo cambio de código exige subir ?v=N en TODOS los imports, en los PDFs y en la página.
+import { PDFDocument, PDFName, StandardFonts, rgb, LineCapStyle, degrees, drawText, pushGraphicsState, popGraphicsState,
+  rectangle, clip, endPath, beginMarkedContent, endMarkedContent } from "./pdf-lib.esm.min.js?v=3";
+import { PREPARADOR, FAX_IRS, IRS_DESTINO, LINEA_1N, LINEA_1O, POS_FIRMAS } from "./config.js?v=3";
 
 // ---- Importes: siempre en céntimos enteros (sin errores de coma flotante) ----
 /** "1250.50" -> 125050. Acepta solo texto numérico con hasta 2 decimales (lo valida validar.js). */
@@ -35,20 +39,71 @@ export function periodo(d, anio) {
   return { ini: primer ? [fc.slice(5,7), fc.slice(8,10)] : ["01","01"],
            fin: cerrada ? [d.fecha_cierre.slice(5,7), d.fecha_cierre.slice(8,10)] : ["12","31"], primer, cerrada };
 }
-async function cargar(bytes) {
+// ---- Campos de formulario: Courier-Bold 14; solo si no cabe, se reduce ESE campo de 0,5 en 0,5 (mínimo 6) ----
+export const TAMANO_CAMPO = 14, TAMANO_MINIMO = 6;
+const AZUL = rgb(0, 0, 0.502);                  // color de los valores en los PDFs del IRS
+const ALTO_EM = 0.72;                           // mayúsculas (0,562) + descendentes (0,157) de Courier-Bold
+/** Tamaño y líneas para que `texto` quepa completo en un campo de `ancho` × `alto` pt. */
+export function componer(texto, font, ancho, alto, multilinea) {
+  const cabe = (t, s) => font.widthOfTextAtSize(t, s) <= ancho;
+  const partir = (s) => { const out = envolver(texto, font, s, ancho); return out.every((l) => cabe(l, s)) ? out : null; };
+  const altoDe = (n, s) => (n - 1) * s + ALTO_EM * s;
+  for (let s = TAMANO_CAMPO; s >= TAMANO_MINIMO; s -= 0.5) {
+    if (cabe(texto, s) && altoDe(1, s) <= alto) return { size: s, lineas: [texto] };
+    const l = multilinea ? partir(s) : null;
+    if (l && altoDe(l.length, s) <= alto) return { size: s, lineas: l };
+  }
+  // Campo de una línea con un texto que no cabe ni a 6 pt: se parte en varias líneas antes que cortarlo.
+  for (let s = 7; s >= TAMANO_MINIMO; s -= 0.5) { const l = partir(s); if (l && altoDe(l.length, s) <= alto) return { size: s, lineas: l }; }
+  const l = partir(TAMANO_MINIMO);
+  if (!l) throw new Error("texto demasiado largo");
+  return { size: TAMANO_MINIMO, lineas: l };    // caso extremo: las líneas crecen hacia arriba y abajo (ver escribirCampo)
+}
+/** Escribe el valor y genera su apariencia con posiciones propias (pdf-lib cortaría o encimaría los campos de 12 pt). */
+function escribirCampo(campo, font, valor) {
+  const texto = String(valor);
+  campo.setText(texto);
+  const w = campo.acroField.getWidgets()[0], r = w.getRectangle(), multi = campo.isMultiline();
+  // La casilla 8f mide 24 pt (dos renglones): se escribe en el renglón de abajo, a la altura de la 8g.
+  const altoUtil = Math.min(r.height, 14);
+  const { size, lineas } = componer(texto, font, r.width - 2, multi && r.height > 14 ? r.height : altoUtil, multi);
+  const bloqueAlto = (lineas.length - 1) * size + ALTO_EM * size;
+  const alto = Math.max(r.height, bloqueAlto);
+  if (alto > r.height) w.setRectangle({ x: r.x, y: r.y - (alto - r.height) / 2, width: r.width, height: alto });
+  const caja = lineas.length === 1 ? altoUtil : alto;
+  const q = campo.getAlignment();               // 0 izquierda, 1 centro, 2 derecha
+  campo.updateAppearances(font, () => {
+    const ops = [pushGraphicsState(), rectangle(0, 0, r.width, alto), clip(), endPath(), beginMarkedContent("Tx")];
+    lineas.forEach((l, i) => {
+      const tw = font.widthOfTextAtSize(l, size);
+      ops.push(...drawText(font.encodeText(l), { color: AZUL, font: font.name, size, rotate: degrees(0), xSkew: degrees(0), ySkew: degrees(0),
+        x: q === 1 ? (r.width - tw) / 2 : q === 2 ? r.width - 1 - tw : 1,
+        y: (caja - bloqueAlto) / 2 + 0.157 * size + (lineas.length - 1 - i) * size }));
+    });
+    ops.push(endMarkedContent(), popGraphicsState());
+    return ops;
+  });
+  campo.acroField.setDefaultAppearance("/" + font.name + " " + size + " Tf 0 0 0.502 rg");
+  if (w.getDefaultAppearance()) w.setDefaultAppearance("/" + font.name + " " + size + " Tf 0 0 0.502 rg");
+  return size;
+}
+async function cargar(bytes, reducidos) {
   const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
   const form = doc.getForm(); form.acroForm.dict.delete(PDFName.of("XFA"));
-  const font = await doc.embedFont(StandardFonts.HelveticaBold);
+  const font = await doc.embedFont(StandardFonts.HelveticaBold);      // casillas «X» y textos dibujados fuera de campos
+  const courier = await doc.embedFont(StandardFonts.CourierBold);     // valores de los campos y encabezado
   const campo = n => { const f = form.getFields().find(x => ("."+x.getName()).endsWith("."+n+(/\]$/.test(n)?"":"[0]"))); if(!f) throw new Error("campo "+n); return f; };
-  const set = (n, v) => campo(n).setText(String(v));
+  const set = (n, v) => { if (String(v) === "") return; const s = escribirCampo(campo(n), courier, v); if (s < TAMANO_CAMPO && reducidos) reducidos.push({ campo: n, tamano: s }); };
   const marcaX = (n) => { const w = campo(n).acroField.getWidgets()[0]; const r = w.getRectangle();
     const pg = doc.getPages().find(p => p.ref === w.P()) || doc.getPages()[+n[1]-1];
     pg.drawText("X", { x: r.x + 1.2, y: r.y + 0.8, size: 9, font }); };
-  return { doc, form, font, set, marcaX, pag: i => doc.getPages()[i] };
+  return { doc, form, font, courier, set, marcaX, pag: i => doc.getPages()[i] };
 }
+/** Encabezado centrado en la parte superior de la página 1 del 1120. */
+export const ENCABEZADO_1120 = "FOREIGN-OWNED U.S. DE";
 export async function pdf1120(d, anio, base, prep, op = {}) {
   const m = MAP_1120[anio], { ini, fin, primer, cerrada } = periodo(d, anio);
-  const { doc, form, font, set, marcaX, pag } = await cargar(base);
+  const { doc, courier, set, marcaX, pag } = await cargar(base, op.reducidos);
   set(m.nombre, d.nombre); set(m.calle, d.calle); set(m.ein, d.ein);
   set("f1_1", `${ini[0]}, ${ini[1]}`); set("f1_2", `${fin[0]}, ${fin[1]}`); set("f1_3", String(anio).slice(2));
   if (d.fecha_creacion) set(m.inc, fus(d.fecha_creacion));
@@ -59,32 +114,33 @@ export async function pdf1120(d, anio, base, prep, op = {}) {
   if (d.primera_vez) marcaX("c1_6"); if (cerrada) marcaX("c1_7");
   if (prep) { const e = PREP[anio];
     set(e.nombre, prep.nombre); set(e.ptin, prep.ptin); set(e.firma, prep.empresa); set(e.dir, prep.direccion); set(e.ein, prep.ein_empresa); set(e.tel, prep.telefono); marcaX(e.si); }
-  pag(0).drawText("FOREIGN - OWNED U.S. DE", { x: 36, y: 772, size: 11, font });
+  pag(0).drawText(ENCABEZADO_1120, { x: (pag(0).getWidth() - courier.widthOfTextAtSize(ENCABEZADO_1120, 14)) / 2, y: 772, size: 14, font: courier });
   await firmas(doc, pag(0), anio, d, op);
-  form.updateFieldAppearances(font); return doc;
+  return doc;
 }
-export async function pdf5472(d, anio, base) {
+export async function pdf5472(d, anio, base, op = {}) {
   const { ini, fin } = periodo(d, anio);
-  const { doc, form, font, set, marcaX, pag } = await cargar(base);
+  const { doc, form, font, set, marcaX, pag } = await cargar(base, op.reducidos);
   const t1f = fmt(total1f(d));
-  const resid = LINEA_1N === "yadira" ? d.pais_residencia : "US"; // 1n: ver LINEA_1N en config.js
+  const paisDe = (regla) => (regla === "pais_fiscal" ? d.pais_fiscal : regla === "pais_residencia" ? d.pais_residencia : "US"); // ver config.js
   const p1 = { f1_5:d.nombre, f1_6:d.calle, f1_7:`${d.ciudad}, ${d.estado} ${d.zip}`, f1_8:d.ein,
     f1_1:`${ini[0]}-${ini[1]}`, f1_2:String(anio), f1_3:`${fin[0]}-${fin[1]}`, f1_4:String(anio),
-    f1_9:d.activos_totales, f1_10:d.actividad, f1_11:d.codigo_actividad, f1_12:t1f, f1_14:t1f, f1_13:1, f1_15:0,
-    // Regla 3: 1l = US siempre; 1m fecha; 1n ver arriba; 1o, 4c, 8f = país donde vive y trabaja el dueño; 4d = nacionalidad;
-    // 4e y 8g = país donde presenta impuestos como residente (pais_fiscal).
-    f1_16:"US", f1_17: d.fecha_creacion ? fus(d.fecha_creacion) : "", f1_18:resid, f1_19:d.pais_residencia,
+    f1_10:d.actividad, f1_11:d.codigo_actividad, f1_12:t1f, f1_14:t1f, f1_13:1, f1_15:0,
+    // Países: 1l = US siempre; 1m fecha; 1n y 1o según config.js; 4c y 8f = donde vive y trabaja el dueño; 4d = nacionalidad;
+    // 4e y 8g = país donde presenta impuestos como residente (pais_fiscal). La línea 1c (f1_9) queda en BLANCO.
+    f1_16:"US", f1_17: d.fecha_creacion ? fus(d.fecha_creacion) : "", f1_18:paisDe(LINEA_1N), f1_19:paisDe(LINEA_1O),
     f1_20:d.socio_nombre_direccion, f1_21:d.socio_id_us, f1_22:d.socio_ref_id, f1_23:d.id_fiscal_pais,
     f1_24:d.pais_residencia, f1_25:d.nacionalidad, f1_26:d.pais_fiscal,
     f2_1:d.socio_nombre_direccion, f2_2:d.socio_id_us, f2_3:d.socio_ref_id, f2_4:d.id_fiscal_pais, f2_5:d.actividad,
-    f2_6:d.codigo_actividad, f2_7:d.pais_residencia, f2_8:d.pais_fiscal, f2_40:0 };
+    f2_6:d.codigo_actividad, f2_7:d.pais_residencia, f2_8:d.pais_fiscal,
+    f2_24:0, f2_40:0 };                        // Parte IV: líneas 22 y 36 en 0; ningún otro importe
   for (const [k,v] of Object.entries(p1)) if (v !== undefined && v !== "") set(k, v);
   marcaX("c1_4"); if (d.primera_vez) marcaX("c1_2"); marcaX("c2_1"); marcaX("c2_4"); marcaX("c2_6");
   const w6 = form.getFields().find(x=>x.getName().endsWith(".c2_6[0]")).acroField.getWidgets()[0].getRectangle();
   pag(1).drawText("Statement #5x", { x: w6.x + w6.width + 8, y: w6.y + 1, size: 9, font });
   pag(1).drawText(d.nombre, { x: 133, y: 750, size: 9, font }); pag(1).drawText(d.ein, { x: 424, y: 750, size: 9, font });
   for (const n of NO_P3) marcaX(n);
-  form.updateFieldAppearances(font); return doc;
+  return doc;
 }
 
 // ---- Firmas (reglas 7 y 8) ----
@@ -115,6 +171,7 @@ async function firmas(doc, page, anio, d, op) {
     if (d.fecha_envio) page.drawText(d.fecha_envio, { x: pos.fcli[0], y: pos.fcli[1], size: 8, font: f });
   }
   if (op.firmaPreparadora) {
+    if (op.alPaso) op.alPaso("firma_preparadora");
     const img = await doc.embedPng(op.firmaPreparadora), [x, y, w, h] = pos.pre, k = Math.min(w / img.width, h / img.height);
     page.drawImage(img, { x, y, width: img.width * k, height: img.height * k });
     if (op.fechaGeneracion) page.drawText(op.fechaGeneracion, { x: pos.fpre[0], y: pos.fpre[1], size: 8, font: f });
@@ -128,18 +185,6 @@ function envolver(texto, font, size, ancho) {
     if (font.widthOfTextAtSize(t, size) > ancho && linea) { out.push(linea); linea = w; } else linea = t; }
   if (linea) out.push(linea); return out;
 }
-const MESES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const fechaEn = iso => { const [y,m,dd] = iso.split("-"); return `${MESES[+m-1]} ${+dd}, ${y}`; };
-
-async function paginaTexto(doc, bloques) {  // bloques: [{t, size, bold, gap}]
-  const f = await doc.embedFont(StandardFonts.Helvetica), fb = await doc.embedFont(StandardFonts.HelveticaBold);
-  const pg = doc.addPage([612, 792]); let y = 740;
-  for (const b of bloques) { const font = b.bold ? fb : f; const size = b.size || 10;
-    for (const ln of envolver(b.t, font, size, 468)) { pg.drawText(ln, { x: 72, y, size, font }); y -= size + 4; }
-    y -= b.gap ?? 6; }
-  return pg;
-}
-
 // ---- Portada de fax (regla 6): reproduce el diseño de la muestra de Yadira (referencia-yadira/portada-fax-muestra.pdf) ----
 const GRIS = rgb(0.4, 0.4, 0.4), GRIS_CLARO = rgb(0.55, 0.55, 0.55), NEGRO = rgb(0, 0, 0);
 function anchoEsp(txt, size, font, sp) { return [...txt].reduce((a, ch) => a + font.widthOfTextAtSize(ch, size) + sp, 0) - sp; }
@@ -213,56 +258,72 @@ export async function portadaFax(doc, d, anio, nPaginas, prep = PREPARADOR, fech
   return pg;
 }
 
-// ---- Hoja «Federal Supporting Statements» (regla 2): texto fijo de Yadira, solo cambian los importes ----
+// ---- Hoja «Federal Supporting Statements»: diseño del ejemplo de Yadira (referencia-yadira/federal-supporting-statements-ejemplo.pdf) ----
+/** 437500 -> "4375.00": en ESTA hoja sin separador de miles y siempre con dos decimales. */
+export const fmtHoja = (c) => Math.floor(c / 100) + "." + String(c % 100).padStart(2, "0");
+export const FILAS_PARTE_V = [["CAPITAL CONTRIBUTION", "aporte_capital"], ["CAPITAL DISTRIBUTION", "distribucion"],
+  ["FORMATION AND MAINTENANCE COSTS PAID BY OWNER", "gastos_personales"], ["LOAN FROM OWNER", "prestamo_dueno"],
+  ["LOAN REPAYMENT TO OWNER", "devolucion_prestamo"], ["LOAN BALANCE AT YEAR END", "saldo_prestamo"]];
+export const TEXTO_PARTE_V = ["THE LLC IS NOT ENGAGED IN US TRADE OR BUSINESS AND THE LLC DOES NOT",
+  "GENERATE ANY US SOURCE INCOME THAT IS EFFECTIVELY CONNECTED WITH US", "TRADE OR BUSINESS."];
 export async function paginaDeclaracion(doc, d, anio) {
-  const m = (k) => fmtImporte(d[k] ?? "0");
-  await paginaTexto(doc, [{ t: "Federal Supporting Statements", size: 12, bold: true }, { t: "Tax year " + anio },
-    { t: "Name(s) as shown on return: " + d.nombre }, { t: "Employer identification number: " + d.ein, gap: 14 },
-    { t: "FORM 5472 - PAGE 2 - PART V", bold: true, gap: 10 },
-    { t: "THE LLC IS NOT ENGAGED IN US TRADE OR BUSINESS AND THE LLC", gap: 0 },
-    { t: "DOES NOT GENERATE ANY US SOURCE INCOME THAT IS EFFECTIVELY", gap: 0 },
-    { t: "CONNECTED WITH US TRADE OR BUSINESS.", gap: 10 },
-    { t: `CAPITAL CONTRIBUTION: $ ${m("aporte_capital")}`, gap: 2 },
-    { t: `CAPITAL DISTRIBUTION: $ ${m("distribucion")}`, gap: 2 },
-    { t: `FORMATION AND MAINTENANCE COSTS PAID BY OWNER: $ ${m("gastos_personales")}`, gap: 2 },
-    { t: `LOAN FROM OWNER: $ ${m("prestamo_dueno")}`, gap: 2 },
-    { t: `LOAN REPAYMENT TO OWNER: $ ${m("devolucion_prestamo")}`, gap: 2 },
-    { t: `LOAN BALANCE AT YEAR END: $ ${m("saldo_prestamo")}`, gap: 2 }]);
-}
-export async function paginaCausaRazonable(doc, d, anio) {
-  const dueno = d.dueno_nombre || d.socio_nombre_direccion.split(",")[0].trim();
-  const dir = d.socio_nombre_direccion.includes(",") ? d.socio_nombre_direccion.split(",").slice(1).join(",").trim() : "";
-  const creada = d.fecha_creacion ? `formed on ${fechaEn(d.fecha_creacion)}, ` : "";
-  const aporte = fmt(centimos(d.aporte_capital) + centimos(d.gastos_personales)), dist = fmtImporte(d.distribucion ?? "0");
-  await paginaTexto(doc, [
-    { t: `Reasonable Cause Statement for Late Filing of Form 5472 for Tax Year ${anio}`, size: 11, bold: true, gap: 10 },
-    { t: `Under penalties of perjury, I, ${dueno}, the sole foreign owner of ${d.nombre} (EIN ${d.ein}), declare the following:`, gap: 8 },
-    { t: `I am a resident of ${nombrePais(d.pais_residencia)} (non-U.S. person) with no physical presence, permanent establishment, employees, or significant contact in the United States. The LLC is a single-member disregarded entity ${creada}with limited activity (${d.actividad}). In tax year ${anio}, the LLC reported a capital contribution of $${aporte} and distributions to the owner of $${dist}.`, gap: 8 },
-    { t: "I was completely unaware of the Form 5472 filing requirement for foreign-owned U.S. disregarded entities until recently discovered through consultation with a U.S. tax professional. I received no professional advice, no notification from the IRS, and no other information about this specific U.S. reporting obligation prior to that time. There was no willful neglect or intentional disregard of the rules; the failure to file timely was due solely to my lack of knowledge of this requirement as a non-resident alien with minimal U.S. activity and no prior U.S. tax compliance experience.", gap: 8 },
-    { t: "This is a first-time filing issue with no prior penalties or noncompliance history. I have now promptly and fully complied by voluntarily preparing and filing this delinquent Form 5472 (attached to pro forma Form 1120) to come into full compliance.", gap: 8 },
-    { t: "I exercised ordinary business care and prudence under the circumstances but was unable to comply earlier due to this unawareness. I respectfully request abatement of any penalty under IRC Section 6038A for reasonable cause. I am willing to provide additional information or documentation if requested.", gap: 14 },
-    { t: "Signed: _______________________________", gap: 14 }, { t: dueno, gap: 0 }, { t: "Sole Owner", gap: 0 }, { t: "Date: ____________", gap: 8 },
-    ...(dir ? [{ t: "Address: " + dir, gap: 10 }] : []),
-    { t: "Prepared by: ______________________  Paid Preparer", gap: 0 }, { t: "PTIN: ____________   Date: ____________" }]);
+  const pg = doc.addPage([612, 792]);
+  const H = await doc.embedFont(StandardFonts.Helvetica), HB = await doc.embedFont(StandardFonts.HelveticaBold), CB = await doc.embedFont(StandardFonts.CourierBold);
+  const L = 46.5, R = 565.5, W = R - L;
+  const linea = (y, alto) => pg.drawRectangle({ x: L, y, width: W, height: alto, color: NEGRO });
+  const txt = (t, x, y, size, font) => pg.drawText(t, { x, y, size, font, color: NEGRO });
+  const derecha = (t, y, size, font) => txt(t, R - font.widthOfTextAtSize(t, size), y, size, font);
+  // Cabecera
+  ajustado(pg, "ATTACHMENT TO FORM 5472", L, 739.5, 9, HB, 193.5, NEGRO);
+  txt("Federal Supporting Statements", L, 711.8, 24, HB);
+  ajustado(pg, "TAX YEAR", 507.8, 741, 8, HB, 55.5, NEGRO);
+  derecha(String(anio), 714, 30, CB);
+  linea(695.25, 3.75);
+  // Recuadro de identificación
+  ajustado(pg, "NAME(S) AS SHOWN ON RETURN", L, 680.3, 7.5, HB, 168.7, NEGRO);
+  txt(d.nombre, L, 665.3, ajustaTamano(d.nombre, CB, 12.5, 252, 3), CB);
+  ajustado(pg, "TAX ID NUMBER", 315.7, 680.3, 7.5, HB, 81.6, NEGRO); txt(d.ein, 315.7, 665.3, 12.5, CB);
+  ajustado(pg, "PAGE", 445.5, 680.3, 7.5, HB, 26.3, NEGRO); txt("1 OF 1", 445.5, 665.3, 12.5, CB);
+  for (const x of [306, 435.75]) pg.drawRectangle({ x, y: 654, width: 0.75, height: 41.25, color: NEGRO });
+  linea(653.25, 0.75);
+  // Parte V
+  ajustado(pg, "FORM 5472 · PAGE 2 · PART V", L, 624.8, 10, HB, 201.5, NEGRO);
+  derecha("Statement #5X", 624.8, 10, CB);
+  linea(616.5, 0.75);
+  TEXTO_PARTE_V.forEach((t, i) => txt(t, L, 592.5 - 18 * i, 12, CB));
+  linea(528, 1.5);
+  FILAS_PARTE_V.forEach(([etiqueta, k], i) => {
+    const y = 511.5 - 27.75 * i;
+    txt(etiqueta, L, y, 11.5, CB); derecha("$ " + fmtHoja(centimos(d[k] ?? "0")), y, 11.5, CB);
+    linea(500.25 - 27.75 * i, 0.75);
+  });
+  // Pie
+  linea(57, 0.75);
+  const SP = 0.8, der = "FORM 5472 · PART V · STATEMENT #5X", anchoDer = anchoEsp(der, 8, H, SP);
+  const izq = d.nombre + " · EIN " + d.ein;
+  let s = 8; while (s > 3 && anchoEsp(izq, s, H, SP) > W - anchoDer - 14) s -= 0.25;
+  espaciado(pg, izq, L, 45, s, H, SP);
+  espaciado(pg, der, R - anchoDer, 45, 8, H, SP);
 }
 /** PDFs oficiales del IRS del mismo origen (formularios públicos): [1120 del año, 5472 Rev. dic 2023]. */
 export async function cargarFormularios(anio) {
   const leer = async (ruta) => { const r = await fetch(ruta, { credentials: "omit" });
     if (!r.ok) throw new Error("No se pudo cargar " + ruta + " (" + r.status + ")"); return r.arrayBuffer(); };
-  return Promise.all([leer("/irs-pdf/f1120-" + anio + ".pdf"), leer("/irs-pdf/f5472-2023.pdf")]);
+  return Promise.all([leer("/irs-pdf/f1120-" + anio + ".pdf?v=3"), leer("/irs-pdf/f5472-2023.pdf?v=3")]);
 }
-/** Paquete listo para fax: portada + 1120 (pag. 1) + 5472 + hoja de declaración + causa razonable (si atrasada).
- *  op = { firmaPreparadora: Uint8Array PNG | undefined, fechaGeneracion: "MM/DD/YYYY" } */
+/** Paquete listo para fax: portada + 1120 (pag. 1) + 5472 + hoja de la Parte V.
+ *  op = { firmaPreparadora: Uint8Array PNG | undefined, fechaGeneracion: "MM/DD/YYYY", alPaso(nombre), reducidos: [] } */
 export async function paquete(d, anio, b1120, b5472, prep = PREPARADOR, op = {}) {
   const fechaGeneracion = op.fechaGeneracion || fechaUS();
+  const paso = (p) => op.alPaso && op.alPaso(p);
   const out = await PDFDocument.create();
-  const a = await pdf1120(d, anio, b1120, prep, { ...op, fechaGeneracion }), b = await pdf5472(d, anio, b5472);
-  const atrasada = d.atrasada ?? ATRASADOS.includes(anio);
-  const nPag = 1 + 1 + b.getPageCount() + 1 + (atrasada ? 1 : 0);
-  await portadaFax(out, d, anio, nPag, prep, fechaGeneracion);
+  paso("form1120"); const a = await pdf1120(d, anio, b1120, prep, { ...op, fechaGeneracion });
+  paso("form5472"); const b = await pdf5472(d, anio, b5472, op);
+  const nPag = 1 + 1 + b.getPageCount() + 1;
+  paso("portada"); await portadaFax(out, d, anio, nPag, prep, fechaGeneracion);
+  paso("unir");
   const [p1120] = await out.copyPages(a, [0]); out.addPage(p1120);
   for (const p of await out.copyPages(b, b.getPageIndices())) out.addPage(p);
-  await paginaDeclaracion(out, d, anio);
-  if (atrasada) await paginaCausaRazonable(out, d, anio);
+  paso("hoja_parte_v"); await paginaDeclaracion(out, d, anio);
   return out;
 }

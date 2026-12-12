@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Generar paquete IRS — uso interno</title>
 <!-- Página PRIVADA de uso interno (Yadira). No enlazar desde páginas públicas ni añadir al sitemap.
-     Lee los datos del fragmento (#...) del enlace del correo de avisos@, los borra de la barra de direcciones y genera
+     Lee los datos del fragmento (#...) del enlace del correo de Polaris, los borra de la barra de direcciones y genera
      el PDF del Form 1120 + 5472 en este navegador. No envía ni guarda nada. Ver irs-lib/ y polaris-api/irs/. -->
 <style>
   body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1a2533; background: #f4f6f9; }
@@ -26,6 +26,7 @@
   button.boton.secundario { background: #fff; color: #0d2137; border: 1px solid #0d2137; }
   .aviso { font-size: .85rem; color: #5b6b7c; margin-top: .75rem; line-height: 1.5; }
   iframe { width: 100%; height: 80vh; border: 1px solid #dde3ea; border-radius: 10px; background: #fff; }
+  .diag { display: block; margin-top: .5rem; font-family: "Courier New", monospace; font-size: .8rem; word-break: break-word; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -33,7 +34,7 @@
 <main>
   <h1>Paquete IRS: Form 1120 (página 1) + Form 5472</h1>
   <p class="sub">Uso interno. El PDF se genera en este navegador; los datos del cliente no se envían ni se guardan en ningún sitio. Solo tu firma, si la cargas, queda en este navegador.</p>
-  <div class="caja estado" id="estado" role="status">Preparando…</div>
+  <div class="caja estado" id="estado" role="status"><span id="estado-msg">Preparando…</span><span id="diagnostico" class="diag" hidden></span></div>
   <div class="caja" id="firma-caja" hidden>
     <strong>Firma de la preparadora (opcional)</strong>
     <p class="aviso" id="firma-estado"></p>
@@ -55,6 +56,6 @@
   </div>
   <iframe id="vista" title="Vista previa del PDF" hidden></iframe>
 </main>
-<script type="module" src="/generar-irs.js"></script>
+<script type="module" src="/generar-irs.js?v=3"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 // Sin fetch de datos, sin cookies ni sessionStorage. Todo texto del cliente se inserta con textContent.
 // Única escritura permitida en el navegador: la firma de la preparadora en localStorage (clave CLAVE_FIRMA), que Yadira carga
 // ella misma; nunca se sube, no está en el repositorio y no se envía por red.
+// CACHÉ: el hosting guarda .js y .pdf 7 días. Todo cambio de código exige subir el número de ?v= (y BUILD) en TODOS los sitios.
 const fragmento = location.hash.slice(1);
 history.replaceState(null, "", location.pathname);
 // Otro enlace abierto en esta misma pestaña solo cambia el fragmento (sin recargar): recargar para procesarlo desde cero.
@@ -10,10 +11,16 @@ window.addEventListener("hashchange", () => location.reload());
 const CLAVE_FIRMA = "polaris_firma_preparadora_v1";
 const FIRMA_MAX_ANCHO = 600, FIRMA_MAX_ALTO = 200, FIRMA_MAX_ARCHIVO = 8 * 1024 * 1024, FIRMA_MAX_DATAURL = 600 * 1024;
 const $ = (id) => document.getElementById(id);
-function estado(msg, esError) {
-  $("estado").textContent = msg;
+const BUILD = 3;
+/** `codigo`: código de diagnóstico que se muestra debajo del mensaje. Nunca lleva datos: solo códigos, nombres de campo y longitudes. */
+function estado(msg, esError, codigo) {
+  $("estado-msg").textContent = msg;
   $("estado").classList.toggle("error", !!esError);
+  $("diagnostico").hidden = !codigo;
+  $("diagnostico").textContent = codigo ? "Código de diagnóstico: " + codigo + " · fragmento: " + fragmento.length + " caracteres · build " + BUILD : "";
 }
+const MSG_ENLACE = "El enlace está incompleto o no es válido. Vuelve a abrirlo desde el correo de Polaris (sin modificarlo).";
+const MSG_PAGINA = "No se pudo cargar la página completa. Recárgala desde el enlace del correo; si sigue fallando, avisa a Samir.";
 
 // ---- Firma de la preparadora (localStorage) ----
 function leerFirma() {
@@ -59,12 +66,18 @@ async function procesarImagen(archivo) {
 let datos = null, anio = 0, urlPdf = null;
 async function generar() {
   estado("Generando el PDF…");
+  let irs;
+  try { irs = await import("/irs-lib/irs.js?v=3"); }
+  catch { estado(MSG_PAGINA, true, "IMPORT_IRS"); return; }
+  let paso = "formularios";
   try {
-    const { paquete, cargarFormularios, fechaUS } = await import("/irs-lib/irs.js");
+    const { paquete, cargarFormularios, fechaUS } = irs;
     const [f1120, f5472] = await cargarFormularios(anio);
     const firma = leerFirma();
-    const doc = await paquete(datos, anio, f1120, f5472, undefined, { firmaPreparadora: firma ? bytesDeDataUrl(firma) : undefined, fechaGeneracion: fechaUS() });
+    const doc = await paquete(datos, anio, f1120, f5472, undefined, { firmaPreparadora: firma ? bytesDeDataUrl(firma) : undefined, fechaGeneracion: fechaUS(), alPaso: (p) => { paso = p; } });
+    paso = "guardar";
     const bytes = await doc.save();
+    paso = "mostrar";
     const nuevo = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
     if (urlPdf) URL.revokeObjectURL(urlPdf);
     urlPdf = nuevo;
@@ -79,22 +92,24 @@ async function generar() {
     $("resultado").hidden = false;
     $("vista").hidden = false;
     estado("PDF generado.");
-  } catch (e) {
-    estado("No se pudo generar el PDF. Recarga el enlace del correo; si sigue fallando, avisa a Samir.", true);
+  } catch {
+    estado("No se pudo generar el PDF. Recarga el enlace del correo; si sigue fallando, avisa a Samir.", true, "GEN:" + paso);
   }
 }
 
 async function main() {
   if (!fragmento) {
-    estado("Este enlace no trae datos. Ábrelo desde el botón «Generar PDF» del correo de avisos@.", true);
+    estado("Este enlace no trae datos. Ábrelo desde el botón «Generar PDF» del correo de Polaris.", true, "DEC_VACIO");
     return;
   }
+  let validador;
+  try { validador = await import("/irs-lib/validar.js?v=3"); }
+  catch { estado(MSG_PAGINA, true, "IMPORT_VALIDAR"); return; }
   try {
-    const { decodificar, validar } = await import("/irs-lib/validar.js");
-    ({ anio, datos } = validar(decodificar(fragmento)));
+    ({ anio, datos } = validador.validar(validador.decodificar(fragmento)));
   } catch (e) {
-    // Sin detalles: el motivo podría contener datos del enlace.
-    estado("El enlace está incompleto o no es válido. Vuelve a abrirlo desde el correo de avisos@ (sin modificarlo).", true);
+    // Sin detalles del contenido: solo el código y, como mucho, el NOMBRE del campo (ver validar.js).
+    estado(MSG_ENLACE, true, e?.codigo ? (e.campo ? e.codigo + ":" + e.campo : e.codigo) : "VAL_CAMPO:desconocido");
     return;
   }
   $("firma-caja").hidden = false;
