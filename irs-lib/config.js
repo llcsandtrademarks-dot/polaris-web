@@ -50,10 +50,12 @@ export const LINEA_1O = "pais_residencia";
 // Posiciones (pt, origen abajo-izquierda) en la página 1 del 1120, verificadas por render sobre los PDFs oficiales:
 // cli = caja de la firma del dueño [x, y, ancho, alto], fcli = fecha junto a ella, pre/fpre = firma y fecha de la preparadora.
 // La del 2024 es igual que la del 2023.
-const POS_2023 = { cli: [78, 110, 180, 19], fcli: [270, 113], pre: [243, 73, 142, 15], fpre: [398, 77] };
+// pre = recuadros posibles para la firma de la preparadora (la celda impresa mide 24 pt de alto): a la derecha del rótulo
+// «Preparer's signature», a toda la altura, o debajo de él, a todo el ancho. Se usa el que deje la imagen más grande.
+const POS_2023 = { cli: [78, 110, 180, 19], fcli: [270, 113], pre: [[308, 72.3, 79.5, 23], [240, 72.3, 147, 14.7]], fpre: [398, 77] };
 export const POS_FIRMAS = {
   2023: POS_2023, 2024: POS_2023,
-  2025: { cli: [78, 92, 180, 13], fcli: [270, 95], pre: [243, 57, 142, 13], fpre: [398, 61] },
+  2025: { cli: [78, 92, 180, 13], fcli: [270, 95], pre: [[308, 54.3, 79.5, 23], [240, 54.3, 147, 14.7]], fpre: [398, 61] },
 };
 
 // Códigos de país del IRS (https://www.irs.gov/e-file-providers/country-codes, revisada 16-sep-2026) -> nombre en inglés.

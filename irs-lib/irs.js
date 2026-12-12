@@ -6,8 +6,8 @@
 // diseño de Yadira y sin carta de causa razonable.
 // CACHÉ: el hosting guarda .js y .pdf 7 días. Todo cambio de código exige subir ?v=N en TODOS los imports, en los PDFs y en la página.
 import { PDFDocument, PDFName, StandardFonts, rgb, LineCapStyle, degrees, drawText, pushGraphicsState, popGraphicsState,
-  rectangle, clip, endPath, beginMarkedContent, endMarkedContent } from "./pdf-lib.esm.min.js?v=3";
-import { PREPARADOR, FAX_IRS, IRS_DESTINO, LINEA_1N, LINEA_1O, POS_FIRMAS } from "./config.js?v=3";
+  rectangle, clip, endPath, beginMarkedContent, endMarkedContent } from "./pdf-lib.esm.min.js?v=4";
+import { PREPARADOR, FAX_IRS, IRS_DESTINO, LINEA_1N, LINEA_1O, POS_FIRMAS } from "./config.js?v=4";
 
 // ---- Importes: siempre en céntimos enteros (sin errores de coma flotante) ----
 /** "1250.50" -> 125050. Acepta solo texto numérico con hasta 2 decimales (lo valida validar.js). */
@@ -172,7 +172,9 @@ async function firmas(doc, page, anio, d, op) {
   }
   if (op.firmaPreparadora) {
     if (op.alPaso) op.alPaso("firma_preparadora");
-    const img = await doc.embedPng(op.firmaPreparadora), [x, y, w, h] = pos.pre, k = Math.min(w / img.width, h / img.height);
+    const img = await doc.embedPng(op.firmaPreparadora);
+    const escala = ([, , w, h]) => Math.min(w / img.width, h / img.height);
+    const caja = pos.pre.reduce((a, b) => (escala(b) > escala(a) ? b : a)), [x, y] = caja, k = escala(caja);
     page.drawImage(img, { x, y, width: img.width * k, height: img.height * k });
     if (op.fechaGeneracion) page.drawText(op.fechaGeneracion, { x: pos.fpre[0], y: pos.fpre[1], size: 8, font: f });
   }
@@ -309,7 +311,7 @@ export async function paginaDeclaracion(doc, d, anio) {
 export async function cargarFormularios(anio) {
   const leer = async (ruta) => { const r = await fetch(ruta, { credentials: "omit" });
     if (!r.ok) throw new Error("No se pudo cargar " + ruta + " (" + r.status + ")"); return r.arrayBuffer(); };
-  return Promise.all([leer("/irs-pdf/f1120-" + anio + ".pdf?v=3"), leer("/irs-pdf/f5472-2023.pdf?v=3")]);
+  return Promise.all([leer("/irs-pdf/f1120-" + anio + ".pdf?v=4"), leer("/irs-pdf/f5472-2023.pdf?v=4")]);
 }
 /** Paquete listo para fax: portada + 1120 (pag. 1) + 5472 + hoja de la Parte V.
  *  op = { firmaPreparadora: Uint8Array PNG | undefined, fechaGeneracion: "MM/DD/YYYY", alPaso(nombre), reducidos: [] } */

@@ -11,7 +11,7 @@ window.addEventListener("hashchange", () => location.reload());
 const CLAVE_FIRMA = "polaris_firma_preparadora_v1";
 const FIRMA_MAX_ANCHO = 600, FIRMA_MAX_ALTO = 200, FIRMA_MAX_ARCHIVO = 8 * 1024 * 1024, FIRMA_MAX_DATAURL = 600 * 1024;
 const $ = (id) => document.getElementById(id);
-const BUILD = 3;
+const BUILD = 4;
 /** `codigo`: código de diagnóstico que se muestra debajo del mensaje. Nunca lleva datos: solo códigos, nombres de campo y longitudes. */
 function estado(msg, esError, codigo) {
   $("estado-msg").textContent = msg;
@@ -67,7 +67,7 @@ let datos = null, anio = 0, urlPdf = null;
 async function generar() {
   estado("Generando el PDF…");
   let irs;
-  try { irs = await import("/irs-lib/irs.js?v=3"); }
+  try { irs = await import("/irs-lib/irs.js?v=4"); }
   catch { estado(MSG_PAGINA, true, "IMPORT_IRS"); return; }
   let paso = "formularios";
   try {
@@ -103,7 +103,7 @@ async function main() {
     return;
   }
   let validador;
-  try { validador = await import("/irs-lib/validar.js?v=3"); }
+  try { validador = await import("/irs-lib/validar.js?v=4"); }
   catch { estado(MSG_PAGINA, true, "IMPORT_VALIDAR"); return; }
   try {
     ({ anio, datos } = validador.validar(validador.decodificar(fragmento)));

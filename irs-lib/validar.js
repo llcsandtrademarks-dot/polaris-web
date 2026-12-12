@@ -5,7 +5,7 @@
 // del PDF (WinAnsi) pueden escribir.
 // Dos formatos: v = 1 (enlaces anteriores al 12-dic-2026, sin firma ni campos nuevos) y v = 2 (actual). Ambos se normalizan
 // a la misma forma de datos para irs.js (ver normalizarV1 / validarV2).
-import { PAISES_IRS, ATRASADOS, NAICS_VALIDOS, NAICS_ENLACES_ANTIGUOS, NAICS_OTRA_ACTIVIDAD } from "./config.js?v=3";
+import { PAISES_IRS, ATRASADOS, NAICS_VALIDOS, NAICS_ENLACES_ANTIGUOS, NAICS_OTRA_ACTIVIDAD } from "./config.js?v=4";
 
 export const VERSION_DATOS = 2;
 export const FRAGMENTO_MAX = 12000; // caracteres base64url (el JSON real ocupa ~2 KB)
