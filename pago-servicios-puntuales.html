@@ -133,12 +133,27 @@
 <div class="srv-card" id="reporte-irs" style="scroll-margin-top:90px">
 <div class="srv-card-img-wrap"><img alt="Reporte anual IRS" class="srv-card-img" height="600" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&amp;q=80&amp;fit=crop" width="800"/></div>
 <div class="srv-card-body">
-<p class="srv-card-title">Reporte anual al IRS</p>
+<p class="srv-card-title">Reporte anual al IRS — LLC de un solo miembro</p>
 <p class="srv-card-price" id="precio-reporte-irs">$199</p>
-<p class="srv-card-desc">Declaración fiscal 1120+5472 o 1065+K-1 (sin nexus) para LLCs extranjeras, según si tu LLC es de socio único o de varios socios.</p>
+<p class="srv-card-desc">Declaración fiscal 1120 + 5472 para LLCs extranjeras de un solo miembro.</p>
 <div class="pay-buttons">
 <a class="btn-tarjeta" id="pagar-tarjeta-irs" href="https://buy.stripe.com/6oU00lfia09jfkkbtdfMA0w?client_reference_id=reporte_irs" rel="noopener" target="_blank">Pagar con tarjeta</a><span class="nota-recargo-tarjeta">*este método de pago tiene recargo de la plataforma de gestión de pagos</span>
 <a class="btn-transferencia" href="pago-transferencia.html?servicio=reporte_irs" rel="noopener" target="_blank">Pagar por transferencia</a>
+</div>
+</div>
+</div>
+<div class="srv-card" id="reporte-irs-multi" style="scroll-margin-top:90px">
+<div class="srv-card-img-wrap"><img alt="Reporte anual IRS, LLC con varios miembros" class="srv-card-img" height="600" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&amp;q=80&amp;fit=crop" width="800"/></div>
+<div class="srv-card-body">
+<p class="srv-card-title">Reporte anual al IRS — LLC con varios miembros</p>
+<p class="srv-card-price">Desde $299</p>
+<p class="srv-card-desc">Declaración fiscal 1065 + K-1 (sin nexus) para LLCs extranjeras con 2 o más miembros. Los $299 incluyen 2 miembros; +$50 por cada miembro adicional a partir del tercero. Con tarjeta, añades los miembros adicionales en la página de pago.</p>
+<label for="miembros-irs" style="display:block;font-size:13px;font-weight:700;margin-bottom:4px;">Número de miembros</label>
+<input id="miembros-irs" type="number" inputmode="numeric" min="2" max="99" step="1" value="2" style="width:90px;padding:8px;border:1.5px solid var(--navy);border-radius:7px;font:inherit;">
+<p id="importe-irs-multi" aria-live="polite" style="font-size:14px;font-weight:700;margin:8px 0 12px;"></p>
+<div class="pay-buttons">
+<a class="btn-tarjeta" id="pagar-tarjeta-irs-multi" rel="noopener" target="_blank">Pagar con tarjeta</a><span class="nota-recargo-tarjeta">*este método de pago tiene recargo de la plataforma de gestión de pagos</span>
+<a class="btn-transferencia" id="transferencia-irs-multi" href="pago-transferencia.html?servicio=reporte_irs_multi&amp;miembros=2" rel="noopener" target="_blank">Pagar por transferencia</a>
 </div>
 </div>
 </div>
@@ -254,6 +269,40 @@
       document.getElementById('cookie-banner').style.display = 'none';
     }
   </script>
+<script>
+  // Reporte IRS de varios miembros. Debe ir ANTES del script del prescriptor, que reescribe los enlaces de Stripe.
+  (function(){
+    // Payment Link de Stripe del reporte IRS con varios miembros (línea fija + miembro adicional opcional).
+    var URL_PAYMENT_LINK_MULTI = 'https://buy.stripe.com/fZu14p7PI2hra002WHfMA0N';
+    var campo = document.getElementById('miembros-irs');
+    var salida = document.getElementById('importe-irs-multi');
+    var transferencia = document.getElementById('transferencia-irs-multi');
+    var precios = null;
+    document.getElementById('pagar-tarjeta-irs-multi').setAttribute('href', URL_PAYMENT_LINK_MULTI + '?client_reference_id=reporte_irs_multi');
+    function miembros() {
+      var t = campo.value.trim();
+      var n = /^[0-9]{1,2}$/.test(t) ? Number(t) : 0;
+      return n >= 2 ? n : 0;
+    }
+    function pintar() {
+      var n = miembros();
+      transferencia.setAttribute('href', 'pago-transferencia.html?servicio=reporte_irs_multi' + (n ? '&miembros=' + n : ''));
+      if (!n) salida.textContent = 'Indica un número de miembros entre 2 y 99.';
+      else salida.textContent = precios ? 'Importe para ' + n + ' miembros: $' + (precios.base + precios.extra * (n - 2)) : '';
+    }
+    campo.addEventListener('input', pintar);
+    pintar();
+    fetch('https://polaris-pagos.llcsandtrademarks.workers.dev/precios-puntuales')
+      .then(function(r){ if (!r.ok) throw new Error('respuesta no ok'); return r.json(); })
+      .then(function(d){
+        var base = Number(d.reporte_irs_multi), extra = Number(d.reporte_irs_multi_extra);
+        if (!base || !extra) throw new Error('sin precio');
+        precios = { base: base, extra: extra };
+        pintar();
+      })
+      .catch(function(){ if (miembros()) salida.textContent = 'Verás el importe exacto antes de pagar.'; });
+  })();
+</script>
 <script>
   // Codigo de prescriptor (?presc=): se guarda 30 dias y viaja en client_reference_id hasta el webhook.
   (function(){
