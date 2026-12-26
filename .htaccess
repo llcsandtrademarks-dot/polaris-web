@@ -1,5 +1,7 @@
 Options -MultiViews
 RewriteEngine On
+RewriteRule ^(landing-campaign1|paquetes-llc|precios-basico-llc|precios-premium-llc|precios-smart-llc|precio-maximo-llc|oferta-llc-marca)(\.html)?/?$ / [R=301,L]
+RewriteRule ^(plan-basico-uspto|registro-de-marca-en-la-uspto|sou-office-action-extension-de-tiempo|instrucciones-registro-de-marca)(/(index\.html)?)?$ / [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
