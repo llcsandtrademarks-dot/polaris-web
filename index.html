@@ -414,6 +414,11 @@
       <input type="text" id="pq-nombre-llc" placeholder="Ej. Andes Digital" maxlength="80" autocomplete="organization">
       <span class="pq-tag">LLC</span>
     </div>
+    <div class="pq-field">
+      <label for="pq-plazo">¿Para cuándo quieres tener tu LLC abierta?</label>
+      <select id="pq-plazo"><option value="">— Seleccionar —</option><option value="lo_antes_posible">Lo antes posible</option><option value="proximo_mes">En el próximo mes</option><option value="dos_o_tres_meses">En 2 o 3 meses</option><option value="mas_adelante">Más adelante</option></select>
+    </div>
+    <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><input type="text" id="pq-sitio-web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
     <p class="pq-err" data-err></p>
     <button type="submit" class="pq-btn">Empezar mi LLC →</button>
     <div class="pq-trust"><span>100% remoto</span><span>Sin visa ni viajes</span><span>Precio cerrado, sin sorpresas</span></div>
@@ -693,7 +698,7 @@
   PRODUCTOS.sort();
 
   var d = { paso: 1, empresa: '', estado: '', nombre: '', apellido: '', email: '', tel: '', pais: 'México',
-            act: '', actOtro: '', prod: '', prodOtro: '', admin: '', fuente: '', extras: [], socios: [] };
+            act: '', actOtro: '', prod: '', prodOtro: '', admin: '', fuente: '', plazo: '', extras: [], socios: [] };
   var enviado = {}, fin = false, CADUCA_MS = 24 * 60 * 60 * 1000;
   // Los datos guardados en el navegador caducan a las 24 h y se borran al terminar el pedido.
   try {
@@ -791,10 +796,10 @@
   $('[data-edit]').addEventListener('click', function () { ir(1); });
 
   // ----- Paso 1 -----
-  $('#pq-nombre-llc').value = d.empresa;
+  $('#pq-nombre-llc').value = d.empresa; $('#pq-plazo').value = d.plazo;
   panels[0].addEventListener('submit', function (e) {
     e.preventDefault();
-    d.empresa = $('#pq-nombre-llc').value.trim();
+    d.empresa = $('#pq-nombre-llc').value.trim(); d.plazo = $('#pq-plazo').value;
     if (d.empresa.length < 2) return error(1, 'Escribe el nombre que te gustaría para tu empresa.');
     error(1); ir(2);
     if (typeof gtag === 'function') gtag('event', 'cotizador_inicio');
@@ -1017,7 +1022,7 @@
     try {
       fetch(API_LEAD, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
         body: JSON.stringify({ nombre: d.nombre + ' ' + d.apellido, email: d.email, mensaje: mensaje.slice(0, 1024), pagina_origen: location.href, origen_captura: origen,
-          etapa: tipo, empresa: nombreLLC(), estado: d.estado, pais: d.pais, telefono: telefono(), fuente: d.fuente || undefined,
+          etapa: tipo, plazo: d.plazo || undefined, sitio_web: $('#pq-sitio-web').value, empresa: nombreLLC(), estado: d.estado, pais: d.pais, telefono: telefono(), fuente: d.fuente || undefined,
           tipo_llc: socios ? (socios.length > 1 ? 'varios_socios' : 'un_socio') : undefined,
           residencia: socios ? (socios.some(function (s) { return RESIDENCIA.indexOf(s.res) >= 2; }) ? 'residente_o_ssn' : 'no_residente') : undefined,
           socios_residencia: socios ? socios.map(function (s) { return ['sin_itin_ssn', 'itin', 'ssn', 'residente'][RESIDENCIA.indexOf(s.res)]; }) : undefined })
