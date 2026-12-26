@@ -584,7 +584,7 @@
   'use strict';
   // ====================== CONFIGURACIÓN ======================
   var WHATSAPP = '14782260715';
-  var API_LEAD = 'https://polaris-api.llcsandtrademarks.workers.dev/whatsapp-lead';
+  var API_LEAD = 'https://polaris-api.llcsandtrademarks.workers.dev/cuestionario-lead';
   var ESTADOS_URL = 'https://polaris-pagos.llcsandtrademarks.workers.dev/estados';
   // Servicios adicionales (opcionales):
   var IRS_1 = 199;      // Declaración al IRS, LLC de 1 socio (Form 1120 + 5472)
@@ -1012,9 +1012,15 @@
     }
     var mensaje = '[Cotizador LLC – ' + (tipo === 'pedido' ? 'pedido completo' : 'datos de contacto') + '] ' + partes.join(' | ');
     var origen; try { origen = window.PolarisOrigen && window.PolarisOrigen.get() || undefined; } catch (e) {}
+    // Tipo de LLC y residencia solo se conocen una vez rellenado el paso de socios (en el envío "datos" aún no).
+    var socios = d.socios.length && d.socios.every(function (s) { return RESIDENCIA.indexOf(s.res) >= 0; }) ? d.socios : null;
     try {
       fetch(API_LEAD, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-        body: JSON.stringify({ nombre: d.nombre + ' ' + d.apellido, email: d.email, mensaje: mensaje.slice(0, 1024), pagina_origen: location.href, origen_captura: origen })
+        body: JSON.stringify({ nombre: d.nombre + ' ' + d.apellido, email: d.email, mensaje: mensaje.slice(0, 1024), pagina_origen: location.href, origen_captura: origen,
+          etapa: tipo, empresa: nombreLLC(), estado: d.estado, pais: d.pais, telefono: telefono(), fuente: d.fuente || undefined,
+          tipo_llc: socios ? (socios.length > 1 ? 'varios_socios' : 'un_socio') : undefined,
+          residencia: socios ? (socios.some(function (s) { return RESIDENCIA.indexOf(s.res) >= 2; }) ? 'residente_o_ssn' : 'no_residente') : undefined,
+          socios_residencia: socios ? socios.map(function (s) { return ['sin_itin_ssn', 'itin', 'ssn', 'residente'][RESIDENCIA.indexOf(s.res)]; }) : undefined })
       }).catch(function () {});
     } catch (e) {}
     if (typeof gtag === 'function') gtag('event', tipo === 'pedido' ? 'begin_checkout' : 'generate_lead', { estado: d.estado, value: totalPedido(), currency: 'USD' });
