@@ -196,6 +196,7 @@
     .nh-light a:focus-visible, .nh-light summary:focus-visible, .nh-hero-form a:focus-visible, .nh-hero-form button:focus-visible, .nh-hero-form select:focus-visible, .nh-hero-form input:focus-visible { outline-color: #1e4a72; }
     .nh-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
     .nh-ctas-hero { margin-bottom: 40px; }
+    @media (min-width: 641px) { .nh-ctas-hero { flex-wrap: nowrap; align-items: stretch; } .nh-ctas-hero .nh-btn { padding-left: 18px; padding-right: 18px; } .nh-ctas-hero .nh-btn-amber { flex: 0 0 auto; } .nh-ctas-hero .nh-btn-ghost { flex: 1 1 0; min-width: 0; } }
     .nh-ctas-c { justify-content: center; }
 
     /* Hero */
@@ -235,7 +236,7 @@
     .nh-pp-irs > [data-nh="declNote"] { grid-row: 3; }
     .nh-pp-an { min-height: 80px; }
     .nh-pp-an .nh-ps { min-height: 58px; }
-    .nh-pb > .nh-pr > .nh-noest, .nh-pb > .nh-pr > .nh-hasest { min-height: 58px; }
+    .nh-pb:has(.nh-pm.nh-hasest) > .nh-pr { min-height: 81px; }
     .nh-tot .nh-pr > .nh-hasest, .nh-tot .nh-pr > .nh-noest { min-height: 88px; }
     .nh-promo .nh-tot .nh-pr > .nh-hasest, .nh-promo .nh-tot .nh-pr > .nh-noest { min-height: 124px; }
 
