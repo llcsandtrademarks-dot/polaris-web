@@ -104,22 +104,6 @@
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn-soft { background: var(--white); color: var(--navy); border: 1.5px solid var(--navy); }
     .btn-soft:hover { background: var(--navy-pale); }
-    /* Hero con el cuestionario "Abre tu LLC" (dos columnas en escritorio, apilado en móvil) */
-    .hero-inner { width: 100%; }
-    .hero .pq--hero { max-width: none; width: 100%; margin: 0; padding: 0; }
-    @media (min-width: 1001px) {
-      .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 3rem; align-items: center; }
-    }
-    @media (max-width: 1000px) {
-      .hero-inner { display: flex; flex-direction: column; }
-      .hero-content { display: contents; }
-      .hero h1 { order: 1; }
-      .hero-sub { order: 2; }
-      .hero .pq--hero { order: 3; margin-bottom: 1.75rem; }
-      .hero-seal { order: 4; align-self: flex-start; }
-      .hero-ctas { order: 5; }
-    }
-
     /* ── SECCIONES CLARAS ── */
     .home-section { padding: 4.5rem 2rem; }
     .home-section.bg-white { background: var(--white); }
@@ -189,6 +173,176 @@
       .geo-overlay, .geo-popup { animation: none; }
     }
   </style>
+<style id="nueva-home">
+    /* ===== NUEVA HOME (boceto aprobado, 27 dic 2026). Prefijo nh- para no chocar con shared.css ni con el cuestionario (pq-) ===== */
+    .nh { background: #fbfaf7; color: #0d2137; font-family: 'DM Sans', system-ui, sans-serif; }
+    .nh *, .nh *::before, .nh *::after { box-sizing: border-box; }
+    .nh a { color: #0d2137; }
+    .nh h1, .nh h2, .nh h3 { font-family: var(--font-heading); }
+    .nh [hidden] { display: none !important; }
+    .nh-wrap { max-width: 1120px; margin: 0 auto; }
+    .nh-narrow { max-width: 880px; margin: 0 auto; }
+    .nh-eyebrow { margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #f2b640; }
+    .nh-eyebrow-dk { color: #5a3d00; }
+    .nh-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1.25; padding: 14px 26px; min-height: 48px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; font-family: inherit; transition: filter .15s; }
+    .nh-btn:hover { filter: brightness(1.08); }
+    .nh .nh-btn-amber { background: #f2b640; color: #0d2137; }
+    .nh .nh-btn-navy { background: #0d2137; color: #fff; }
+    .nh .nh-btn-ghost { border-color: #8fa0b6; color: #fff; background: transparent; }
+    .nh .nh-btn-line { border-color: #0d2137; color: #0d2137; background: transparent; }
+    .nh-btn-sm { font-size: 14px; padding: 10px 16px; min-height: 44px; }
+    .nh-nowrap { white-space: nowrap; }
+    .nh a:focus-visible, .nh button:focus-visible, .nh select:focus-visible, .nh summary:focus-visible, .nh input:focus-visible { outline: 3px solid #f2b640; outline-offset: 2px; }
+    .nh-light a:focus-visible, .nh-light summary:focus-visible, .nh-hero-form a:focus-visible, .nh-hero-form button:focus-visible, .nh-hero-form select:focus-visible, .nh-hero-form input:focus-visible { outline-color: #1e4a72; }
+    .nh-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .nh-ctas-hero { margin-bottom: 40px; }
+    .nh-ctas-c { justify-content: center; }
+
+    /* Hero */
+    .nh-hero { background: #0d2137; color: #fff; padding: 88px 24px 96px; }
+    .nh-hero-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+    .nh-hero-text { flex: 1 1 420px; min-width: 0; padding-top: 12px; }
+    .nh-hero h1 { margin: 0 0 24px; font-weight: 700; font-size: clamp(34px, 5vw, 56px); line-height: 1.1; color: #fff; }
+    .nh-lead { margin: 0 0 36px; font-size: 19px; line-height: 1.6; color: #d3dbe6; max-width: 560px; }
+    .nh-facts { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; color: #c3cddb; }
+    .nh-hero-form { flex: 1 1 440px; max-width: 540px; min-width: 0; scroll-margin-top: 90px; }
+    .nh-hero-form .pq { max-width: none; width: 100%; margin: 0; padding: 0; }
+    .nh-card-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .nh-card-head p { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5a3d00; }
+    .nh-card-ya { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; border: 1.5px solid #0d2137; color: #0d2137; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+    .nh-card-ya:hover { background: #e8f0f8; }
+
+    /* Recorrido */
+    .nh-recorrido { background: #0d2137; color: #fff; padding: 80px 24px 104px; border-top: 1px solid #2a4a6b; scroll-margin-top: 70px; }
+    .nh-recorrido h2 { margin: 0 0 16px; font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; max-width: 720px; color: #fff; }
+    .nh-intro { margin: 0 0 56px; font-size: 18px; line-height: 1.6; color: #d3dbe6; max-width: 680px; }
+    .nh-intro-dk { margin-bottom: 40px; color: #3d4a5c; }
+    .nh-pickers { margin: 0 0 56px; background: #13304d; border-radius: 14px; padding: 24px 28px; }
+    .nh-pickers-t { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: #d3dbe6; }
+    .nh-pickers-g { display: flex; flex-wrap: wrap; gap: 20px 40px; }
+    .nh-pickers-g > div { flex: 1 1 260px; min-width: 0; }
+    .nh-pk-l { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #f2b640; }
+    .nh-sel { font: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #0d2137; border: 1.5px solid #8fa0b6; border-radius: 8px; padding: 8px 12px; min-height: 44px; max-width: 100%; cursor: pointer; }
+    .nh-pk { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nh-pkb { font: inherit; font-size: 14px; font-weight: 600; border-radius: 999px; padding: 8px 14px; min-height: 44px; cursor: pointer; background: transparent; color: #f2b640; border: 1.5px solid #8fa0b6; }
+    .nh-pkb[aria-pressed="true"] { background: #f2b640; color: #0d2137; border-color: #f2b640; }
+    .nh-tl { position: relative; list-style: none; margin: 0; padding: 0; }
+    .nh-tl::before { content: ''; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 2px; background: #f2b640; }
+    .nh-tl > li { position: relative; padding: 0 0 56px 72px; }
+    .nh-tl > li:last-child { padding-bottom: 0; }
+    .nh-dot { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: #f2b640; color: #0d2137; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; box-shadow: 0 0 0 8px #0d2137; }
+    .nh-dot-m { background: #0d2137; border: 3px solid #f2b640; color: #f2b640; }
+    .nh-row { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-start; }
+    .nh-main { flex: 1 1 360px; min-width: 0; }
+    .nh-kicker { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #f2b640; }
+    .nh-main h3, .nh-card2 h3 { margin: 0 0 10px; font-weight: 700; font-size: 24px; line-height: 1.25; color: #fff; }
+    .nh-txt { margin: 0; font-size: 17px; line-height: 1.6; color: #d3dbe6; max-width: 640px; }
+    .nh-bul { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.55; color: #d3dbe6; }
+    .nh-bul li { display: flex; gap: 12px; }
+    .nh-bul svg { flex: none; margin-top: 3px; }
+    .nh-bul strong { color: #fff; }
+    .nh-pb { flex: 0 0 230px; display: flex; flex-direction: column; gap: 16px; align-items: flex-end; text-align: right; }
+    .nh-pr { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .nh-pr > .nh-hasest { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .nh-grp { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .nh-pl { font-size: 13px; color: #b8c4d4; }
+    .nh-pv { font-size: 20px; color: #9fb0c5; text-decoration: line-through; text-decoration-thickness: 2px; }
+    .nh-pn { font-size: 26px; font-weight: 700; color: #fff; font-family: var(--font-heading); }
+    .nh-pm { display: flex; gap: 10px; align-items: center; }
+    .nh-inc { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0d2137; background: #f2b640; border-radius: 999px; padding: 3px 10px; }
+    .nh-ps { font-size: 13px; line-height: 1.45; color: #f2d79a; max-width: 230px; }
+    .nh-amber { color: #f2b640; font-weight: 700; max-width: 230px; line-height: 1.45; }
+    .nh-tot { background: #13304d; border-radius: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-start; }
+    .nh-tot-t { flex: 1 1 280px; min-width: 0; }
+    .nh-tot-t h3 { margin: 0 0 4px; font-weight: 700; font-size: 21px; color: #fff; }
+    .nh-tot-t p { margin: 0; font-size: 14px; line-height: 1.5; color: #b8c4d4; }
+    .nh-mc { margin-top: 12px; border-bottom: 0; }
+    .nh-mc summary { cursor: pointer; padding: 12px 0; min-height: 44px; font-weight: 700; font-size: 16px; color: #f2b640; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .nh-mc summary::-webkit-details-marker { display: none; }
+    .nh-mc summary::after { content: '+'; font-size: 24px; font-weight: 400; line-height: 1; }
+    .nh-mc[open] summary::after { content: '\2212'; }
+    .nh-mc ol { margin: 0 0 8px; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.6; color: #d3dbe6; max-width: 660px; }
+    .nh-mc strong { color: #fff; }
+    .nh-mc ul { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .nh-row > .nh-main > .nh-ctas { margin-top: 24px; }
+    .nh-cards2 { margin-top: 72px; display: flex; flex-wrap: wrap; gap: 24px; }
+    .nh-card2 { flex: 1 1 280px; min-width: 0; border-top: 3px solid #f2b640; background: #13304d; border-radius: 0 0 12px 12px; padding: 24px 26px; }
+    .nh-card2 h3 { font-size: 21px; }
+    .nh-card2 p:not(.nh-kicker) { margin: 0; font-size: 16px; line-height: 1.6; color: #d3dbe6; }
+
+    /* Secciones claras */
+    .nh-light { padding: 80px 24px 40px; scroll-margin-top: 70px; }
+    #diferencia { padding-top: 88px; }
+    .nh-h2 { margin: 0 0 16px; font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; max-width: 760px; color: #0d2137; }
+    .nh-cmp { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; }
+    .nh-cmp > div { flex: 1 1 440px; min-width: 0; border-radius: 16px; padding: 36px; }
+    .nh-cmp-a { background: #0d2137; color: #fff; }
+    .nh-cmp-b { background: #fff; border: 1px solid #d9d5cb; color: #3d4a5c; }
+    .nh-cmp h3 { margin: 0 0 28px; font-weight: 700; font-size: 24px; }
+    .nh-cmp-b h3 { margin-bottom: 6px; color: #0d2137; }
+    .nh-cmp-n { margin: 0 0 22px; font-size: 14px; color: #4a5565; }
+    .nh-cmp ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 20px; font-size: 17px; line-height: 1.5; }
+    .nh-cmp li { display: flex; gap: 14px; }
+    .nh-cmp svg { flex: none; margin-top: 3px; }
+    .nh-faq { border-top: 1px solid #d9d5cb; max-width: 860px; }
+    .nh-faq details { border-bottom: 1px solid #d9d5cb; }
+    .nh-faq summary { cursor: pointer; padding: 22px 0; min-height: 44px; font-weight: 700; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .nh-faq summary::-webkit-details-marker { display: none; }
+    .nh-faq summary::after { content: '+'; font-size: 26px; font-weight: 400; line-height: 1; }
+    .nh-faq details[open] summary::after { content: '\2212'; }
+    .nh-faq p { margin: 0 0 22px; font-size: 16px; line-height: 1.65; color: #3d4a5c; max-width: 760px; }
+    .nh-more { margin: 28px 0 0; font-size: 16px; }
+    .nh-more a { font-weight: 700; display: inline-block; padding: 10px 0; }
+    .nh-prices { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; }
+    .nh-price { flex: 1 1 280px; min-width: 0; border: 1px solid #d9d5cb; border-radius: 14px; padding: 32px; background: #fff; }
+    .nh-price-on { border: 2px solid #0d2137; }
+    .nh-tag { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #5a3d00; }
+    .nh-price h3 { margin: 0 0 4px; font-weight: 700; font-size: 24px; }
+    .nh-big { margin: 0 0 16px; font-size: 32px; font-weight: 700; }
+    .nh-price p:last-child { margin: 0; font-size: 16px; line-height: 1.6; color: #3d4a5c; }
+    .nh-prices2 { display: flex; flex-wrap: wrap; gap: 24px; }
+    .nh-box { flex: 1 1 380px; min-width: 0; background: #f1eee5; border-radius: 14px; padding: 28px 32px; }
+    .nh-box h3 { margin: 0 0 8px; font-size: 18px; }
+    .nh-box p { margin: 0; font-size: 16px; line-height: 1.6; color: #3d4a5c; }
+    .nh-box p + ul { margin-top: 12px; }
+    .nh-box p:has(+ ul) { margin-bottom: 0; }
+    .nh-box ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: #3d4a5c; }
+    .nh-fine { margin: 28px 0 0; font-size: 14px; line-height: 1.6; color: #4a5565; max-width: 760px; }
+    .nh-ya { background: #13304d; color: #fff; border-radius: 18px; padding: 56px 48px; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; justify-content: space-between; }
+    .nh-ya-t { flex: 1 1 480px; min-width: 0; }
+    .nh-ya h2 { margin: 0 0 16px; font-weight: 700; font-size: clamp(26px, 3.6vw, 36px); line-height: 1.15; color: #fff; }
+    .nh-ya h3 { margin: 28px 0 8px; font-size: 20px; color: #f2b640; }
+    .nh-ya p { margin: 0; font-size: 17px; line-height: 1.65; color: #d3dbe6; max-width: 640px; }
+    .nh-ya-b { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 14px; }
+    .nh-quotes { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
+    .nh-quotes figure { flex: 1 1 380px; min-width: 0; margin: 0; border: 1px solid #d9d5cb; border-radius: 14px; padding: 32px; background: #fff; }
+    .nh-quotes blockquote { margin: 0 0 18px; font-size: 17px; line-height: 1.65; }
+    .nh-quotes figcaption { font-size: 14px; color: #4a5565; }
+    .nh-final { padding: 72px 24px 96px; }
+    .nh-final-in { max-width: 760px; margin: 0 auto; text-align: center; }
+    .nh-final .nh-h2 { margin-left: auto; margin-right: auto; }
+    .nh-final .nh-intro { margin: 0 auto 32px; }
+
+    @media (max-width: 640px) {
+      .nh-hero { padding: 48px 16px 56px; }
+      .nh-recorrido { padding: 56px 16px 72px; }
+      .nh-light { padding: 56px 16px 24px; }
+      .nh-final { padding: 56px 16px 72px; }
+      .nh-pb { flex: 1 1 100%; align-items: flex-start; text-align: left; }
+      .nh-pr, .nh-pr > .nh-hasest, .nh-grp { align-items: flex-start; }
+      .nh-pickers { padding: 20px 16px; }
+      .nh-tl > li { padding-left: 56px; }
+      .nh-dot { width: 36px; height: 36px; box-shadow: 0 0 0 6px #0d2137; }
+      .nh-tl::before { left: 17px; }
+      .nh-cmp > div, .nh-price, .nh-quotes figure { padding: 24px 20px; }
+      .nh-box { padding: 24px 20px; }
+      .nh-ya { padding: 36px 20px; }
+      .nh-ctas .nh-btn, .nh-ya-b .nh-btn { width: 100%; }
+      .nh-nowrap { white-space: normal; }
+      .nh-ps, .nh-amber { max-width: none; }
+    }
+
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -262,20 +416,19 @@
 <a class="nav-cta" href="contacto.html">Contactar</a>
 </div>
 <!-- HEADER:END -->
-<!-- SECCIÓN 1 — HERO -->
-<section class="hero">
-<div class="hero-bg">
-<img alt="Oficina profesional" height="600" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&amp;q=80&amp;fit=crop" width="800"/>
+<!-- NUEVA HOME (27 dic 2026): hero con el cuestionario, recorrido, comparación, dudas, precios, "Ya tengo LLC", opiniones y cierre.
+     Precios: los lee en vivo de polaris-pagos (/estados y /precios-puntuales); si falla, usa el respaldo del script de abajo (tabla-tasas-estatales-llc). -->
+<main class="nh">
+<section class="nh-hero" aria-label="Abre tu LLC">
+<div class="nh-wrap nh-hero-grid">
+<div class="nh-hero-text">
+<p class="nh-eyebrow">LLC y marca en EE. UU. para hispanohablantes</p>
+<h1>Abre tu LLC en Estados Unidos sin perderte por el camino.</h1>
+<p class="nh-lead">Tú nos das tus datos y tus documentos. Nosotros hacemos el resto: abrimos tu LLC, la mantenemos al día y te avisamos de cada paso. Sin permanencia y sin sorpresas.</p>
+<div class="nh-ctas nh-ctas-hero"><a class="nh-btn nh-btn-amber" href="#recorrido">Ver tu recorrido, paso a paso</a></div>
+<ul class="nh-facts"><li>Profesionales registrados ante el IRS (PTIN P03407206)</li><li>Trustpilot: 4,3 de 5</li><li>100 % remoto, sin visa ni viajes</li></ul>
 </div>
-<div class="hero-inner">
-<div class="hero-content">
-<h1>Polaris, tu LLC en su casa</h1>
-<p class="hero-sub">Ya hemos ayudado a cientos de hispanos a abrir su empresa en Estados Unidos y aprovechar todo su potencial.</p>
-<p class="hero-seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>Profesionales registrados ante el IRS (PTIN P03407206)</p>
-<div class="hero-ctas">
-<a class="btn btn-soft" href="#ya-tienes-llc">¿Ya tienes LLC? Pásate GRATIS a Polaris</a>
-</div>
-</div>
+<div class="nh-hero-form" id="empezar">
 <!-- Cuestionario "Abre tu LLC" (portada). Todo en este bloque: estilos, contenido y script.
      Enlaces, servicios adicionales y listas: busca "CONFIGURACIÓN" en el <script>.
      Los precios de creación salen en vivo de /estados (polaris-pagos); los de PRECIOS son solo respaldo. -->
@@ -394,6 +547,7 @@
 </style>
 
 <div class="pq-card">
+  <div class="nh-card-head"><p>Calcula tu LLC · precio al momento</p><a class="nh-card-ya" href="#ya-tienes-llc">Ya tengo LLC</a></div>
   <div class="pq-steps" aria-hidden="true">
     <div class="pq-step">Empresa</div>
     <div class="pq-step">Tus datos</div>
@@ -408,7 +562,7 @@
   <!-- PASO 1: nombre -->
   <form class="pq-panel on" data-step="1" novalidate>
     <h3>¿Cómo se llamará tu empresa?</h3>
-    <p class="pq-sub">Escríbelo como quieres verlo en tus documentos. Antes de registrarla verificamos que esté disponible (después te pediremos 2 opciones más, por si acaso).</p>
+    <p class="pq-sub">Escríbelo como quieres verlo en tus documentos. Antes de registrarla verificamos que esté disponible.</p>
     <div class="pq-field pq-name">
       <label class="pq-sr" for="pq-nombre-llc">Nombre de tu LLC</label>
       <input type="text" id="pq-nombre-llc" placeholder="Ej. Andes Digital" maxlength="80" autocomplete="organization">
@@ -429,13 +583,13 @@
     <h3>¿En qué estado la registramos?</h3>
     <p class="pq-sub">Cada estado tiene su propio costo. Nuestro precio ya incluye la tasa del estado y todo el trámite.</p>
     <div class="pq-opts">
-      <button type="button" class="pq-opt" data-state="Wyoming"><span class="pq-fee">Desde $399</span><b>Wyoming</b><small>Sin impuesto estatal, privacidad y buena protección para tu negocio.</small><span class="pq-badge">★ Recomendado</span></button>
-      <button type="button" class="pq-opt" data-state="New Mexico"><span class="pq-fee">Desde $399</span><b>New Mexico</b><small>Sin reporte anual estatal. Muy económico de mantener.</small></button>
-      <button type="button" class="pq-opt" data-state="Florida"><span class="pq-fee">Desde $499</span><b>Florida</b><small>Ideal si vas a vender u operar en Florida.</small></button>
+      <button type="button" class="pq-opt" data-state="Wyoming"><span class="pq-fee">Desde $399</span><b>Wyoming</b><small>Protección óptima para tu negocio y gestión sencilla.</small><span class="pq-badge">Recomendado</span></button>
+      <button type="button" class="pq-opt" data-state="New Mexico"><span class="pq-fee">Desde $399</span><b>New Mexico</b><small>Privacidad y sencillez de gestión.</small></button>
+      <button type="button" class="pq-opt" data-state="Delaware"><span class="pq-fee">Desde $499</span><b>Delaware</b><small>Privacidad máxima y protección óptima para tu negocio. Ideal para inversionistas.</small></button>
     </div>
     <div class="pq-field">
-      <label class="pq-more" for="pq-otro-estado">¿Prefieres otro estado? También lo registramos:</label>
-      <select id="pq-otro-estado"><option value="">— Elegir otro estado —</option></select>
+      <label class="pq-more" for="pq-otro-estado">¿Prefieres otro estado?</label>
+      <select id="pq-otro-estado"><option value="">Elegir otro estado</option></select>
       <p class="pq-sub" style="font-size:13px;margin:8px 0 0">¿Necesitas New York? <a data-out="wa-ny" href="#" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Escríbenos por WhatsApp</a> y te damos el precio.</p>
     </div>
     <p class="pq-err" data-err></p>
@@ -500,24 +654,13 @@
   <!-- PASO 5: plan -->
   <form class="pq-panel" data-step="5" novalidate>
     <h3>Tu LLC y servicios adicionales</h3>
-    <p class="pq-sub">Este es el precio de crear tu LLC. Si lo necesitas, puedes añadir servicios adicionales; son opcionales.</p>
+    <p class="pq-sub">Este es el precio de crear tu LLC. Los servicios adicionales son opcionales.</p>
     <div class="pq-price">
       <div class="pq-what">Creación de tu LLC en <span data-out="e-estado"></span> · pago único</div>
       <div class="pq-amt"><span data-out="e-precio">$399</span> <small>USD</small></div>
     </div>
     <div class="pq-incl">
-      <h4>La creación de tu LLC incluye</h4>
-      <ul>
-        <li>Revisión de la disponibilidad del nombre de tu LLC</li>
-        <li>Preparación y presentación de los Artículos de Organización</li>
-        <li>Trámite del EIN (para extranjeros, actualmente de 4 a 6 semanas)</li>
-        <li>Agente residente durante 1 año</li>
-        <li>Dirección principal de la LLC por 1 año</li>
-        <li>Dirección postal por 1 año</li>
-        <li>Alertas para que no se te pase ninguna fecha</li>
-        <li>Acuerdo operativo, ajustado especialmente a tu LLC</li>
-        <li>Soporte por email y WhatsApp en todo momento</li>
-      </ul>
+      <p>Incluye la tasa estatal, Artículos de Organización, EIN, agente residente 1 año, acuerdo operativo, alertas de cumplimiento y soporte.</p>
     </div>
     <span class="pq-lbl">Servicios adicionales <small>— opcionales, puedes elegir varios</small></span>
     <div class="pq-plans">
@@ -525,25 +668,13 @@
         <span class="pq-fee">Declaración al IRS</span><b>Declaración anual de tu LLC ante el IRS</b>
         <div class="pq-amt"><span data-out="x-irs">$199</span> <small>USD</small></div>
         <p data-out="x-irs-d"></p>
-        <i>$199 con 1 socio · $299 con 2 socios · +$50 por cada socio a partir del tercero.</i>
-      </button>
-      <button type="button" class="pq-opt pq-plan" data-extra="banco" aria-pressed="false">
-        <span class="pq-fee">Cuenta bancaria</span><b>Asistencia para abrir tu cuenta bancaria online</b>
-        <div class="pq-amt"><span data-out="x-banco">$159</span> <small>USD</small></div>
-        <p>Te ayudamos con tu solicitud en bancos online como Mercury, Wise, Payoneer y Relay.</p>
-        <i>La aprobación final depende del banco.</i>
+        <i>Desde $199 con 1 socio · $299 con 2 · +$50 desde el tercero.</i>
       </button>
       <button type="button" class="pq-opt pq-plan" data-extra="web" aria-pressed="false">
         <span class="pq-fee">Verificación bancaria</span><b>Página web sencilla para verificación bancaria</b>
         <div class="pq-amt"><span data-out="x-web">$159</span> <small>USD</small></div>
         <p>Si tu banco o plataforma te pide una web para verificar tu negocio, te creamos una sencilla.</p>
         <i>Hosting y dominio no incluidos.</i>
-      </button>
-      <button type="button" class="pq-opt pq-plan" data-extra="seller" aria-pressed="false">
-        <span class="pq-fee">Amazon</span><b>Asistencia para el alta en Seller Central</b>
-        <div class="pq-amt"><span data-out="x-seller">$199</span> <small>USD</small></div>
-        <p>Te ayudamos a dar de alta tu cuenta de vendedor en Amazon con los datos de tu LLC en orden.</p>
-        <i>Para cuando tu LLC ya esté creada.</i>
       </button>
     </div>
     <div class="pq-promise">
@@ -573,7 +704,7 @@
       <dt>Socios</dt><dd data-out="r-socios"></dd>
     </dl>
     <p class="pq-sub" data-out="r-aviso-extras" hidden></p>
-    <p class="pq-aviso-pago">Después del pago te pediremos tus documentos por un canal seguro, y comenzaremos a trabajar en tu LLC en cuanto recibamos el pago.</p>
+    <p class="pq-aviso-pago">Después del pago te pediremos tus documentos por un canal seguro, y comenzaremos a trabajar en tu LLC en cuanto lo recibamos.</p>
     <div class="pq-actions">
       <a class="pq-btn" data-out="tarjeta" href="#" target="_blank" rel="noopener">Pagar con tarjeta</a>
       <a class="pq-btn alt" data-out="transferencia" href="#">Pagar por transferencia</a>
@@ -595,9 +726,7 @@
   var IRS_1 = 199;      // Declaración al IRS, LLC de 1 socio (Form 1120 + 5472)
   var IRS_2 = 299;      // Declaración al IRS, LLC de 2 socios (Form 1065 + K-1)
   var IRS_MAS = 50;     // +$50 por cada socio a partir del tercero
-  var EXTRA_BANCO = 159;  // Asistencia para abrir cuenta bancaria online
   var EXTRA_WEB = 159;    // Página web sencilla para verificación bancaria (hosting y dominio no incluidos)
-  var EXTRA_SELLER = 199; // Asistencia para el alta en Seller Central
   // Enlaces de Stripe según el total a pagar.
   // Standard (ya existen):
   var STRIPE = {
@@ -689,7 +818,7 @@
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var KEY = 'polaris_cotizador_v2';
   // New York no se ofrece aquí (requiere publicación en periódico): se cotiza por WhatsApp.
-  var DESTACADOS = ['Wyoming', 'New Mexico', 'Florida'];
+  var DESTACADOS = ['Wyoming', 'New Mexico', 'Delaware'];
   var ACT = {}, PRODUCTOS = [];
   ACTIVIDADES.forEach(function (g) { g[1].forEach(function (a) {
     ACT[a[0]] = { txt: a[1], naics: a[2], prods: a[3] };
@@ -931,16 +1060,14 @@
   });
 
   // ----- Paso 5 -----
-  var ORDEN_EXTRAS = ['irs', 'banco', 'web', 'seller'];
+  var ORDEN_EXTRAS = ['irs', 'web'];
   var NOMBRES_EXTRAS = {
     irs: 'Declaración anual al IRS',
-    banco: 'Asistencia para abrir cuenta bancaria online',
-    web: 'Página web sencilla para verificación bancaria',
-    seller: 'Asistencia para el alta en Seller Central'
+    web: 'Página web sencilla para verificación bancaria'
   };
   function precioIRS() { var n = d.socios.length; return n <= 1 ? IRS_1 : IRS_2 + IRS_MAS * (n - 2); }
   function formaIRS() { return d.socios.length > 1 ? '1065 + K-1' : '1120 + 5472'; }
-  function precioExtra(k) { return k === 'irs' ? precioIRS() : k === 'banco' ? EXTRA_BANCO : k === 'web' ? EXTRA_WEB : EXTRA_SELLER; }
+  function precioExtra(k) { return k === 'irs' ? precioIRS() : EXTRA_WEB; }
   function nombreExtra(k) { return NOMBRES_EXTRAS[k]; }
   // Si cualquiera de los socios declara que es residente de EE. UU. o que tiene SSN, no se ofrece la declaración al IRS.
   function sinIRS() { return d.socios.some(function (s) { return RESIDENCIA.indexOf(s.res) >= 2; }); }
@@ -952,9 +1079,7 @@
     out('e-precio').textContent = money(PRECIOS[d.estado][0]);
     out('x-irs').textContent = money(precioIRS());
     out('x-irs-d').textContent = 'Preparamos y presentamos la declaración anual de tu LLC ante el IRS (formularios ' + formaIRS() + ').';
-    out('x-banco').textContent = money(EXTRA_BANCO);
     out('x-web').textContent = money(EXTRA_WEB);
-    out('x-seller').textContent = money(EXTRA_SELLER);
     $$('[data-extra]').forEach(function (b) {
       var on = d.extras.indexOf(b.dataset.extra) >= 0;
       b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1042,283 +1167,321 @@
 </section>
 <!-- ===================== FIN DEL CUESTIONARIO ===================== -->
 </div>
-</section>
-<!-- SECCIÓN 2 — VÍDEO DE BIENVENIDA (Yadira) -->
-<section class="video-section">
-<div class="video-frame">
-<iframe src="https://www.youtube.com/embed/R1RJ42xn7LA" title="Vídeo de bienvenida de Yadira — Proyecto Polaris" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 </section>
-<!-- SECCIÓN 3 — VENTAJAS, REQUISITOS Y FISCALIDAD -->
-<section class="home-section bg-pale">
-<div class="home-inner">
-<div class="adv-grid" style="margin-top:0;">
-<div class="adv-card">
-<h3>¿Qué ventajas me da una LLC?</h3>
-<p><strong>Si resides en EE.UU.:</strong> separas tu patrimonio personal del de tu negocio, y facturas con una estructura reconocida por bancos, clientes y plataformas de pago americanas.</p>
-<p><strong>Si vives fuera de EE.UU.:</strong> accedes al mismo tipo de estructura sin tener que mudarte — puedes facturar, cobrar y operar en dólares con una empresa registrada en EE.UU., algo que muchas plataformas y clientes internacionales piden o prefieren.</p>
-</div>
-<div class="adv-card">
-<h3>¿Qué necesito para abrir una LLC?</h3>
-<p>En resumen: unos documentos de formación, un agente registrado en el estado donde la abras, y una dirección en EE.UU.</p>
-<p>Nosotros te damos las tres cosas — incluida la dirección, aunque ya vivas en EE.UU., para proteger tu privacidad y no tener que dar tu domicilio personal en ningún registro público.</p>
-</div>
-<div class="adv-card">
-<h3>Si soy extranjero, ¿pagaré impuestos en EE.UU. y en mi país también?</h3>
-<p>Tu LLC no paga impuestos en EE.UU. directamente. Los beneficios pasan a tu declaración personal. Si no tienes residencia ni presencia física en EE.UU., probablemente no debes pagar nada allí.</p>
-<p>Lo que sí debas declarar en tu país depende de la legislación de cada país — eso no lo decidimos nosotros, así que te lo explicamos caso por caso antes de que abras nada.</p>
+
+<section class="nh-recorrido" id="recorrido">
+<div class="nh-narrow">
+<p class="nh-eyebrow">Tu recorrido con Polaris</p>
+<h2>Tú nos das tus datos. Nosotros hacemos todo lo demás.</h2>
+<p class="nh-intro">Esto es lo que pasa desde el primer día hasta tu renovación, y lo que obtienes en cada paso.</p>
+<div class="nh-pickers">
+<p class="nh-pickers-t">Elige tu caso y verás los precios que te corresponden en cada paso.</p>
+<div class="nh-pickers-g">
+<div><p class="nh-pk-l">Estado donde tienes la LLC</p><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div>
+<div><p class="nh-pk-l">Tipo de LLC</p><span class="nh-pk" data-nh-picker="tipo"><button type="button" class="nh-pkb" data-v="single">Un socio (single-member)</button><button type="button" class="nh-pkb" data-v="multi">Varios socios (multi-member)</button></span></div>
+<div><p class="nh-pk-l">Residencia de los socios</p><span class="nh-pk" data-nh-picker="res"><button type="button" class="nh-pkb" data-v="nores">No resido en EE. UU.</button><button type="button" class="nh-pkb" data-v="res">Resido en EE. UU. o tengo SSN</button></span></div>
 </div>
 </div>
+<ol class="nh-tl">
+<li><span class="nh-dot" aria-hidden="true">1</span>
+<div class="nh-row">
+<div class="nh-main">
+<p class="nh-kicker">Menos de 5 minutos</p>
+<h3>Recolectamos tus datos y tus documentos</h3>
+<p class="nh-txt">Eliges el nombre de tu empresa y el estado completando el formulario simplificado.</p>
+<ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Revisión del nombre:</strong> comprobamos que el nombre de tu LLC esté disponible.</span></li></ul>
 </div>
-</section>
-<!-- SECCIÓN 5 — QUÉ PASA DESPUÉS DE ABRIR LA LLC -->
-<section class="home-section bg-pale">
-<div class="home-inner narrow center">
-<h2 class="home-title">¿Qué pasa después de abrir una LLC?</h2>
-<p class="home-text">Cada año hay que renovar el agente registrado, presentar el reporte que corresponda según el estado, y si eres no residente, declarar ante el IRS. Son pocas gestiones, simples, una vez al año — y ante cualquier duda, nos consultas.</p>
-<p class="home-text">Si eres no residente, es casi seguro que ahora mismo estás pagando más servicios de los que realmente necesitas, o que te estás dejando algún trámite importante sin cumplir sin saberlo.</p>
-<p class="home-text" style="color:var(--navy);font-weight:600;margin-bottom:1.75rem;">En Polaris nos encargamos de todo esto por ti, sin ataduras — sin permanencia y sin cobros automáticos que no hayas confirmado antes.</p>
-<a class="btn btn-navy" href="que-incluye-renovacion-llc.html">Ver qué incluye la renovación anual →</a>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Revisión del nombre</span><span class="nh-pm"><span class="nh-pv">$49</span><span class="nh-inc">Incluido</span></span></div></div>
+</div></li>
+<li><span class="nh-dot" aria-hidden="true">2</span>
+<div class="nh-row">
+<div class="nh-main">
+<p class="nh-kicker">Gestión rápida</p>
+<h3>Preparamos los documentos de tu LLC</h3>
+<p class="nh-txt">Tú no tienes que redactar nada: nosotros lo dejamos todo listo.</p>
+<ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Acuerdo operativo (Operating Agreement).</strong> </span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Gestión rápida:</strong> tramitamos y entregamos tu documentación sin demoras.</span></li></ul>
 </div>
-</section>
-<!-- SECCIÓN 6 — OBJECIONES / FAQ DISCURSIVO -->
-<section class="home-section bg-white">
-<div class="home-inner narrow">
-<div class="obj-list" style="margin-top:0;">
-<div class="obj">
-<h3>"Si he contratado una empresa para mantener al día mi LLC, ¿estoy vinculado a ellos?"</h3>
-<p>No. De la misma forma que puedes irte de tu gestoría actual cuando quieras, tampoco vas a estar atado a Polaris — puedes cambiarte cuando quieras, sin permanencia ni penalización.</p>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Documentos de tu LLC</span><span class="nh-pm"><span class="nh-pv">$99</span><span class="nh-inc">Incluido</span></span></div></div>
+</div></li>
+<li><span class="nh-dot" aria-hidden="true">3</span>
+<div class="nh-row">
+<div class="nh-main">
+<p class="nh-kicker">Primer año incluido</p>
+<h3>Contratamos tu agente residente y tu dirección por un año</h3>
+<p class="nh-txt">Tu LLC queda con representante y dirección en Estados Unidos desde el primer día.</p>
+<ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Agente registrado</strong> por 1 año.</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Dirección principal de la LLC</strong> por 1 año con escaneo de cartas.</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Bonus extra:</strong> te damos una dirección de correo adicional, esencial para vendedores de Amazon.</span></li></ul>
 </div>
-<div class="obj">
-<h3>"¿Necesito el ITIN para tener mi LLC?"</h3>
-<p>No, en la mayoría de casos no. El ITIN es un número de identificación fiscal personal, distinto del EIN de tu empresa — y muchas gestorías te lo venden como si fuera un paso obligatorio. Solo lo necesitas en situaciones concretas (por ejemplo, si vas a declarar impuestos personales en EE.UU.).</p>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Agente registrado</span><span class="nh-pm"><span class="nh-pv" data-nh="agente">$99</span><span class="nh-inc">Incluido</span></span></div><div class="nh-pr"><span class="nh-pl">Dirección principal</span><span class="nh-pm"><span class="nh-pv">$99</span><span class="nh-inc">Incluido</span></span></div><div class="nh-pr"><span class="nh-pl">Dirección adicional</span><span class="nh-pm"><span class="nh-pv">$99</span><span class="nh-inc">Incluido</span></span></div></div>
+</div></li>
+<li><span class="nh-dot" aria-hidden="true">4</span>
+<div class="nh-row">
+<div class="nh-main">
+<p class="nh-kicker">1 a 3 semanas según el estado</p>
+<h3>Formamos tu LLC ante el estado</h3>
+<p class="nh-txt">Registramos la LLC en el estado que elegiste. Al obtener los documentos firmados por el secretario del estado, te los entregamos listos para descargar y guardar. Para Wyoming, New Mexico y Florida, una semana garantizada.</p>
+<ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Artículos de organización:</strong> registramos tu LLC ante el estado.</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Tasa estatal incluida:</strong> nuestro precio ya cubre la tasa del estado.</span></li></ul>
 </div>
-<div class="obj">
-<h3>"¿Qué pasa si me equivoco en algo con el IRS?"</h3>
-<p>Por eso existe la renovación anual y el acompañamiento — para que no llegues a ese punto. Y si algo se te pasó antes de trabajar con nosotros, te decimos exactamente qué hacer para corregirlo, no te asustamos con eso.</p>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Artículos de organización</span><span class="nh-pm"><span class="nh-pv">$99</span><span class="nh-inc">Incluido</span></span></div><div class="nh-pr"><span class="nh-pl">Tasa estatal</span><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-pm nh-hasest" hidden><span class="nh-pv" data-nh="tasa"></span><span class="nh-inc">Incluido</span></span><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div></div>
+</div></li>
+<li><span class="nh-dot" aria-hidden="true">5</span>
+<div class="nh-row">
+<div class="nh-main">
+<p class="nh-kicker">30 a 60 días</p>
+<h3>Pedimos tu EIN al IRS</h3>
+<p class="nh-txt">El IRS está tardando entre 30 y 60 días en asignar el EIN. Este proceso es manual, al no ser tú residente fiscal americano.</p>
+<ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Trámite del EIN:</strong> obtenemos el número fiscal de tu LLC ante el IRS.</span></li></ul>
 </div>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Trámite del EIN</span><span class="nh-pm"><span class="nh-pv" data-nh="ein">$99</span><span class="nh-inc">Incluido</span></span></div></div>
+</div></li>
+<li><span class="nh-dot" aria-hidden="true">6</span>
+<div class="nh-row">
+<div class="nh-main">
+<p class="nh-kicker">Cuando recibes el EIN</p>
+<h3>Te asistimos en la apertura de tu cuenta bancaria</h3>
+<p class="nh-txt">Una vez recibido el EIN, puedes realizar tu apertura de cuenta bancaria.</p>
+<ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Apertura de cuenta bancaria:</strong> asistencia en la apertura de cuenta bancaria Mercury, Relay, Wise, Revolut o Payoneer.</span></li></ul>
+<details class="nh-mc"><summary>Por qué Mercury aprueba a españoles y rechaza a latinos</summary><ol><li><strong>Mercury no es un banco.</strong> Es una fintech que trabaja con bancos asociados (hoy sobre todo Column N.A.). Esos bancos le exigen controles fuertes contra el lavado de dinero (KYC/AML), y los reguladores de EE. UU. han apretado esos controles a las fintech en los últimos años. En 2024, uno de sus bancos, Evolve, sufrió una filtración de datos, y Mercury cortó con él en 2025.</li><li><strong>Revisa el riesgo de cada solicitud.</strong> Que un país no esté prohibido no garantiza la aprobación: Mercury dice que decide tras revisar cada caso. Una residencia en España (UE, con documentos estándar y fáciles de verificar) puntúa como menor riesgo que muchas residencias latinoamericanas. Varias guías dicen que una solicitud aprobada hace seis meses podría rechazarse hoy.</li><li><strong>Lista de alto riesgo del GAFI.</strong> Venezuela y Bolivia siguen en la «lista gris» de este organismo internacional contra el lavado de dinero. Eso eleva el riesgo para los bancos de EE. UU.</li><li><strong>Causas prácticas de rechazo</strong>, frecuentes en latinos según las guías:<ul><li>Datos que no coinciden entre los Artículos, la carta del EIN y la solicitud.</li><li>Solicitar antes de tener el EIN.</li><li>No poder demostrar operaciones actuales o previstas en EE. UU.</li><li>Un comprobante de domicilio difícil de verificar.</li></ul></li><li><strong>Mercury no suele explicar por qué rechaza</strong>, así que es difícil saber la causa exacta de cada caso.</li></ol></details></div>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Asistencia bancaria</span><span class="nh-pm"><span class="nh-pv">$159</span><span class="nh-inc">Incluido</span></span></div></div>
+</div></li>
+<li><span class="nh-dot nh-dot-m" aria-hidden="true">$</span>
+<div class="nh-tot">
+<div class="nh-tot-t"><h3>Total apertura</h3><p>Lo que valdría cada pieza por separado, frente a nuestro precio, con la tasa del estado incluida.</p></div>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Total apertura</span><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-hasest" hidden><span class="nh-pv" data-nh="totalValor"></span><span class="nh-pl">Nuestro precio de apertura</span><span class="nh-pn" data-nh="apertura"></span></span><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div></div>
+<a class="nh-btn nh-btn-amber nh-nowrap" href="#empezar">Abrir mi LLC ahora</a></div></li>
+<li><span class="nh-dot" aria-hidden="true">7</span>
+<div class="nh-row">
+<div class="nh-main">
+<p class="nh-kicker">Enero</p>
+<h3>Preparamos tu declaración al IRS</h3>
+<p class="nh-txt">Te acompañamos para que tengas todo en regla ante el IRS, sin pagar un software de contabilidad todo el año.</p>
+<ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Contabilidad con IA:</strong> te asesoramos para que lleves tus movimientos con IA, a tu ritmo. Al cierre del año recibes un prompt personalizado y en 10 minutos obtienes las transacciones que debes reportar al IRS. Como extranjero no necesitas contabilidad mensual. Descubre por qué en nuestra sección <strong>Herramientas</strong>.</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Calendario personalizado gratis:</strong> descárgalo y conoce las fechas clave de tu LLC para saber qué toca en cada momento.</span></li></ul>
 </div>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Declaración al IRS</span><span class="nh-pn" data-nh="declPlain" hidden></span><span class="nh-pv" data-nh="declAnualPv" hidden></span><span class="nh-pl nh-amber" data-nh="declAnualTxt" hidden>Adelanta la cuota anual y tienes el reporte al IRS ya incluido</span><a class="nh-btn nh-btn-amber nh-btn-sm" data-nh="declRes" href="contacto.html" hidden>Pide cotización personalizada</a><span class="nh-pl" data-nh="declNote"></span></div></div>
+</div></li>
+<li id="nh-total-pa"><span class="nh-dot nh-dot-m" aria-hidden="true">$</span>
+<div class="nh-tot">
+<div class="nh-tot-t"><h3>Total primer año</h3><p>Apertura de tu LLC más la declaración al IRS de enero, si te corresponde.</p></div>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Total primer año</span><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-hasest" hidden><span class="nh-grp" data-nh="strike" hidden><span class="nh-pv" data-nh="paFull"></span><span class="nh-pn" data-nh="paNowS"></span><span class="nh-pl">Si abres entre diciembre y marzo, la declaración al IRS va incluida</span></span><span class="nh-grp" data-nh="plain" hidden><span class="nh-pn" data-nh="paNowP"></span></span></span><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div></div>
+<a class="nh-btn nh-btn-amber nh-nowrap" href="#empezar">Abrir mi LLC ahora</a></div></li>
+<li><span class="nh-dot" aria-hidden="true">8</span>
+<div class="nh-row">
+<div class="nh-main">
+<p class="nh-kicker">Un mes antes de cumplir el año de tu LLC</p>
+<h3>Te avisamos y renovamos tu LLC</h3>
+<p class="nh-txt">Te avisamos y renovamos la anualidad de tu LLC para mantenerla en buen estado de cumplimiento: presentamos los reportes al estado si procede, pagamos la tasa estatal y renovamos tu agente residente y tu dirección por un año más.</p>
+<ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Alertas de cumplimiento:</strong> te avisamos cuándo toca cada trámite para que tu LLC esté siempre al día.</span></li></ul>
+<div class="nh-ctas"><a class="nh-btn nh-btn-amber nh-nowrap" href="#empezar">Abrir mi LLC ahora</a><a class="nh-btn nh-btn-ghost" href="#ya-tienes-llc">Ya tengo una LLC, quiero pasarme a Polaris</a></div>
 </div>
-</section>
-<!-- SECCIÓN 7 — CIERRE -->
-<section class="home-section bg-pale">
-<div class="home-inner narrow center">
-<h2 class="home-title" style="margin-bottom:1.75rem;">Empieza tu negocio con confianza.</h2>
-<a class="btn btn-navy" href="precios-llc.html">Abrir mi LLC con Polaris</a>
-</div>
-</section>
-<!-- ===== REVIEWS CAROUSEL ===== -->
-<section class="reviews-section">
-<div class="section" style="padding-bottom:0;">
-<p class="section-eyebrow">Opiniones de clientes</p>
-<h2 class="section-title" style="font-family:var(--font-heading);">Lo que dicen nuestros clientes</h2>
-</div>
-<div class="reviews-outer">
-<div class="reviews-track" id="reviewsTrack">
-<div class="rev-slide">
-<a class="review-card review-card-tp" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" style="justify-content:center;" target="_blank">
-<div class="review-body" style="text-align:center;">
-<!-- La URL de estrellas de Trustpilot es estática: el "4" en la ruta (stars/4/...) no se actualiza solo con la puntuación real. Si la puntuación cambia, hay que editar este número a mano (mismo momento en que se actualicen las reseñas semanalmente). -->
-<img alt="Trustpilot: 4,3 sobre 5 estrellas" height="48" src="https://images-static.trustpilot.com/api/stars/4.5/256x48.png" style="height:48px;width:auto;margin:0 auto 1rem;display:block;" width="256"/>
-<p class="review-name" style="font-size:1.1rem;">4,3 · Excelente</p>
-<p class="review-text" style="font-style:normal;margin-top:0.5rem;margin-bottom:0;">Descubre lo que dicen de nosotros en <span class="tp-brand">Trustpilot</span></p>
-</div>
-</a>
-</div>
-<div class="rev-slide">
-<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
-<div class="review-body">
-<div class="review-stars">★★★★★</div>
-<p class="review-title">En Polaris he conseguido justo el soporte y servicio que necesito.</p>
-<p class="review-text">"En Polaris he conseguido justo el soporte y servicio que necesito, profesionales que conocen muy bien el mercado, trabajando con estrategia impecable, aportando soluciones, enseñándome y compartiendo información muy relevante y aspectos que no todos querrán compartir; en resumidas cuentas, un equipo flexible pero muy disciplinado, que comprende tus necesidades y te acompaña de principio a fin en tu propósito de negocio."</p>
-<p class="review-name">Jose Ferreira</p>
-<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Portugal · 16 ago 2026</p>
-</div>
-</a>
-</div>
-<div class="rev-slide">
-<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
-<div class="review-body">
-<div class="review-stars">★★★★★</div>
-<p class="review-title">Honestidad, amabilidad, profesionalismo, etc.</p>
-<p class="review-text">"Honestidad, amabilidad, profesionalismo etc. A decir verdad me quedo corta al querer expresar lo contenta, satisfecha y sobretodo lo muy agradecida que estoy de contar con sus servicios de Proyecto Polaris, la verdad 5 estrellas no es suficiente, los recomiendo al 100%, muchísimas gracias Yadi y Samir por siempre estar ahí y responder cada que surge una duda. Agradecida 🙌"</p>
-<p class="review-name">Ivette Chacon</p>
-<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">EE.UU. · 4 ago 2026</p>
-</div>
-</a>
-</div>
-<div class="rev-slide">
-<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
-<div class="review-body">
-<div class="review-stars">★★★★★</div>
-<p class="review-title">El acompañamiento y el asesoramiento...</p>
-<p class="review-text">"El acompañamiento y el asesoramiento que recibimos en todo momento hicieron que todo el proceso fuera mucho más fácil para nosotros. Los recomendamos al 100% por su seriedad, profesionalismo y excelente atención."</p>
-<p class="review-name">Joel y Vanesa</p>
-<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Argentina · 4 ago 2026</p>
-</div>
-</a>
-</div>
-<div class="rev-slide">
-<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
-<div class="review-body">
-<div class="review-stars">★★★★★</div>
-<p class="review-title">Recomiendo ampliamente a este equipo de...</p>
-<p class="review-text">"Recomiendo ampliamente a este equipo de trabajo, son gente 100% confiable, amable y que en todo momento están al pendiente de las necesidades de sus clientes y resolviendo dudas. Gracias por su apoyo y mucho éxito!!"</p>
-<p class="review-name">Yadira Velasco Arteaga</p>
-<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">México · 8 ago 2026</p>
-</div>
-</a>
-</div>
-<div class="rev-slide">
-<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
-<div class="review-body">
-<div class="review-stars">★★★★★</div>
-<p class="review-title">Destaco totalmente la atención de este...</p>
-<p class="review-text">"Destaco totalmente la atención de este equipo: amables, puntuales y extremadamente rápidos. Su capacidad para asesorar y resolver cualquier duda con claridad, sumada al orden impecable en todos sus procesos, marca la diferencia. ¡Un servicio de excelente calidad!"</p>
-<p class="review-name">Gabriel Velez</p>
-<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Colombia · 13 ago 2026</p>
-</div>
-</a>
-</div>
-<div class="rev-slide">
-<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
-<div class="review-body">
-<div class="review-stars">★★★★★</div>
-<p class="review-title">Por se cumplió el objetivo</p>
-<p class="review-text">"Por se cumplió el objetivo, con todos los puntos acordados y en corto tiempo"</p>
-<p class="review-name">Priscila</p>
-<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Venezuela · 24 ago 2026</p>
-</div>
-</a>
-</div>
-<div class="rev-slide">
-<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
-<div class="review-body">
-<div class="review-stars">★★★★★</div>
-<p class="review-title">La empresa más confiable que he...</p>
-<p class="review-text">"La empresa más confiable que he contratado"</p>
-<p class="review-name">Brenux LLC</p>
-<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">España · 22 ago 2026</p>
-</div>
-</a>
-</div>
-<div class="rev-slide">
-<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
-<div class="review-body">
-<div class="review-stars">★★★★★</div>
-<p class="review-title">Cordiales, profesionales y efectivos</p>
-<p class="review-text">"Fueron sumamente cordiales y efectivos. Están buscando hacer las cosas bien y no sacar plata a los clientes. Me resultaron honestos y transparentes, cosa que no es fácil encontrar hoy en día."</p>
-<p class="review-name">Matias O.</p>
-<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Uruguay · 25 ago 2026</p>
-</div>
-</a>
-</div>
-</div>
-<div class="carousel-arrows" style="margin-top:1.5rem;">
-<button aria-label="Anterior" class="carousel-arrow" id="revPrev">←</button>
-<button aria-label="Siguiente" class="carousel-arrow" id="revNext">→</button>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Precio anual</span><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-hasest" hidden><span class="nh-pm"><span class="nh-pn" data-nh="anual"></span></span><span class="nh-pl" data-nh="anualNota"></span></span><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div></div>
+</div></li>
+</ol>
+<div class="nh-cards2">
+<div class="nh-card2"><h3>Soporte todo el año</h3><p>Asesoría personalizada con expertos por WhatsApp y correo electrónico.</p></div>
+<div class="nh-card2"><p class="nh-kicker">Proveedores autorizados · IRS e-file provider</p><h3>Tienes la certeza de trabajar solo con los mejores</h3><p>Todos nuestros profesionales son certificados por el IRS y nuestra compañía es proveedor autorizado de servicios con el IRS. Así siempre sabes que tu LLC está en buenas manos.</p></div>
 </div>
 </div>
 </section>
+
+<section class="nh-light" id="diferencia">
+<div class="nh-wrap">
+<p class="nh-eyebrow nh-eyebrow-dk">Por qué Polaris</p>
+<h2 class="nh-h2">La tranquilidad de trabajar con nosotros</h2>
+<p class="nh-intro nh-intro-dk">No te añadimos cosas que no necesitas. Esto es lo que hacemos y lo que, en cambio, es habitual encontrar por ahí.</p>
+<div class="nh-cmp">
+<div class="nh-cmp-a"><h3>Lo que hacemos nosotros</h3><ul>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Precio cerrado.</strong> La tasa del estado va incluida y te explicamos desde el principio qué toca cada año.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No te vendemos una dirección mensual.</strong> La dirección va incluida el primer año.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No te vendemos contabilidad</strong> que no necesitas.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No te cobramos un extra por «agilizar» el EIN.</strong></span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No tercerizamos.</strong> El trámite lo hacemos nosotros.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No te añadimos nada que no necesitas.</strong> Los servicios extra son opcionales y los eliges tú.</span></li>
+</ul></div>
+<div class="nh-cmp-b"><h3>Lo que hacen los demás</h3><p class="nh-cmp-n">Prácticas que vemos en el sector; no todas las empresas las aplican.</p><ul>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="#9b3d2e" stroke-width="2.2" stroke-linecap="round"/></svg><span>Anuncian un registro muy barato y el segundo año la renovación se encarece.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="#9b3d2e" stroke-width="2.2" stroke-linecap="round"/></svg><span>Te cobran una dirección mensual.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="#9b3d2e" stroke-width="2.2" stroke-linecap="round"/></svg><span>Te venden contabilidad aunque no la necesites.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="#9b3d2e" stroke-width="2.2" stroke-linecap="round"/></svg><span>Cobran un extra por «agilizar» el EIN.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="#9b3d2e" stroke-width="2.2" stroke-linecap="round"/></svg><span>Tercerizan el trámite y no sabes quién lo hace.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="#9b3d2e" stroke-width="2.2" stroke-linecap="round"/></svg><span>Te añaden servicios que no necesitas.</span></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="nh-light" id="dudas">
+<div class="nh-wrap">
+<p class="nh-eyebrow nh-eyebrow-dk">Dudas</p>
+<h2 class="nh-h2">Primero, lo que casi todos se preguntan</h2>
+<p class="nh-intro nh-intro-dk">Antes de pagar nada, que te quede claro qué estás comprando y qué no.</p>
+<div class="nh-faq">
+<details><summary>¿Necesito viajar a EE. UU. o tener visa?</summary><p>No. Todo el proceso es remoto, sin visa ni viajes.</p></details>
+<details><summary>Si soy extranjero, ¿pagaré impuestos en EE. UU. y en mi país?</summary><p>Tu LLC no paga impuestos en EE. UU. directamente: los beneficios pasan a tu declaración personal. Si no tienes residencia ni presencia física en EE. UU., probablemente no debes pagar nada allí. Lo que debas declarar en tu país depende de su legislación, y te lo explicamos caso por caso antes de que abras nada.</p></details>
+<details><summary>¿Necesito el ITIN para tener mi LLC?</summary><p>En la mayoría de casos, no. El ITIN es un número fiscal personal, distinto del EIN de tu empresa. Solo lo necesitas en situaciones concretas, por ejemplo si vas a declarar impuestos personales en EE. UU.</p></details>
+<details><summary>¿Qué pasa si me equivoco en algo con el IRS?</summary><p>Para eso existen la renovación anual y el acompañamiento. Y si algo se te pasó antes de trabajar con nosotros, te decimos exactamente qué hacer para corregirlo.</p></details>
+<details><summary>¿Quedo atado a Polaris?</summary><p>No. Sin permanencia ni penalización, y sin cobros automáticos que no hayas confirmado antes.</p></details>
+</div>
+<p class="nh-more"><a href="preguntas-frecuentes.html">Ver todas las preguntas frecuentes →</a></p>
+</div>
+</section>
+
+<section class="nh-light" id="precios">
+<div class="nh-wrap">
+<p class="nh-eyebrow nh-eyebrow-dk">Precios</p>
+<h2 class="nh-h2">Precio cerrado, con la tasa del estado incluida</h2>
+<p class="nh-intro nh-intro-dk">Lo que pagas por abrir y, aparte y a la vista, lo que cuesta mantener.</p>
+<div class="nh-prices">
+<div class="nh-price nh-price-on"><p class="nh-tag">Recomendado</p><h3>Wyoming</h3><p class="nh-big">Desde <span data-nh-desde="wyoming">$399</span></p><p>Protección óptima para tu negocio y gestión sencilla.</p></div>
+<div class="nh-price"><p class="nh-tag">Muy económica</p><h3>New Mexico</h3><p class="nh-big">Desde <span data-nh-desde="newmexico">$399</span></p><p>Privacidad y sencillez de gestión.</p></div>
+<div class="nh-price"><p class="nh-tag">Máxima privacidad</p><h3>Delaware</h3><p class="nh-big">Desde <span data-nh-desde="delaware">$499</span></p><p>Privacidad máxima y protección óptima para tu negocio. Ideal para inversionistas.</p></div>
+</div>
+<div class="nh-prices2">
+<div class="nh-box"><h3>Declaración anual ante el IRS</h3><p>Desde $199 con un socio; $299 con dos; +$50 por socio a partir del tercero.</p></div>
+<div class="nh-box"><h3>Renovación anual y cumplimiento</h3><p><strong>$299 + tasas del estado</strong> (según el estado que elijas). LLC con varios miembros: +$60 por cada miembro después del primero.</p><ul><li>Tarifa de renovación anual ante el estado</li><li>Renovación anual del agente residente</li><li>Dirección física</li><li>Servicio de recepción de correo postal</li><li>Reportes anuales ante el estado</li><li>Reportes informativos fiscales ante el IRS (solo para no residentes)</li><li>Recordatorios y actualizaciones</li><li>Atención personalizada todo el año</li></ul></div>
+</div>
+<p class="nh-fine">No prometemos cuentas bancarias garantizadas: la aprobación la decide cada banco. Trabajamos siempre dentro de la ley.</p>
+</div>
+</section>
+
+<section class="nh-light" id="ya-tienes-llc">
+<span id="ya-tengo"></span>
+<div class="nh-wrap">
+<div class="nh-ya">
+<div class="nh-ya-t">
+<h2>¿Ya tienes una LLC con otra gestoría?</h2>
+<p>No estás atado a quien te la creó. Puedes encargarnos la renovación y los trámites obligatorios sin cambiar de dirección ni de EIN. Y con nuestra auditoría gratuita sabrás si estás pagando de más.</p>
+<h3>¿Cuánto cuesta cambiarme a Polaris?</h3>
+<p>Cambiarse es gratis: solo pagarás la renovación anual de tu LLC, como si ya fueras nuestro cliente.</p>
+</div>
+<div class="nh-ya-b"><a class="nh-btn nh-btn-amber" href="contacto.html">Pásate gratis a Polaris</a><a class="nh-btn nh-btn-ghost" href="cuestionario-auditoria.html">Pedir auditoría gratuita</a></div>
+</div>
+</div>
+</section>
+
+<section class="nh-light" id="opiniones">
+<div class="nh-wrap">
+<h2 class="nh-h2">Lo que dicen nuestros clientes</h2>
+<div class="nh-quotes">
+<figure><blockquote>«Están buscando hacer las cosas bien y no sacar plata a los clientes. Me resultaron honestos y transparentes.»</blockquote><figcaption>Matias O., Uruguay · Trustpilot, 25 ago 2026</figcaption></figure>
+<figure><blockquote>«El acompañamiento y el asesoramiento que recibimos en todo momento hicieron que todo el proceso fuera mucho más fácil.»</blockquote><figcaption>Joel y Vanesa, Argentina · Trustpilot, 4 ago 2026</figcaption></figure>
+</div>
+<p class="nh-more"><a href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">Leer todas las opiniones en Trustpilot →</a></p>
+</div>
+</section>
+
+<section class="nh-light nh-final">
+<div class="nh-final-in">
+<h2 class="nh-h2">Empieza tu negocio con confianza.</h2>
+<p class="nh-intro nh-intro-dk">Si te queda alguna duda sobre tu caso, escríbenos antes de decidir.</p>
+<div class="nh-ctas nh-ctas-c"><a class="nh-btn nh-btn-navy" href="#empezar">Abrir mi LLC con Polaris</a><a class="nh-btn nh-btn-line" href="contacto.html">Hablar con nosotros</a></div>
+</div>
+</section>
+</main>
 <script>
-(function(){
-  var outer = document.querySelector('.reviews-outer');
-  var track = document.getElementById('reviewsTrack');
-  if (!track || !outer) return;
-  var slides = Array.prototype.slice.call(track.querySelectorAll('.rev-slide'));
-  var total = slides.length;
-  var current = 0;
-  var timer = null;
-  var started = false;
+// ===== Nueva home: recorrido con precios por estado. Independiente del cuestionario (#cotiza-tu-llc). =====
+(function () {
+  'use strict';
+  var root = document.querySelector('.nh-recorrido');
+  if (!root) return;
+  var ESTADOS_URL = 'https://polaris-pagos.llcsandtrademarks.workers.dev/estados';
+  var PUNTUALES_URL = 'https://polaris-pagos.llcsandtrademarks.workers.dev/precios-puntuales';
+  // Respaldo estático (generado desde tabla-tasas-estatales-llc.md): [clave, nombre, apertura, anual, tasa estatal]
+  var ESTATICO = [["alabama","Alabama",499,399,200],["alaska","Alaska",599,399,250],["arizona","Arizona",399,399,50],["arkansas","Arkansas",499,499,45],["california","California",399,1119,70],["colorado","Colorado",399,399,50],["connecticut","Connecticut",499,399,120],["delaware","Delaware",499,699,110],["districtofcolumbia","Distrito de Columbia",399,599,99],["florida","Florida",499,499,125],["georgia","Georgia",499,399,110],["hawaii","Hawaii",399,399,50],["idaho","Idaho",399,399,100],["illinois","Illinois",499,399,150],["indiana","Indiana",399,399,95],["iowa","Iowa",399,399,50],["kansas","Kansas",499,399,160],["kentucky","Kentucky",399,399,40],["louisiana","Louisiana",399,399,125],["maine","Maine",499,399,175],["maryland","Maryland",399,599,100],["massachusetts","Massachusetts",799,799,500],["michigan","Michigan",399,399,50],["minnesota","Minnesota",499,399,155],["mississippi","Mississippi",399,399,50],["missouri","Missouri",399,399,50],["montana","Montana",399,399,35],["nebraska","Nebraska",399,399,100],["nevada","Nevada",799,699,425],["newhampshire","New Hampshire",399,399,100],["newjersey","New Jersey",499,399,100],["newmexico","New Mexico",399,399,50],["newyork","New York",499,399,200],["northcarolina","North Carolina",499,499,125],["northdakota","North Dakota",499,399,135],["ohio","Ohio",399,399,99],["oklahoma","Oklahoma",399,399,100],["oregon","Oregon",399,399,100],["pennsylvania","Pennsylvania",499,399,125],["rhodeisland","Rhode Island",499,399,150],["southcarolina","South Carolina",499,399,110],["southdakota","South Dakota",499,399,150],["tennessee","Tennessee",599,599,300],["texas","Texas",599,399,300],["utah","Utah",399,399,59],["vermont","Vermont",499,399,155],["virginia","Virginia",399,399,100],["washington","Washington",499,399,180],["westvirginia","West Virginia",399,399,100],["wisconsin","Wisconsin",499,399,130],["wyoming","Wyoming",399,399,100]];
+  var estados = ESTATICO.map(function (r) { return { key: r[0], name: r[1], apertura: r[2], anual: r[3], tasa: r[4] }; });
+  var porClave = {}; estados.forEach(function (e) { porClave[e.key] = e; });
+  // Precios puntuales: respaldo = valores del servidor el 27 dic 2026
+  var P = { irs1: 199, irs2: 299, ein: 99, agente: 99 };
+  // Piezas que no vienen del servidor (precio de lista de cada pieza por separado)
+  var FIJOS = 49 + 99 + 99 + 99 + 99 + 159; // revisión del nombre, documentos, dirección principal, dirección adicional, artículos, asistencia bancaria
+  var S = { estado: '', tipo: 'single', res: 'nores' };
 
-  // Use CSS scroll-based approach for reliability
-  function updateSlides() {
-    slides.forEach(function(s, i) {
-      var card = s.querySelector('.review-card');
-      if (i === current) {
-        card.style.opacity = '1';
-        card.style.transform = 'scale(1)';
-      } else {
-        card.style.opacity = '0.38';
-        card.style.transform = 'scale(0.94)';
-      }
+  function money(n) { return '$' + Number(n); }
+  function $all(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function bind(name, txt) { $all('[data-nh="' + name + '"]').forEach(function (e) { e.textContent = txt; }); }
+  function show(name, on) { $all('[data-nh="' + name + '"]').forEach(function (e) { e.hidden = !on; }); }
+
+  // Desplegables de estado (todos comparten el mismo estado)
+  var sels = $all('.nh-estado');
+  sels.forEach(function (sel) {
+    var o = document.createElement('option'); o.value = ''; o.textContent = 'Selecciona un estado'; sel.appendChild(o);
+    estados.forEach(function (e) { var x = document.createElement('option'); x.value = e.key; x.textContent = e.name; sel.appendChild(x); });
+    sel.addEventListener('change', function () { S.estado = sel.value; pintar(); });
+  });
+  $all('[data-nh-picker]').forEach(function (grp) {
+    var k = grp.getAttribute('data-nh-picker');
+    Array.prototype.forEach.call(grp.querySelectorAll('.nh-pkb'), function (b) {
+      b.addEventListener('click', function () { S[k] = b.getAttribute('data-v'); pintar(); });
     });
-  }
+  });
 
-  function goTo(n, animated) {
-    current = ((n % total) + total) % total;
-    // Scroll the active slide into center view
-    var slide = slides[current];
-    var outerW = outer.offsetWidth;
-    var slideW = slide.offsetWidth;
-    // offset = slide's left position - center padding
-    var slideLeft = slide.offsetLeft;
-    var scrollTo = slideLeft - (outerW - slideW) / 2;
-    if (animated) {
-      track.style.transition = 'transform 0.45s cubic-bezier(.4,0,.2,1)';
-    } else {
-      track.style.transition = 'none';
+  function pintar() {
+    var d = porClave[S.estado] || null, multi = S.tipo === 'multi', resi = S.res === 'res';
+    var mes = new Date().getMonth();                 // fecha del navegador del visitante
+    var promo = mes === 11 || mes <= 2;              // dic-mar: el IRS va incluido
+    var aprAgo = mes >= 3 && mes <= 7;               // abr-ago
+    var decl = resi ? 0 : (multi ? P.irs2 : P.irs1);
+    var apertura = d ? d.apertura : 0;
+    var strike = !!d && promo && decl > 0;
+    var anual = d ? d.anual + (multi ? 60 : 0) - ((resi || multi) ? 100 : 0) : 0;
+    sels.forEach(function (s) { s.value = S.estado; });
+    $all('[data-nh-picker]').forEach(function (grp) {
+      var k = grp.getAttribute('data-nh-picker');
+      Array.prototype.forEach.call(grp.querySelectorAll('.nh-pkb'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === S[k] ? 'true' : 'false'); });
+    });
+    $all('.nh-noest').forEach(function (e) { e.hidden = !!d; });
+    $all('.nh-hasest').forEach(function (e) { e.hidden = !d; });
+    bind('agente', money(P.agente)); bind('ein', money(P.ein));
+    if (d) {
+      bind('tasa', money(d.tasa));
+      bind('totalValor', money(FIJOS + P.agente + P.ein + d.tasa));
+      bind('apertura', money(d.apertura));
+      bind('paFull', money(apertura + decl)); bind('paNowS', money(strike ? apertura : apertura + decl)); bind('paNowP', money(apertura + decl));
+      bind('anual', money(anual));
+      bind('anualNota', resi ? 'Plan anual para residentes: $100 menos que para no residentes'
+        : (multi ? 'Con 2 socios (+$60 por socio desde el segundo). $100 menos que el plan single-member para no residentes' : 'Incluida declaración IRS (single member)'));
     }
-    track.style.transform = 'translateX(' + (-scrollTo) + 'px)';
-    updateSlides();
+    show('strike', !!d && strike); show('plain', !!d && !strike);
+    // Declaración al IRS (nodo 7)
+    bind('declPlain', money(decl)); bind('declAnualPv', money(decl));
+    show('declPlain', !resi && !aprAgo); show('declAnualPv', !resi && aprAgo); show('declAnualTxt', !resi && aprAgo); show('declRes', resi);
+    bind('declNote', resi ? 'Si algún socio reside en EE. UU. o tiene SSN, la declaración se cotiza aparte' : (multi ? 'Con 2 socios; +$50 por socio desde el tercero' : 'Single-member'));
+    // Total primer año: se oculta de abril a agosto cuando hay declaración que pagar
+    var pa = document.getElementById('nh-total-pa'); if (pa) pa.hidden = aprAgo && decl > 0;
   }
 
-  function startTimer() {
-    if (timer) clearInterval(timer);
-    timer = setInterval(function(){ goTo(current + 1, true); }, 7000);
+  // "Desde $X" de las tarjetas de la sección Precios
+  function pintarDesde() {
+    $all('[data-nh-desde]').forEach(function (e) { var d = porClave[e.getAttribute('data-nh-desde')]; if (d) e.textContent = money(d.apertura); });
   }
-  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  pintar(); pintarDesde();
 
-  function init() {
-    if (started) return;
-    started = true;
-    // Wait one frame to ensure layout is complete
-    requestAnimationFrame(function() {
-      requestAnimationFrame(function() {
-        goTo(0, false);
-        startTimer();
-      });
+  // Precios en vivo del Worker público de polaris-pagos. Si falla o tarda, se queda el respaldo sin mostrar errores.
+  function conTiempo(url) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var t = ctl ? setTimeout(function () { ctl.abort(); }, 5000) : null;
+    return fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) { if (t) clearTimeout(t); return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  conTiempo(ESTADOS_URL).then(function (live) {
+    if (!live || typeof live !== 'object') return;
+    var cambios = 0;
+    Object.keys(live).forEach(function (k) {
+      var e = porClave[k], v = live[k];
+      if (!e || !v || typeof v.formacion !== 'number' || typeof v.mantenimiento !== 'number') return;
+      e.apertura = v.formacion; e.anual = v.mantenimiento; cambios++;
     });
-  }
-
-  document.getElementById('revNext').addEventListener('click', function(){
-    stopTimer(); goTo(current + 1, true); startTimer();
+    if (cambios) { pintar(); pintarDesde(); }
   });
-  document.getElementById('revPrev').addEventListener('click', function(){
-    stopTimer(); goTo(current - 1, true); startTimer();
+  conTiempo(PUNTUALES_URL).then(function (live) {
+    if (!live || typeof live !== 'object') return;
+    if (typeof live.reporte_irs === 'number') P.irs1 = live.reporte_irs;
+    if (typeof live.reporte_irs_multi === 'number') P.irs2 = live.reporte_irs_multi;
+    if (typeof live.tramitacion_ein === 'number') P.ein = live.tramitacion_ein;
+    if (typeof live.agente_registrado === 'number') P.agente = live.agente_registrado;
+    pintar();
   });
-
-  // Touch/swipe
-  var tx = 0;
-  outer.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
-  outer.addEventListener('touchend', function(e){
-    var dx = tx - e.changedTouches[0].clientX;
-    if (Math.abs(dx) > 40) { stopTimer(); goTo(current + (dx > 0 ? 1 : -1), true); startTimer(); }
-  }, {passive:true});
-
-  // Recalc on resize
-  window.addEventListener('resize', function(){ if (started) { requestAnimationFrame(function(){ goTo(current, false); }); } });
-
-  // IntersectionObserver — start only when visible
-  if ('IntersectionObserver' in window) {
-    var obs = new IntersectionObserver(function(entries){
-      if (entries[0].isIntersecting) { init(); obs.disconnect(); }
-    }, { threshold: 0.2 });
-    obs.observe(outer);
-  } else {
-    window.addEventListener('load', init);
-  }
 })();
+
 </script>
-<!-- SECCIÓN 8 — ¿YA TIENES UNA LLC? (ancla del popup y del botón secundario del hero) -->
-<section class="home-section bg-pale" id="ya-tienes-llc">
-<div class="home-inner narrow center">
-<h2 class="home-title">¿Ya tienes una LLC con otra gestoría?</h2>
-<p class="home-text">Si ya tienes una LLC, puedes decidir en cualquier momento a quien confiarle la renovación y los trámites obligatorios para mantener en regla tu LLC. No estás atado a quien te la creó, ni tienes obligaciones hacia ellos, puedes encargar cada trámite a quien prefieras y <strong>sin cambiar de dirección ni EIN</strong>.</p>
-<p class="home-text" style="margin-bottom:1.75rem;">En Polaris te damos los instrumentos para saber qué es lo que tienes realmente que pagar, como nuestro calendario fiscal personalizado (<a href="calendario-llc.html">descarga tu calendario aquí</a>) y nuestra auditoría gratuita (<a href="cuestionario-auditoria.html">pide tu auditoría ahora</a>) para saber si estás pagando demás. No hay ningún trámite ni papeleo para trasladar tu LLC con otra compañía. En realidad <strong>no hay nada que trasladar</strong>.</p>
-<a class="btn btn-navy" href="contacto.html">Pásate GRATIS a Polaris</a>
-</div>
-</section>
 <!-- FOOTER:START -->
 <footer>
 <div class="footer-grid">
