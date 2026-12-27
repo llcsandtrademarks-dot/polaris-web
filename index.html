@@ -214,8 +214,15 @@
     .nh-card-ya-full { display: flex; justify-content: center; text-align: center; width: 100%; margin-bottom: 14px; padding: 10px 14px; line-height: 1.3; }
     .reviews-section .carousel-arrow { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
     .nh-estsel { margin-top: 20px; }
-    .nh-irs-pk { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 16px 32px; }
-    .nh-irs-pk > div { min-width: 0; }
+    .nh-pb.nh-pb-wide { flex: 0 1 480px; }
+    .nh-row:has(.nh-pb-wide) .nh-main { flex-basis: 280px; }
+    .nh-pline { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: flex-end; }
+    .nh-pk-box { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; text-align: left; }
+    .nh-pk-box .nh-pk-l { margin: 0 0 4px; font-size: 11px; }
+    .nh-pk-box .nh-pkb { font-size: 13px; padding: 8px 12px; }
+    .nh-pk-box .nh-pk { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .nh-pprice { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; }
+    .nh-pprice > .nh-hasest { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 
     /* Recorrido */
     .nh-recorrido { background: #0d2137; color: #fff; padding: 80px 24px 104px; border-top: 1px solid #2a4a6b; scroll-margin-top: 70px; }
@@ -329,13 +336,20 @@
     .nh-final .nh-h2 { margin-left: auto; margin-right: auto; }
     .nh-final .nh-intro { margin: 0 auto 32px; }
 
+    @media (max-width: 920px) {
+      .nh-pb.nh-pb-wide { flex: 1 1 100%; align-items: flex-start; text-align: left; }
+      .nh-pb-wide .nh-pr, .nh-pb-wide .nh-pprice, .nh-pb-wide .nh-pprice > .nh-hasest { align-items: flex-start; }
+      .nh-pline { justify-content: flex-start; }
+    }
     @media (max-width: 640px) {
       .nh-hero { padding: 48px 16px 56px; }
       .nh-recorrido { padding: 56px 16px 72px; }
       .nh-light { padding: 56px 16px 24px; }
       .nh-final { padding: 56px 16px 72px; }
       .nh-pb { flex: 1 1 100%; align-items: flex-start; text-align: left; }
-      .nh-pr, .nh-pr > .nh-hasest, .nh-grp { align-items: flex-start; }
+      .nh-pr, .nh-pr > .nh-hasest, .nh-grp, .nh-pprice, .nh-pprice > .nh-hasest { align-items: flex-start; }
+      .nh-pline { justify-content: flex-start; }
+      .nh-pprice { order: -1; }
       .nh-pickers { padding: 20px 16px; }
       .nh-tl > li { padding-left: 56px; }
       .nh-dot { width: 36px; height: 36px; box-shadow: 0 0 0 6px #0d2137; }
@@ -1265,9 +1279,8 @@
 <h3>Preparamos tu declaración al IRS</h3>
 <p class="nh-txt">Te acompañamos para que tengas todo en regla ante el IRS, sin pagar un software de contabilidad todo el año.</p>
 <ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Contabilidad con IA:</strong> te asesoramos para que lleves tus movimientos con IA, a tu ritmo. Al cierre del año recibes un prompt personalizado y en 10 minutos obtienes las transacciones que debes reportar al IRS. Como extranjero no necesitas contabilidad mensual. Descubre por qué en nuestra sección <strong>Herramientas</strong>.</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Calendario personalizado gratis:</strong> descárgalo y conoce las fechas clave de tu LLC para saber qué toca en cada momento.</span></li></ul>
-<div class="nh-irs-pk"><div><p class="nh-pk-l">Tipo de LLC</p><span class="nh-pk" data-nh-picker="tipo"><button type="button" class="nh-pkb" data-v="single">Un socio (single-member)</button><button type="button" class="nh-pkb" data-v="multi">Varios socios (multi-member)</button></span></div><div><p class="nh-pk-l">Residencia de los socios</p><span class="nh-pk" data-nh-picker="res"><button type="button" class="nh-pkb" data-v="nores">No resido en EE. UU.</button><button type="button" class="nh-pkb" data-v="res">Resido en EE. UU. o tengo SSN</button></span></div></div>
 </div>
-<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Declaración al IRS</span><span class="nh-pn" data-nh="declPlain" hidden></span><span class="nh-pv" data-nh="declAnualPv" hidden></span><span class="nh-pl nh-amber" data-nh="declAnualTxt" hidden>Adelanta la cuota anual y tienes el reporte al IRS ya incluido</span><a class="nh-btn nh-btn-amber nh-btn-sm" data-nh="declRes" href="contacto.html" hidden>Pide cotización personalizada</a><span class="nh-pl" data-nh="declNote"></span></div></div>
+<div class="nh-pb nh-pb-wide"><div class="nh-pr"><span class="nh-pl">Declaración al IRS</span><div class="nh-pline"><div class="nh-pk-box"><div><p class="nh-pk-l">Tipo de LLC</p><span class="nh-pk" data-nh-picker="tipo"><button type="button" class="nh-pkb" data-v="single">Un socio (single-member)</button><button type="button" class="nh-pkb" data-v="multi">Varios socios (multi-member)</button></span></div><div><p class="nh-pk-l">Residencia de los socios</p><span class="nh-pk" data-nh-picker="res"><button type="button" class="nh-pkb" data-v="nores">No resido en EE. UU.</button><button type="button" class="nh-pkb" data-v="res">Resido en EE. UU. o tengo SSN</button></span></div></div><div class="nh-pprice"><span class="nh-pn" data-nh="declPlain" hidden></span><span class="nh-pv" data-nh="declAnualPv" hidden></span><span class="nh-pl nh-amber" data-nh="declAnualTxt" hidden>Adelanta la cuota anual y tienes el reporte al IRS ya incluido</span><a class="nh-btn nh-btn-amber nh-btn-sm" data-nh="declRes" href="contacto.html" hidden>Pide cotización personalizada</a><span class="nh-pl" data-nh="declNote"></span></div></div></div></div>
 </div></li>
 <li id="nh-total-pa"><span class="nh-dot nh-dot-m" aria-hidden="true">$</span>
 <div class="nh-tot">
@@ -1283,7 +1296,7 @@
 <ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Alertas de cumplimiento:</strong> te avisamos cuándo toca cada trámite para que tu LLC esté siempre al día.</span></li></ul>
 <div class="nh-ctas"><a class="nh-btn nh-btn-amber nh-nowrap" href="#empezar">Abrir mi LLC ahora</a><a class="nh-btn nh-btn-ghost" href="#ya-tienes-llc">Ya tengo una LLC, quiero pasarme a Polaris</a></div>
 </div>
-<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Precio anual</span><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-hasest" hidden><span class="nh-pm"><span class="nh-pn" data-nh="anual"></span></span><span class="nh-pl" data-nh="anualNota"></span></span><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div></div>
+<div class="nh-pb nh-pb-wide"><div class="nh-pr"><span class="nh-pl">Precio anual</span><div class="nh-pline"><div class="nh-pk-box"><div><p class="nh-pk-l">Tipo de LLC</p><span class="nh-pk" data-nh-picker="tipo"><button type="button" class="nh-pkb" data-v="single">Un socio (single-member)</button><button type="button" class="nh-pkb" data-v="multi">Varios socios (multi-member)</button></span></div><div><p class="nh-pk-l">Residencia de los socios</p><span class="nh-pk" data-nh-picker="res"><button type="button" class="nh-pkb" data-v="nores">No resido en EE. UU.</button><button type="button" class="nh-pkb" data-v="res">Resido en EE. UU. o tengo SSN</button></span></div></div><div class="nh-pprice"><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-hasest" hidden><span class="nh-pm"><span class="nh-pn" data-nh="anual"></span></span><span class="nh-pl" data-nh="anualNota"></span></span></div></div><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div></div>
 </div></li>
 </ol>
 <div class="nh-cards2">
@@ -1626,7 +1639,7 @@
     var decl = resi ? 0 : (multi ? P.irs2 : P.irs1);
     var apertura = d ? d.apertura : 0;
     var strike = !!d && promo && decl > 0;
-    var anual = d ? d.anual + (multi ? 60 : 0) - ((resi || multi) ? 100 : 0) : 0;
+    var anual = d ? d.anual + (multi ? 60 : 0) - (resi ? 100 : 0) : 0;
     sels.forEach(function (s) { s.value = S.estado; });
     $all('[data-nh-picker]').forEach(function (grp) {
       var k = grp.getAttribute('data-nh-picker');
@@ -1641,8 +1654,7 @@
       bind('apertura', money(d.apertura));
       bind('paFull', money(apertura + decl)); bind('paNowS', money(strike ? apertura : apertura + decl)); bind('paNowP', money(apertura + decl));
       bind('anual', money(anual));
-      bind('anualNota', resi ? 'Plan anual para residentes: $100 menos que para no residentes'
-        : (multi ? 'Con 2 socios (+$60 por socio desde el segundo). $100 menos que el plan single-member para no residentes' : 'Incluida declaración IRS (single member)'));
+      bind('anualNota', multi ? '+$60 por socio desde el segundo' : (resi ? '' : 'Incluida declaración IRS (single member)'));
     }
     show('strike', !!d && strike); show('plain', !!d && !strike);
     // Declaración al IRS (nodo 7)
