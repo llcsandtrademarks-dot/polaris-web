@@ -232,7 +232,8 @@
     .nh-pprice { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; width: var(--ddw); }
     .nh-pprice > .nh-hasest { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     /* Distribución fija: el importe tiene ancho mínimo y cada mensaje/nota reserva su altura, para que nada se mueva al cambiar la selección */
-    .nh-pprice .nh-pn, .nh-pprice .nh-pv, .nh-tot .nh-pn, .nh-tot .nh-pv { min-width: 4.6em; text-align: right; line-height: 1.2; }
+    .nh-pprice .nh-pn, .nh-tot .nh-pn { min-width: 4.6em; text-align: right; line-height: 1.2; }
+    .nh-pprice .nh-pv, .nh-tot .nh-pv { line-height: 1.2; }
     .nh-pl, .nh-ps, .nh-amber { line-height: 1.45; }
     .nh-pp-irs { display: grid; grid-template-rows: 44px 0 57px; row-gap: 4px; justify-items: end; align-items: start; align-content: start; }
     .nh-apr .nh-pp-irs { grid-template-rows: 44px 38px 57px; }
@@ -277,8 +278,10 @@
     .nh-pr > .nh-pm.nh-hasest { flex-direction: row; align-items: center; gap: 10px; }
     .nh-grp { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .nh-pl { font-size: 13px; color: #b8c4d4; }
-    .nh-pv { font-size: 22px; font-weight: 600; color: #eef3f9; text-decoration-line: line-through; text-decoration-style: solid; text-decoration-thickness: 2px; text-decoration-color: #eef3f9; text-decoration-skip-ink: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: geometricPrecision; }
+    .nh-pv { position: relative; display: inline-block; font-size: 22px; font-weight: 600; color: #eef3f9; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: geometricPrecision; }
+    .nh-pv::after { content: ""; position: absolute; left: 50%; top: 50%; width: 108%; height: 2px; background: #f4b942; transform: translate(-50%, -50%) rotate(-18deg); transform-origin: center; pointer-events: none; }
     .nh-pv[data-nh="tasa"] { min-width: 3.2em; text-align: right; }
+    .nh-pv[data-nh="tasa"]::after { left: auto; right: -2%; width: 62%; transform: translateY(-50%) rotate(-18deg); }
     .nh-pn { font-size: 26px; font-weight: 700; color: #fff; font-family: var(--font-heading); }
     .nh-pm { display: flex; gap: 10px; align-items: center; }
     .nh-inc { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0d2137; background: #f2b640; border-radius: 999px; padding: 3px 10px; }
@@ -360,13 +363,15 @@
       .nh-pb-wide .nh-pr, .nh-pb-wide .nh-pprice, .nh-pb-wide .nh-pprice > .nh-hasest { align-items: flex-start; }
       .nh-pline { align-items: flex-start; }
       .nh-pp-irs { justify-items: start; }
-      .nh-pprice .nh-pn, .nh-pprice .nh-pv, .nh-tot .nh-pn, .nh-tot .nh-pv { text-align: left; }
+      .nh-pprice .nh-pn, .nh-tot .nh-pn { text-align: left; }
     }
     @media (max-width: 640px) {
       .nh-hero { padding: 48px 16px 56px; }
       .nh-recorrido { padding: 56px 16px 72px; }
       .nh-light { padding: 56px 16px 24px; }
       .nh-final { padding: 56px 16px 72px; }
+      .nh-pv[data-nh="tasa"] { text-align: left; }
+      .nh-pv[data-nh="tasa"]::after { right: auto; left: -2%; }
       .nh-pb { flex: 1 1 100%; align-items: flex-start; text-align: left; }
       .nh-pr, .nh-pr > .nh-hasest, .nh-grp, .nh-pprice, .nh-pprice > .nh-hasest { align-items: flex-start; }
       .nh-pk-box, .nh-estsel, .nh-sel.nh-estado { width: 100%; }
