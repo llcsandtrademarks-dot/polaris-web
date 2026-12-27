@@ -1360,7 +1360,7 @@
 </div>
 <div class="nh-prices2">
 <div class="nh-box"><h3>Declaración anual ante el IRS</h3><p>Desde $199 con un socio; $299 con dos; +$50 por socio a partir del tercero.</p></div>
-<div class="nh-box"><h3>Renovación anual y cumplimiento</h3><p><strong>$299 + tasas del estado</strong> (según el estado que elijas). LLC con varios miembros: +$60 por cada miembro después del primero.</p><ul><li>Tarifa de renovación anual ante el estado</li><li>Renovación anual del agente residente</li><li>Dirección física</li><li>Servicio de recepción de correo postal</li><li>Reportes anuales ante el estado</li><li>Reportes informativos fiscales ante el IRS (solo para no residentes)</li><li>Recordatorios y actualizaciones</li><li>Atención personalizada todo el año</li></ul></div>
+<div class="nh-box"><h3>Renovación anual y cumplimiento</h3><p><strong>$299 + tasas del estado</strong> (según el estado que elijas). LLC con varios miembros no residentes: +$60 por cada miembro después del primero.</p><ul><li>Tarifa de renovación anual ante el estado</li><li>Renovación anual del agente residente</li><li>Dirección física</li><li>Servicio de recepción de correo postal</li><li>Reportes anuales ante el estado</li><li>Reportes informativos fiscales ante el IRS (solo para no residentes)</li><li>Recordatorios y actualizaciones</li><li>Atención personalizada todo el año</li></ul></div>
 </div>
 <p class="nh-fine">No prometemos cuentas bancarias garantizadas: la aprobación la decide cada banco. Trabajamos siempre dentro de la ley.</p>
 </div>
@@ -1639,7 +1639,7 @@
     var decl = resi ? 0 : (multi ? P.irs2 : P.irs1);
     var apertura = d ? d.apertura : 0;
     var strike = !!d && promo && decl > 0;
-    var anual = d ? d.anual + (multi ? 60 : 0) - (resi ? 100 : 0) : 0;
+    var anual = d ? (resi ? d.anual - 100 : d.anual + (multi ? 60 : 0)) : 0;
     sels.forEach(function (s) { s.value = S.estado; });
     $all('[data-nh-picker]').forEach(function (grp) {
       var k = grp.getAttribute('data-nh-picker');
@@ -1654,7 +1654,7 @@
       bind('apertura', money(d.apertura));
       bind('paFull', money(apertura + decl)); bind('paNowS', money(strike ? apertura : apertura + decl)); bind('paNowP', money(apertura + decl));
       bind('anual', money(anual));
-      bind('anualNota', multi ? '+$60 por socio desde el segundo' : (resi ? '' : 'Incluida declaración IRS (single member)'));
+      bind('anualNota', resi ? '' : (multi ? '+$60 por socio desde el segundo' : 'Incluida declaración IRS (single member)'));
     }
     show('strike', !!d && strike); show('plain', !!d && !strike);
     // Declaración al IRS (nodo 7)
