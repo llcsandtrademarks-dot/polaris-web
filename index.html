@@ -211,6 +211,11 @@
     .nh-card-head p { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5a3d00; }
     .nh-card-ya { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; border: 1.5px solid #0d2137; color: #0d2137; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 14px; }
     .nh-card-ya:hover { background: #e8f0f8; }
+    .nh-card-ya-full { display: flex; justify-content: center; text-align: center; width: 100%; margin-bottom: 14px; padding: 10px 14px; line-height: 1.3; }
+    .reviews-section .carousel-arrow { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+    .nh-estsel { margin-top: 20px; }
+    .nh-irs-pk { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 16px 32px; }
+    .nh-irs-pk > div { min-width: 0; }
 
     /* Recorrido */
     .nh-recorrido { background: #0d2137; color: #fff; padding: 80px 24px 104px; border-top: 1px solid #2a4a6b; scroll-margin-top: 70px; }
@@ -244,6 +249,7 @@
     .nh-pb { flex: 0 0 230px; display: flex; flex-direction: column; gap: 16px; align-items: flex-end; text-align: right; }
     .nh-pr { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .nh-pr > .nh-hasest { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .nh-pr > .nh-pm.nh-hasest { flex-direction: row; align-items: center; gap: 10px; }
     .nh-grp { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .nh-pl { font-size: 13px; color: #b8c4d4; }
     .nh-pv { font-size: 20px; color: #9fb0c5; text-decoration: line-through; text-decoration-thickness: 2px; }
@@ -547,7 +553,8 @@
 </style>
 
 <div class="pq-card">
-  <div class="nh-card-head"><p>Calcula tu LLC · precio al momento</p><a class="nh-card-ya" href="#ya-tienes-llc">Ya tengo LLC</a></div>
+  <a class="nh-card-ya nh-card-ya-full" href="#ya-tienes-llc">Ya tengo LLC, quiero pasarme a Polaris</a>
+  <div class="nh-card-head"><p>Calcula tu LLC · precio al momento</p></div>
   <div class="pq-steps" aria-hidden="true">
     <div class="pq-step">Empresa</div>
     <div class="pq-step">Tus datos</div>
@@ -676,6 +683,12 @@
         <p>Si tu banco o plataforma te pide una web para verificar tu negocio, te creamos una sencilla.</p>
         <i>Hosting y dominio no incluidos.</i>
       </button>
+      <button type="button" class="pq-opt pq-plan" data-extra="seller" aria-pressed="false">
+        <span class="pq-fee">Amazon</span><b>Asistencia para el alta en Seller Central</b>
+        <div class="pq-amt"><span data-out="x-seller">$199</span> <small>USD</small></div>
+        <p>Te ayudamos a dar de alta tu cuenta de vendedor en Amazon con los datos de tu LLC en orden.</p>
+        <i>Para cuando tu LLC ya esté creada.</i>
+      </button>
     </div>
     <div class="pq-promise">
       <h4>Nuestro compromiso: claridad y legalidad</h4>
@@ -726,6 +739,7 @@
   var IRS_1 = 199;      // Declaración al IRS, LLC de 1 socio (Form 1120 + 5472)
   var IRS_2 = 299;      // Declaración al IRS, LLC de 2 socios (Form 1065 + K-1)
   var IRS_MAS = 50;     // +$50 por cada socio a partir del tercero
+  var EXTRA_SELLER = 199; // Asistencia para el alta en Seller Central
   var EXTRA_WEB = 159;    // Página web sencilla para verificación bancaria (hosting y dominio no incluidos)
   // Enlaces de Stripe según el total a pagar.
   // Standard (ya existen):
@@ -1060,14 +1074,15 @@
   });
 
   // ----- Paso 5 -----
-  var ORDEN_EXTRAS = ['irs', 'web'];
+  var ORDEN_EXTRAS = ['irs', 'web', 'seller'];
   var NOMBRES_EXTRAS = {
     irs: 'Declaración anual al IRS',
-    web: 'Página web sencilla para verificación bancaria'
+    web: 'Página web sencilla para verificación bancaria',
+    seller: 'Asistencia para el alta en Seller Central'
   };
   function precioIRS() { var n = d.socios.length; return n <= 1 ? IRS_1 : IRS_2 + IRS_MAS * (n - 2); }
   function formaIRS() { return d.socios.length > 1 ? '1065 + K-1' : '1120 + 5472'; }
-  function precioExtra(k) { return k === 'irs' ? precioIRS() : EXTRA_WEB; }
+  function precioExtra(k) { return k === 'irs' ? precioIRS() : k === 'web' ? EXTRA_WEB : EXTRA_SELLER; }
   function nombreExtra(k) { return NOMBRES_EXTRAS[k]; }
   // Si cualquiera de los socios declara que es residente de EE. UU. o que tiene SSN, no se ofrece la declaración al IRS.
   function sinIRS() { return d.socios.some(function (s) { return RESIDENCIA.indexOf(s.res) >= 2; }); }
@@ -1080,6 +1095,7 @@
     out('x-irs').textContent = money(precioIRS());
     out('x-irs-d').textContent = 'Preparamos y presentamos la declaración anual de tu LLC ante el IRS (formularios ' + formaIRS() + ').';
     out('x-web').textContent = money(EXTRA_WEB);
+    out('x-seller').textContent = money(EXTRA_SELLER);
     $$('[data-extra]').forEach(function (b) {
       var on = d.extras.indexOf(b.dataset.extra) >= 0;
       b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1175,14 +1191,6 @@
 <p class="nh-eyebrow">Tu recorrido con Polaris</p>
 <h2>Tú nos das tus datos. Nosotros hacemos todo lo demás.</h2>
 <p class="nh-intro">Esto es lo que pasa desde el primer día hasta tu renovación, y lo que obtienes en cada paso.</p>
-<div class="nh-pickers">
-<p class="nh-pickers-t">Elige tu caso y verás los precios que te corresponden en cada paso.</p>
-<div class="nh-pickers-g">
-<div><p class="nh-pk-l">Estado donde tienes la LLC</p><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div>
-<div><p class="nh-pk-l">Tipo de LLC</p><span class="nh-pk" data-nh-picker="tipo"><button type="button" class="nh-pkb" data-v="single">Un socio (single-member)</button><button type="button" class="nh-pkb" data-v="multi">Varios socios (multi-member)</button></span></div>
-<div><p class="nh-pk-l">Residencia de los socios</p><span class="nh-pk" data-nh-picker="res"><button type="button" class="nh-pkb" data-v="nores">No resido en EE. UU.</button><button type="button" class="nh-pkb" data-v="res">Resido en EE. UU. o tengo SSN</button></span></div>
-</div>
-</div>
 <ol class="nh-tl">
 <li><span class="nh-dot" aria-hidden="true">1</span>
 <div class="nh-row">
@@ -1221,8 +1229,9 @@
 <h3>Formamos tu LLC ante el estado</h3>
 <p class="nh-txt">Registramos la LLC en el estado que elegiste. Al obtener los documentos firmados por el secretario del estado, te los entregamos listos para descargar y guardar. Para Wyoming, New Mexico y Florida, una semana garantizada.</p>
 <ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Artículos de organización:</strong> registramos tu LLC ante el estado.</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Tasa estatal incluida:</strong> nuestro precio ya cubre la tasa del estado.</span></li></ul>
+<div class="nh-estsel"><p class="nh-pk-l">Estado donde tienes la LLC</p><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div>
 </div>
-<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Artículos de organización</span><span class="nh-pm"><span class="nh-pv">$99</span><span class="nh-inc">Incluido</span></span></div><div class="nh-pr"><span class="nh-pl">Tasa estatal</span><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-pm nh-hasest" hidden><span class="nh-pv" data-nh="tasa"></span><span class="nh-inc">Incluido</span></span><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div></div>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Artículos de organización</span><span class="nh-pm"><span class="nh-pv">$99</span><span class="nh-inc">Incluido</span></span></div><div class="nh-pr"><span class="nh-pl">Tasa estatal</span><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-pm nh-hasest" hidden><span class="nh-pv" data-nh="tasa"></span><span class="nh-inc">Incluido</span></span></div></div>
 </div></li>
 <li><span class="nh-dot" aria-hidden="true">5</span>
 <div class="nh-row">
@@ -1232,7 +1241,7 @@
 <p class="nh-txt">El IRS está tardando entre 30 y 60 días en asignar el EIN. Este proceso es manual, al no ser tú residente fiscal americano.</p>
 <ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Trámite del EIN:</strong> obtenemos el número fiscal de tu LLC ante el IRS.</span></li></ul>
 </div>
-<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Trámite del EIN</span><span class="nh-pm"><span class="nh-pv" data-nh="ein">$99</span><span class="nh-inc">Incluido</span></span></div></div>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Trámite del EIN</span><span class="nh-pm"><span class="nh-pv">$199</span><span class="nh-inc">Incluido</span></span></div></div>
 </div></li>
 <li><span class="nh-dot" aria-hidden="true">6</span>
 <div class="nh-row">
@@ -1256,13 +1265,14 @@
 <h3>Preparamos tu declaración al IRS</h3>
 <p class="nh-txt">Te acompañamos para que tengas todo en regla ante el IRS, sin pagar un software de contabilidad todo el año.</p>
 <ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Contabilidad con IA:</strong> te asesoramos para que lleves tus movimientos con IA, a tu ritmo. Al cierre del año recibes un prompt personalizado y en 10 minutos obtienes las transacciones que debes reportar al IRS. Como extranjero no necesitas contabilidad mensual. Descubre por qué en nuestra sección <strong>Herramientas</strong>.</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Calendario personalizado gratis:</strong> descárgalo y conoce las fechas clave de tu LLC para saber qué toca en cada momento.</span></li></ul>
+<div class="nh-irs-pk"><div><p class="nh-pk-l">Tipo de LLC</p><span class="nh-pk" data-nh-picker="tipo"><button type="button" class="nh-pkb" data-v="single">Un socio (single-member)</button><button type="button" class="nh-pkb" data-v="multi">Varios socios (multi-member)</button></span></div><div><p class="nh-pk-l">Residencia de los socios</p><span class="nh-pk" data-nh-picker="res"><button type="button" class="nh-pkb" data-v="nores">No resido en EE. UU.</button><button type="button" class="nh-pkb" data-v="res">Resido en EE. UU. o tengo SSN</button></span></div></div>
 </div>
 <div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Declaración al IRS</span><span class="nh-pn" data-nh="declPlain" hidden></span><span class="nh-pv" data-nh="declAnualPv" hidden></span><span class="nh-pl nh-amber" data-nh="declAnualTxt" hidden>Adelanta la cuota anual y tienes el reporte al IRS ya incluido</span><a class="nh-btn nh-btn-amber nh-btn-sm" data-nh="declRes" href="contacto.html" hidden>Pide cotización personalizada</a><span class="nh-pl" data-nh="declNote"></span></div></div>
 </div></li>
 <li id="nh-total-pa"><span class="nh-dot nh-dot-m" aria-hidden="true">$</span>
 <div class="nh-tot">
 <div class="nh-tot-t"><h3>Total primer año</h3><p>Apertura de tu LLC más la declaración al IRS de enero, si te corresponde.</p></div>
-<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Total primer año</span><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-hasest" hidden><span class="nh-grp" data-nh="strike" hidden><span class="nh-pv" data-nh="paFull"></span><span class="nh-pn" data-nh="paNowS"></span><span class="nh-pl">Si abres entre diciembre y marzo, la declaración al IRS va incluida</span></span><span class="nh-grp" data-nh="plain" hidden><span class="nh-pn" data-nh="paNowP"></span></span></span><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div></div>
+<div class="nh-pb"><div class="nh-pr"><span class="nh-pl">Total primer año</span><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-hasest" hidden><span class="nh-grp" data-nh="strike" hidden><span class="nh-pv" data-nh="paFull"></span><span class="nh-pn" data-nh="paNowS"></span><span class="nh-pl">Si abres entre diciembre y marzo, la declaración al IRS va incluida en la renovación anual</span></span><span class="nh-grp" data-nh="plain" hidden><span class="nh-pn" data-nh="paNowP"></span></span></span><select class="nh-sel nh-estado" aria-label="Estado donde tienes la LLC"></select></div></div>
 <a class="nh-btn nh-btn-amber nh-nowrap" href="#empezar">Abrir mi LLC ahora</a></div></li>
 <li><span class="nh-dot" aria-hidden="true">8</span>
 <div class="nh-row">
@@ -1294,7 +1304,7 @@
 <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No te vendemos una dirección mensual.</strong> La dirección va incluida el primer año.</span></li>
 <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No te vendemos contabilidad</strong> que no necesitas.</span></li>
 <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No te cobramos un extra por «agilizar» el EIN.</strong></span></li>
-<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No tercerizamos.</strong> El trámite lo hacemos nosotros.</span></li>
+<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No tercerizamos.</strong> El trámite lo hacemos nosotros. Somos profesionales registrados ante el IRS y especializados en fiscalidad internacional</span></li>
 <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No te añadimos nada que no necesitas.</strong> Los servicios extra son opcionales y los eliges tú.</span></li>
 </ul></div>
 <div class="nh-cmp-b"><h3>Lo que hacen los demás</h3><p class="nh-cmp-n">Prácticas que vemos en el sector; no todas las empresas las aplican.</p><ul>
@@ -1358,16 +1368,209 @@
 </div>
 </section>
 
-<section class="nh-light" id="opiniones">
-<div class="nh-wrap">
-<h2 class="nh-h2">Lo que dicen nuestros clientes</h2>
-<div class="nh-quotes">
-<figure><blockquote>«Están buscando hacer las cosas bien y no sacar plata a los clientes. Me resultaron honestos y transparentes.»</blockquote><figcaption>Matias O., Uruguay · Trustpilot, 25 ago 2026</figcaption></figure>
-<figure><blockquote>«El acompañamiento y el asesoramiento que recibimos en todo momento hicieron que todo el proceso fuera mucho más fácil.»</blockquote><figcaption>Joel y Vanesa, Argentina · Trustpilot, 4 ago 2026</figcaption></figure>
+<!-- ===== REVIEWS CAROUSEL ===== -->
+<section class="reviews-section" id="opiniones">
+<div class="section" style="padding-bottom:0;">
+<p class="section-eyebrow">Opiniones de clientes</p>
+<h2 class="section-title" style="font-family:var(--font-heading);">Lo que dicen nuestros clientes</h2>
 </div>
-<p class="nh-more"><a href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">Leer todas las opiniones en Trustpilot →</a></p>
+<div class="reviews-outer">
+<div class="reviews-track" id="reviewsTrack">
+<div class="rev-slide">
+<a class="review-card review-card-tp" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" style="justify-content:center;" target="_blank">
+<div class="review-body" style="text-align:center;">
+<!-- La URL de estrellas de Trustpilot es estática: el "4" en la ruta (stars/4/...) no se actualiza solo con la puntuación real. Si la puntuación cambia, hay que editar este número a mano (mismo momento en que se actualicen las reseñas semanalmente). -->
+<img alt="Trustpilot: 4,3 sobre 5 estrellas" height="48" src="https://images-static.trustpilot.com/api/stars/4.5/256x48.png" style="height:48px;width:auto;margin:0 auto 1rem;display:block;" width="256"/>
+<p class="review-name" style="font-size:1.1rem;">4,3 · Excelente</p>
+<p class="review-text" style="font-style:normal;margin-top:0.5rem;margin-bottom:0;">Descubre lo que dicen de nosotros en <span class="tp-brand">Trustpilot</span></p>
+</div>
+</a>
+</div>
+<div class="rev-slide">
+<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
+<div class="review-body">
+<div class="review-stars">★★★★★</div>
+<p class="review-title">En Polaris he conseguido justo el soporte y servicio que necesito.</p>
+<p class="review-text">"En Polaris he conseguido justo el soporte y servicio que necesito, profesionales que conocen muy bien el mercado, trabajando con estrategia impecable, aportando soluciones, enseñándome y compartiendo información muy relevante y aspectos que no todos querrán compartir; en resumidas cuentas, un equipo flexible pero muy disciplinado, que comprende tus necesidades y te acompaña de principio a fin en tu propósito de negocio."</p>
+<p class="review-name">Jose Ferreira</p>
+<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Portugal · 16 ago 2026</p>
+</div>
+</a>
+</div>
+<div class="rev-slide">
+<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
+<div class="review-body">
+<div class="review-stars">★★★★★</div>
+<p class="review-title">Honestidad, amabilidad, profesionalismo, etc.</p>
+<p class="review-text">"Honestidad, amabilidad, profesionalismo etc. A decir verdad me quedo corta al querer expresar lo contenta, satisfecha y sobretodo lo muy agradecida que estoy de contar con sus servicios de Proyecto Polaris, la verdad 5 estrellas no es suficiente, los recomiendo al 100%, muchísimas gracias Yadi y Samir por siempre estar ahí y responder cada que surge una duda. Agradecida 🙌"</p>
+<p class="review-name">Ivette Chacon</p>
+<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">EE.UU. · 4 ago 2026</p>
+</div>
+</a>
+</div>
+<div class="rev-slide">
+<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
+<div class="review-body">
+<div class="review-stars">★★★★★</div>
+<p class="review-title">El acompañamiento y el asesoramiento...</p>
+<p class="review-text">"El acompañamiento y el asesoramiento que recibimos en todo momento hicieron que todo el proceso fuera mucho más fácil para nosotros. Los recomendamos al 100% por su seriedad, profesionalismo y excelente atención."</p>
+<p class="review-name">Joel y Vanesa</p>
+<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Argentina · 4 ago 2026</p>
+</div>
+</a>
+</div>
+<div class="rev-slide">
+<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
+<div class="review-body">
+<div class="review-stars">★★★★★</div>
+<p class="review-title">Recomiendo ampliamente a este equipo de...</p>
+<p class="review-text">"Recomiendo ampliamente a este equipo de trabajo, son gente 100% confiable, amable y que en todo momento están al pendiente de las necesidades de sus clientes y resolviendo dudas. Gracias por su apoyo y mucho éxito!!"</p>
+<p class="review-name">Yadira Velasco Arteaga</p>
+<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">México · 8 ago 2026</p>
+</div>
+</a>
+</div>
+<div class="rev-slide">
+<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
+<div class="review-body">
+<div class="review-stars">★★★★★</div>
+<p class="review-title">Destaco totalmente la atención de este...</p>
+<p class="review-text">"Destaco totalmente la atención de este equipo: amables, puntuales y extremadamente rápidos. Su capacidad para asesorar y resolver cualquier duda con claridad, sumada al orden impecable en todos sus procesos, marca la diferencia. ¡Un servicio de excelente calidad!"</p>
+<p class="review-name">Gabriel Velez</p>
+<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Colombia · 13 ago 2026</p>
+</div>
+</a>
+</div>
+<div class="rev-slide">
+<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
+<div class="review-body">
+<div class="review-stars">★★★★★</div>
+<p class="review-title">Por se cumplió el objetivo</p>
+<p class="review-text">"Por se cumplió el objetivo, con todos los puntos acordados y en corto tiempo"</p>
+<p class="review-name">Priscila</p>
+<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Venezuela · 24 ago 2026</p>
+</div>
+</a>
+</div>
+<div class="rev-slide">
+<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
+<div class="review-body">
+<div class="review-stars">★★★★★</div>
+<p class="review-title">La empresa más confiable que he...</p>
+<p class="review-text">"La empresa más confiable que he contratado"</p>
+<p class="review-name">Brenux LLC</p>
+<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">España · 22 ago 2026</p>
+</div>
+</a>
+</div>
+<div class="rev-slide">
+<a class="review-card" href="https://es.trustpilot.com/review/proyecto-polaris.com" rel="noopener" target="_blank">
+<div class="review-body">
+<div class="review-stars">★★★★★</div>
+<p class="review-title">Cordiales, profesionales y efectivos</p>
+<p class="review-text">"Fueron sumamente cordiales y efectivos. Están buscando hacer las cosas bien y no sacar plata a los clientes. Me resultaron honestos y transparentes, cosa que no es fácil encontrar hoy en día."</p>
+<p class="review-name">Matias O.</p>
+<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.15rem;">Uruguay · 25 ago 2026</p>
+</div>
+</a>
+</div>
+</div>
+<div class="carousel-arrows" style="margin-top:1.5rem;">
+<button aria-label="Anterior" class="carousel-arrow" id="revPrev">←</button>
+<button aria-label="Siguiente" class="carousel-arrow" id="revNext">→</button>
+</div>
 </div>
 </section>
+<script>
+(function(){
+  var outer = document.querySelector('.reviews-outer');
+  var track = document.getElementById('reviewsTrack');
+  if (!track || !outer) return;
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.rev-slide'));
+  var total = slides.length;
+  var current = 0;
+  var timer = null;
+  var started = false;
+
+  // Use CSS scroll-based approach for reliability
+  function updateSlides() {
+    slides.forEach(function(s, i) {
+      var card = s.querySelector('.review-card');
+      if (i === current) {
+        card.style.opacity = '1';
+        card.style.transform = 'scale(1)';
+      } else {
+        card.style.opacity = '0.38';
+        card.style.transform = 'scale(0.94)';
+      }
+    });
+  }
+
+  function goTo(n, animated) {
+    current = ((n % total) + total) % total;
+    // Scroll the active slide into center view
+    var slide = slides[current];
+    var outerW = outer.offsetWidth;
+    var slideW = slide.offsetWidth;
+    // offset = slide's left position - center padding
+    var slideLeft = slide.offsetLeft;
+    var scrollTo = slideLeft - (outerW - slideW) / 2;
+    if (animated) {
+      track.style.transition = 'transform 0.45s cubic-bezier(.4,0,.2,1)';
+    } else {
+      track.style.transition = 'none';
+    }
+    track.style.transform = 'translateX(' + (-scrollTo) + 'px)';
+    updateSlides();
+  }
+
+  function startTimer() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(function(){ goTo(current + 1, true); }, 7000);
+  }
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+
+  function init() {
+    if (started) return;
+    started = true;
+    // Wait one frame to ensure layout is complete
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        goTo(0, false);
+        startTimer();
+      });
+    });
+  }
+
+  document.getElementById('revNext').addEventListener('click', function(){
+    stopTimer(); goTo(current + 1, true); startTimer();
+  });
+  document.getElementById('revPrev').addEventListener('click', function(){
+    stopTimer(); goTo(current - 1, true); startTimer();
+  });
+
+  // Touch/swipe
+  var tx = 0;
+  outer.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  outer.addEventListener('touchend', function(e){
+    var dx = tx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 40) { stopTimer(); goTo(current + (dx > 0 ? 1 : -1), true); startTimer(); }
+  }, {passive:true});
+
+  // Recalc on resize
+  window.addEventListener('resize', function(){ if (started) { requestAnimationFrame(function(){ goTo(current, false); }); } });
+
+  // IntersectionObserver — start only when visible
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) { init(); obs.disconnect(); }
+    }, { threshold: 0.2 });
+    obs.observe(outer);
+  } else {
+    window.addEventListener('load', init);
+  }
+})();
+</script>
 
 <section class="nh-light nh-final">
 <div class="nh-final-in">
@@ -1390,7 +1593,8 @@
   var estados = ESTATICO.map(function (r) { return { key: r[0], name: r[1], apertura: r[2], anual: r[3], tasa: r[4] }; });
   var porClave = {}; estados.forEach(function (e) { porClave[e.key] = e; });
   // Precios puntuales: respaldo = valores del servidor el 27 dic 2026
-  var P = { irs1: 199, irs2: 299, ein: 99, agente: 99 };
+  var P = { irs1: 199, irs2: 299, agente: 99 };
+  var EIN_REF = 199; // valor de referencia de la página (no se lee del servidor)
   // Piezas que no vienen del servidor (precio de lista de cada pieza por separado)
   var FIJOS = 49 + 99 + 99 + 99 + 99 + 159; // revisión del nombre, documentos, dirección principal, dirección adicional, artículos, asistencia bancaria
   var S = { estado: '', tipo: 'single', res: 'nores' };
@@ -1430,10 +1634,10 @@
     });
     $all('.nh-noest').forEach(function (e) { e.hidden = !!d; });
     $all('.nh-hasest').forEach(function (e) { e.hidden = !d; });
-    bind('agente', money(P.agente)); bind('ein', money(P.ein));
+    bind('agente', money(P.agente));
     if (d) {
       bind('tasa', money(d.tasa));
-      bind('totalValor', money(FIJOS + P.agente + P.ein + d.tasa));
+      bind('totalValor', money(FIJOS + P.agente + EIN_REF + d.tasa));
       bind('apertura', money(d.apertura));
       bind('paFull', money(apertura + decl)); bind('paNowS', money(strike ? apertura : apertura + decl)); bind('paNowP', money(apertura + decl));
       bind('anual', money(anual));
@@ -1475,7 +1679,6 @@
     if (!live || typeof live !== 'object') return;
     if (typeof live.reporte_irs === 'number') P.irs1 = live.reporte_irs;
     if (typeof live.reporte_irs_multi === 'number') P.irs2 = live.reporte_irs_multi;
-    if (typeof live.tramitacion_ein === 'number') P.ein = live.tramitacion_ein;
     if (typeof live.agente_registrado === 'number') P.agente = live.agente_registrado;
     pintar();
   });
