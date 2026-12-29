@@ -201,7 +201,8 @@
     @media (min-width: 481px) { .nh-main > .nh-ctas { flex-wrap: nowrap; align-items: stretch; } .nh-main > .nh-ctas .nh-btn { flex: 1 1 0; min-width: 0; width: auto; } }
 
     /* Hero */
-    .nh-hero { background: #0d2137; color: #fff; padding: 88px 24px 96px; }
+    .nh-hero { background: #0d2137; color: #fff; padding: 88px 24px 96px; position: relative; isolation: isolate; }
+    .nh-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(13,33,55,.84), rgba(13,33,55,.84)), url(bandera-usa.png) center/cover no-repeat; }
     .nh-hero-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
     .nh-hero-text { flex: 1 1 420px; min-width: 0; padding-top: 12px; }
     .nh-hero h1 { margin: 0 0 24px; font-weight: 700; font-size: clamp(34px, 5vw, 56px); line-height: 1.1; color: #fff; }
@@ -243,6 +244,7 @@
     .nh-pp-irs > [data-nh="declAviso"] { grid-row: 4; text-align: right; max-width: 260px; }
     .nh-pp-an { min-height: 80px; }
     .nh-pp-an .nh-ps { min-height: 58px; }
+    .nh-aviso-an { text-align: right; max-width: 260px; min-height: 2.9em; text-wrap: balance; }
     .nh-pb:has(.nh-pm.nh-hasest) > .nh-pr { min-height: 81px; }
     .nh-tot .nh-pr > .nh-hasest, .nh-tot .nh-pr > .nh-noest { min-height: 88px; }
     .nh-promo .nh-tot .nh-pr > .nh-hasest, .nh-promo .nh-tot .nh-pr > .nh-noest { min-height: 124px; }
@@ -1326,7 +1328,7 @@
 <ul class="nh-bul"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#f2b640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Alertas de cumplimiento:</strong> te avisamos cuándo toca cada trámite para que tu LLC esté siempre al día.</span></li></ul>
 <div class="nh-ctas"><a class="nh-btn nh-btn-amber nh-nowrap" href="#empezar">Abrir mi LLC ahora</a><a class="nh-btn nh-btn-ghost" href="#ya-tienes-llc">Ya tengo una LLC, quiero pasarme a Polaris</a></div>
 </div>
-<div class="nh-pb nh-pb-wide"><div class="nh-pr"><span class="nh-pl">Precio anual</span><div class="nh-pline"><div class="nh-pk-box"><label class="nh-fld"><span class="nh-pk-l">Tipo de LLC</span><select class="nh-sel nh-sel-pk" data-nh-picker="tipo"><option value="single">Un socio (single-member)</option><option value="multi">Varios socios (multi-member)</option></select></label><label class="nh-fld"><span class="nh-pk-l">Residencia de los socios</span><select class="nh-sel nh-sel-pk" data-nh-picker="res"><option value="nores">No resido en EE. UU.</option><option value="res">Resido en EE. UU. o tengo SSN</option></select></label><label class="nh-fld"><span class="nh-pk-l">Estado donde tienes la LLC</span><select class="nh-sel nh-sel-pk nh-estado"></select></label></div><div class="nh-pprice nh-pp-an"><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-hasest" hidden><span class="nh-pm"><span class="nh-pn" data-nh="anual"></span></span><span class="nh-pl" data-nh="anualNota"></span></span></div></div></div></div>
+<div class="nh-pb nh-pb-wide"><div class="nh-pr"><span class="nh-pl">Precio anual</span><div class="nh-pline"><div class="nh-pk-box"><label class="nh-fld"><span class="nh-pk-l">Tipo de LLC</span><select class="nh-sel nh-sel-pk" data-nh-picker="tipo"><option value="single">Un socio (single-member)</option><option value="multi">Varios socios (multi-member)</option></select></label><label class="nh-fld"><span class="nh-pk-l">Residencia de los socios</span><select class="nh-sel nh-sel-pk" data-nh-picker="res"><option value="nores">No resido en EE. UU.</option><option value="res">Resido en EE. UU. o tengo SSN</option></select></label><label class="nh-fld"><span class="nh-pk-l">Estado donde tienes la LLC</span><select class="nh-sel nh-sel-pk nh-estado"></select></label></div><div class="nh-pprice nh-pp-an"><span class="nh-ps nh-noest">Selecciona el estado donde tienes la LLC para ver el precio</span><span class="nh-hasest" hidden><span class="nh-pm"><span class="nh-pn" data-nh="anual"></span></span><span class="nh-pl" data-nh="anualNota"></span><span class="nh-pl nh-amber nh-aviso-an" data-nh="anualAviso" style="visibility:hidden" aria-hidden="true">Solo para extranjeros sin presencia, nexus ni ECI</span></span></div></div></div></div>
 </div></li>
 </ol>
 <div class="nh-cards2">
@@ -1697,6 +1699,7 @@
     // Declaración al IRS (nodo 7)
     bind('declPlain', money(decl)); bind('declAnualPv', money(decl));
     show('declPlain', !resi && !aprAgo); show('declAnualPv', !resi && aprAgo); show('declAnualTxt', !resi && aprAgo); show('declRes', resi); show('declAviso', !resi);
+    $all('[data-nh="anualAviso"]').forEach(function (e) { var on = !!d && !resi; e.style.visibility = on ? 'visible' : 'hidden'; e.setAttribute('aria-hidden', on ? 'false' : 'true'); });
     bind('declNote', resi ? 'Si algún socio reside en EE. UU. o tiene SSN, la declaración se cotiza aparte' : (multi ? 'Con 2 socios; +$50 por socio desde el tercero' : 'Single-member'));
     // Total primer año: se oculta de abril a agosto cuando hay declaración que pagar
     var pa = document.getElementById('nh-total-pa'); if (pa) pa.hidden = aprAgo && decl > 0;
