@@ -632,7 +632,7 @@
     <p class="pq-sub">Cada estado tiene su propio costo. Nuestro precio ya incluye la tasa del estado y todo el trámite.</p>
     <div class="pq-opts">
       <button type="button" class="pq-opt" data-state="Wyoming"><span class="pq-fee">Desde $399</span><b>Wyoming</b><small>Protección óptima para tu negocio y gestión sencilla.</small><span class="pq-badge">Recomendado</span></button>
-      <button type="button" class="pq-opt" data-state="New Mexico"><span class="pq-fee">Desde $399</span><b>New Mexico</b><small>Privacidad y sencillez de gestión.</small></button>
+      <button type="button" class="pq-opt" data-state="New Mexico"><span class="pq-fee">Desde $299</span><b>New Mexico</b><small>Privacidad y sencillez de gestión.</small></button>
       <button type="button" class="pq-opt" data-state="Delaware"><span class="pq-fee">Desde $499</span><b>Delaware</b><small>Privacidad máxima y protección óptima para tu negocio. Ideal para inversionistas.</small></button>
     </div>
     <div class="pq-field">
@@ -785,6 +785,7 @@
   // Enlaces de Stripe según el total a pagar.
   // Standard (ya existen):
   var STRIPE = {
+    299: 'https://buy.stripe.com/5kQ3cxfiaaNXfkk9l5fMA0O',
     399: 'https://buy.stripe.com/4gM6oJ9XQ9JTgooap9fMA05',
     499: 'https://buy.stripe.com/cNibJ36LEaNXdcc7cXfMA0i',
     599: 'https://buy.stripe.com/3cIaEZ9XQ8FPegg54PfMA0h',
@@ -795,9 +796,9 @@
   // Estado: [creación, renovación anual, ¿plan mensual de $49?]
   // Importes de RESPALDO: al cargar, creación y renovación se sustituyen por los de /estados (ESTADOS_URL).
   var PRECIOS = {
-    'Wyoming':[399,399,1],'New Mexico':[399,399,1],'Alabama':[499,399,1],'Alaska':[599,399,1],'Arizona':[399,399,1],'Arkansas':[499,499,1],
+    'Wyoming':[399,399,1],'New Mexico':[299,299,1],'Alabama':[499,399,1],'Alaska':[599,399,1],'Arizona':[399,399,1],'Arkansas':[499,499,1],
     'California':[399,1119,0],'Colorado':[399,399,1],'Connecticut':[499,399,1],'Delaware':[499,699,0],'District of Columbia':[399,599,0],
-    'Florida':[499,499,1],'Georgia':[499,399,1],'Hawaii':[399,399,1],'Idaho':[399,399,1],'Illinois':[499,399,1],'Indiana':[399,399,1],
+    'Florida':[399,499,1],'Georgia':[499,399,1],'Hawaii':[399,399,1],'Idaho':[399,399,1],'Illinois':[499,399,1],'Indiana':[399,399,1],
     'Iowa':[399,399,1],'Kansas':[499,399,1],'Kentucky':[399,399,1],'Louisiana':[399,399,1],'Maine':[499,399,1],'Maryland':[399,599,0],
     'Massachusetts':[799,799,0],'Michigan':[399,399,1],'Minnesota':[499,399,1],'Mississippi':[399,399,1],'Missouri':[399,399,1],
     'Montana':[399,399,1],'Nebraska':[399,399,1],'Nevada':[799,699,0],'New Hampshire':[399,399,1],'New Jersey':[499,399,1],
@@ -1382,7 +1383,7 @@
 <p class="nh-intro nh-intro-dk">Lo que pagas por abrir y, aparte y a la vista, lo que cuesta mantener.</p>
 <div class="nh-prices">
 <div class="nh-price nh-price-on"><p class="nh-tag">Recomendado</p><h3>Wyoming</h3><p class="nh-big">Desde <span data-nh-desde="wyoming">$399</span></p><p>Protección óptima para tu negocio y gestión sencilla.</p></div>
-<div class="nh-price"><p class="nh-tag">Muy económica</p><h3>New Mexico</h3><p class="nh-big">Desde <span data-nh-desde="newmexico">$399</span></p><p>Privacidad y sencillez de gestión.</p></div>
+<div class="nh-price"><p class="nh-tag">Muy económica</p><h3>New Mexico</h3><p class="nh-big">Desde <span data-nh-desde="newmexico">$299</span></p><p>Privacidad y sencillez de gestión.</p></div>
 <div class="nh-price"><p class="nh-tag">Máxima privacidad</p><h3>Delaware</h3><p class="nh-big">Desde <span data-nh-desde="delaware">$499</span></p><p>Privacidad máxima y protección óptima para tu negocio. Ideal para inversionistas.</p></div>
 </div>
 <div class="nh-prices2">
@@ -1629,7 +1630,7 @@
   var ESTADOS_URL = 'https://polaris-pagos.llcsandtrademarks.workers.dev/estados';
   var PUNTUALES_URL = 'https://polaris-pagos.llcsandtrademarks.workers.dev/precios-puntuales';
   // Respaldo estático (generado desde tabla-tasas-estatales-llc.md): [clave, nombre, apertura, anual, tasa estatal]
-  var ESTATICO = [["alabama","Alabama",499,399,200],["alaska","Alaska",599,399,250],["arizona","Arizona",399,399,50],["arkansas","Arkansas",499,499,45],["california","California",399,1119,70],["colorado","Colorado",399,399,50],["connecticut","Connecticut",499,399,120],["delaware","Delaware",499,699,110],["districtofcolumbia","Distrito de Columbia",399,599,99],["florida","Florida",499,499,125],["georgia","Georgia",499,399,110],["hawaii","Hawaii",399,399,50],["idaho","Idaho",399,399,100],["illinois","Illinois",499,399,150],["indiana","Indiana",399,399,95],["iowa","Iowa",399,399,50],["kansas","Kansas",499,399,160],["kentucky","Kentucky",399,399,40],["louisiana","Louisiana",399,399,125],["maine","Maine",499,399,175],["maryland","Maryland",399,599,100],["massachusetts","Massachusetts",799,799,500],["michigan","Michigan",399,399,50],["minnesota","Minnesota",499,399,155],["mississippi","Mississippi",399,399,50],["missouri","Missouri",399,399,50],["montana","Montana",399,399,35],["nebraska","Nebraska",399,399,100],["nevada","Nevada",799,699,425],["newhampshire","New Hampshire",399,399,100],["newjersey","New Jersey",499,399,100],["newmexico","New Mexico",399,399,50],["newyork","New York",499,399,200],["northcarolina","North Carolina",499,499,125],["northdakota","North Dakota",499,399,135],["ohio","Ohio",399,399,99],["oklahoma","Oklahoma",399,399,100],["oregon","Oregon",399,399,100],["pennsylvania","Pennsylvania",499,399,125],["rhodeisland","Rhode Island",499,399,150],["southcarolina","South Carolina",499,399,110],["southdakota","South Dakota",499,399,150],["tennessee","Tennessee",599,599,300],["texas","Texas",599,399,300],["utah","Utah",399,399,59],["vermont","Vermont",499,399,155],["virginia","Virginia",399,399,100],["washington","Washington",499,399,180],["westvirginia","West Virginia",399,399,100],["wisconsin","Wisconsin",499,399,130],["wyoming","Wyoming",399,399,100]];
+  var ESTATICO = [["alabama","Alabama",499,399,200],["alaska","Alaska",599,399,250],["arizona","Arizona",399,399,50],["arkansas","Arkansas",499,499,45],["california","California",399,1119,70],["colorado","Colorado",399,399,50],["connecticut","Connecticut",499,399,120],["delaware","Delaware",499,699,110],["districtofcolumbia","Distrito de Columbia",399,599,99],["florida","Florida",399,499,125],["georgia","Georgia",499,399,110],["hawaii","Hawaii",399,399,50],["idaho","Idaho",399,399,100],["illinois","Illinois",499,399,150],["indiana","Indiana",399,399,95],["iowa","Iowa",399,399,50],["kansas","Kansas",499,399,160],["kentucky","Kentucky",399,399,40],["louisiana","Louisiana",399,399,125],["maine","Maine",499,399,175],["maryland","Maryland",399,599,100],["massachusetts","Massachusetts",799,799,500],["michigan","Michigan",399,399,50],["minnesota","Minnesota",499,399,155],["mississippi","Mississippi",399,399,50],["missouri","Missouri",399,399,50],["montana","Montana",399,399,35],["nebraska","Nebraska",399,399,100],["nevada","Nevada",799,699,425],["newhampshire","New Hampshire",399,399,100],["newjersey","New Jersey",499,399,100],["newmexico","New Mexico",299,299,50],["newyork","New York",499,399,200],["northcarolina","North Carolina",499,499,125],["northdakota","North Dakota",499,399,135],["ohio","Ohio",399,399,99],["oklahoma","Oklahoma",399,399,100],["oregon","Oregon",399,399,100],["pennsylvania","Pennsylvania",499,399,125],["rhodeisland","Rhode Island",499,399,150],["southcarolina","South Carolina",499,399,110],["southdakota","South Dakota",499,399,150],["tennessee","Tennessee",599,599,300],["texas","Texas",599,399,300],["utah","Utah",399,399,59],["vermont","Vermont",499,399,155],["virginia","Virginia",399,399,100],["washington","Washington",499,399,180],["westvirginia","West Virginia",399,399,100],["wisconsin","Wisconsin",499,399,130],["wyoming","Wyoming",399,399,100]];
   var estados = ESTATICO.map(function (r) { return { key: r[0], name: r[1], apertura: r[2], anual: r[3], tasa: r[4] }; });
   var porClave = {}; estados.forEach(function (e) { porClave[e.key] = e; });
   // Precios puntuales: respaldo = valores del servidor el 27 dic 2026
@@ -1664,7 +1665,7 @@
     var decl = resi ? 0 : (multi ? P.irs2 : P.irs1);
     var apertura = d ? d.apertura : 0;
     var strike = !!d && promo && decl > 0;
-    var anual = d ? (resi ? d.anual - 100 : d.anual + (multi ? 60 : 0)) : 0;
+    var anual = d ? (resi ? (S.estado === 'newmexico' ? d.anual : d.anual - 100) : d.anual + (multi ? 60 : 0)) : 0;   // New Mexico: 299 para residentes y no residentes, sin restar los 100
     sels.forEach(function (s) { s.value = S.estado; });
     $all('[data-nh-picker]').forEach(function (grp) {
       var k = grp.getAttribute('data-nh-picker');
