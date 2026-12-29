@@ -546,6 +546,11 @@
 .pq-plan .pq-amt small{font-size:14px;font-weight:600;color:var(--pq-muted)}
 .pq-plan p{margin:0 0 6px;font-size:14px;color:var(--pq-text);line-height:1.5}
 .pq-plan i{display:block;font-size:13px;color:var(--pq-muted)}
+.pq-plan.pq-fija{cursor:default;border-color:#2f7d4f;background:#f4faf6}
+.pq-plan.pq-fija:hover{border-color:#2f7d4f}
+.pq-plan.pq-fija::after{border-color:#2f7d4f;background:#2f7d4f;box-shadow:inset 0 0 0 4px #fff}
+.pq-plan [hidden]{display:none!important}
+.pq-etq{display:inline-block;margin:6px 0;padding:4px 10px;border-radius:999px;background:#2f7d4f;color:#fff;font-size:13px;font-weight:700;line-height:1.3}
 .pq-incl{border:1px solid var(--pq-border);border-radius:14px;padding:16px 18px;margin-bottom:14px}
 .pq-incl h4,.pq-promise h4{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:15px;margin:0 0 8px;color:var(--pq-navy)}
 .pq-incl ul,.pq-promise ul,.pq-price ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.65}
@@ -718,9 +723,10 @@
     <div class="pq-plans">
       <button type="button" class="pq-opt pq-plan" data-extra="irs" aria-pressed="false">
         <span class="pq-fee">Declaración al IRS</span><b>Declaración anual de tu LLC ante el IRS</b>
-        <div class="pq-amt"><span data-out="x-irs">$199</span> <small>USD</small></div>
+        <div class="pq-amt" data-out="x-irs-amt"><span data-out="x-irs">$199</span> <small>USD</small></div>
+        <span class="pq-etq" data-out="x-irs-etq" hidden>Incluida en la renovación anual</span>
         <p data-out="x-irs-d"></p>
-        <i>Desde $199 con 1 socio · $299 con 2 · +$50 desde el tercero.</i>
+        <i data-out="x-irs-nota">Desde $199 con 1 socio · $299 con 2 · +$50 desde el tercero.</i>
       </button>
       <button type="button" class="pq-opt pq-plan" data-extra="web" aria-pressed="false">
         <span class="pq-fee">Verificación bancaria</span><b>Página web sencilla para verificación bancaria</b>
@@ -1132,23 +1138,35 @@
   function nombreExtra(k) { return NOMBRES_EXTRAS[k]; }
   // Si cualquiera de los socios declara que es residente de EE. UU. o que tiene SSN, no se ofrece la declaración al IRS.
   function sinIRS() { return d.socios.some(function (s) { return RESIDENCIA.indexOf(s.res) >= 2; }); }
-  function extrasElegidos() { return ORDEN_EXTRAS.filter(function (k) { return d.extras.indexOf(k) >= 0 && !(k === 'irs' && sinIRS()); }); }
+  // De diciembre a marzo la declaración al IRS va incluida en la renovación anual (mismo criterio que la línea de tiempo: mes === 11 || mes <= 2, fecha del navegador).
+  // Única función que decide los meses: el resto del formulario la usa.
+  function irsIncluidoMes() { var m = new Date().getMonth(); return m === 11 || m <= 2; }
+  // La tarjeta del IRS es "incluida" (sin precio, no elegible) si es dic-mar y ningún socio es residente/SSN.
+  function irsIncluida() { return irsIncluidoMes() && !sinIRS(); }
+  var TXT_IRS_INCLUIDA = 'Declaración al IRS: incluida en la renovación anual';
+  // Solo los extras de pago: la declaración al IRS de dic-mar no cuenta (va incluida) y nunca si sinIRS().
+  function extrasElegidos() { return ORDEN_EXTRAS.filter(function (k) { return d.extras.indexOf(k) >= 0 && !(k === 'irs' && (sinIRS() || irsIncluidoMes())); }); }
   function totalExtras() { return extrasElegidos().reduce(function (t, k) { return t + precioExtra(k); }, 0); }
   function prepararServicios() {
     $('[data-extra="irs"]').hidden = sinIRS();
     out('e-estado').textContent = d.estado;
     out('e-precio').textContent = money(PRECIOS[d.estado][0]);
     out('x-irs').textContent = money(precioIRS());
-    out('x-irs-d').textContent = 'Preparamos y presentamos la declaración anual de tu LLC ante el IRS (formularios ' + formaIRS() + ').';
+    var inc = irsIncluida();
+    out('x-irs-d').textContent = (inc ? 'La preparamos y presentamos dentro de tu renovación anual, sin coste adicional' : 'Preparamos y presentamos la declaración anual de tu LLC ante el IRS') + ' (formularios ' + formaIRS() + ').';
+    out('x-irs-amt').hidden = inc; out('x-irs-nota').hidden = inc; out('x-irs-etq').hidden = !inc;
+    var bi = $('[data-extra="irs"]'); bi.classList.toggle('pq-fija', inc);
+    if (inc) bi.setAttribute('aria-disabled', 'true'); else bi.removeAttribute('aria-disabled');
     out('x-web').textContent = money(EXTRA_WEB);
     out('x-seller').textContent = money(EXTRA_SELLER);
     $$('[data-extra]').forEach(function (b) {
-      var on = d.extras.indexOf(b.dataset.extra) >= 0;
+      var on = d.extras.indexOf(b.dataset.extra) >= 0 && !(b.dataset.extra === 'irs' && irsIncluidoMes());
       b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
   $$('[data-extra]').forEach(function (b) { b.addEventListener('click', function () {
     var k = b.dataset.extra, i = d.extras.indexOf(k);
+    if (k === 'irs' && irsIncluidoMes()) return;   // dic-mar: incluida, no se elige como extra de pago
     if (i >= 0) d.extras.splice(i, 1); else d.extras.push(k);
     guardar(); prepararServicios();
   }); });
@@ -1166,14 +1184,16 @@
     out('r-total').textContent = money(t);
     out('r-llc').textContent = nombreLLC();
     out('r-estado').textContent = d.estado;
-    out('r-extras').textContent = ex.length ? ex.map(function (k) { return nombreExtra(k) + ' (' + money(precioExtra(k)) + ')'; }).join('; ') : 'Ninguno';
+    var lineas = ex.map(function (k) { return nombreExtra(k) + ' (' + money(precioExtra(k)) + ')'; });
+    if (irsIncluida()) lineas.unshift(TXT_IRS_INCLUIDA);
+    out('r-extras').textContent = lineas.length ? lineas.join('; ') : 'Ninguno';
     var aviso = out('r-aviso-extras'); aviso.hidden = !ex.length;
     if (ex.length) aviso.textContent = 'Los servicios adicionales que has elegido (' + money(totalExtras()) + ') no se pagan ahora: te enviamos su enlace de pago por WhatsApp o email. Ahora pagas solo la creación de tu LLC.';
     out('r-socios').textContent = d.socios.length;
     out('residente').hidden = d.pais !== 'Estados Unidos';
     var ref = 'formacion_' + s;
     var msgWa = 'Hola, soy ' + d.nombre + ' ' + d.apellido + '. Quiero abrir "' + nombreLLC() + '" en ' + d.estado +
-      ' (' + money(t) + ')' + (ex.length ? ', y añadir: ' + ex.map(nombreExtra).join(', ') : '') + '.';
+      ' (' + money(t) + ')' + (ex.length ? ', y añadir: ' + ex.map(nombreExtra).join(', ') : '') + '.' + (irsIncluida() ? ' ' + TXT_IRS_INCLUIDA + '.' : '');
     var tj = out('tarjeta');
     if (STRIPE[t]) {
       tj.href = STRIPE[t] + '?client_reference_id=' + ref + '&prefilled_email=' + encodeURIComponent(d.email);
@@ -1197,6 +1217,7 @@
       partes.push('Creación: ' + money(totalPedido()) + ' (pago único)');
       var exs = extrasElegidos();
       partes.push('Servicios adicionales: ' + (exs.length ? exs.map(function (k) { return nombreExtra(k) + ' ' + money(precioExtra(k)); }).join('; ') + ' (total ' + money(totalExtras()) + ', se cobran aparte)' : 'ninguno'));
+      if (irsIncluida()) partes.push(TXT_IRS_INCLUIDA);
       partes.push('Actividad: ' + (a ? a.txt + ' [NAICS ' + a.naics + ']' : 'Otra: ' + d.actOtro));
       partes.push('Producto/servicio: ' + (d.prod === 'other' ? d.prodOtro : d.prod));
       partes.push('Responsable: ' + d.admin);
